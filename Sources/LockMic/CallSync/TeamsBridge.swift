@@ -39,6 +39,8 @@ final class TeamsBridge: CallService {
     private var cachedButton: AXUIElement?
     private var lastFullScan: TimeInterval = 0
     private var lastFingerprint = 0
+    /// Process whose web accessibility we already asked to build; asked again when Teams restarts.
+    private var wokenPID: pid_t = 0
     private var lastProbeAt: TimeInterval = 0
     private static let fullScanInCall: TimeInterval = 2
     /// Without a call, walk the tree only when Teams' windows changed, or this often as a fallback.
@@ -139,8 +141,16 @@ final class TeamsBridge: CallService {
         guard let app = Self.teamsApps.first else { return nil }
         let root = AXUIElementCreateApplication(app.processIdentifier)
         AXUIElementSetMessagingTimeout(root, 0.3)
-        // Web content only exposes its tree once asked.
+        // Web content only exposes its tree once asked. Current Teams builds ignore
+        // AXManualAccessibility; AXEnhancedUserInterface on the app element is what builds it
+        // (it reports an error code but takes effect). The tree then fills in asynchronously, so
+        // look again soon instead of after the idle interval.
         AXUIElementSetAttributeValue(root, "AXManualAccessibility" as CFString, true as CFTypeRef)
+        if wokenPID != app.processIdentifier {
+            wokenPID = app.processIdentifier
+            AXUIElementSetAttributeValue(root, "AXEnhancedUserInterface" as CFString, true as CFTypeRef)
+            lastFullScan = ProcessInfo.processInfo.systemUptime - Self.fullScanIdle + 1
+        }
         var budget = 1500
         for window in children(root) where string(window, "AXRole") == "AXWindow" {
             if let hit = findMic(in: window, budget: &budget) { return hit }
