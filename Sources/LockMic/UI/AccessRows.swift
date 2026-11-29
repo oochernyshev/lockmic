@@ -1,3 +1,4 @@
+import AppKit
 import ApplicationServices
 import SwiftUI
 
@@ -100,5 +101,76 @@ struct CalendarAccessRow: View {
         case .notDetermined: return .init(title: "Allow Access…") { meetings.requestAccessAndEnable() }
         case .denied, .restricted: return .init(title: "Open Settings…") { meetings.openPrivacySettings() }
         }
+    }
+}
+
+/// Opens the first System Settings privacy URL that works (Settings and the older Preferences pane).
+private func openPrivacySettings(_ urls: [String]) {
+    for raw in urls {
+        if let url = URL(string: raw), NSWorkspace.shared.open(url) { return }
+    }
+}
+
+/// Microphone: lets Recording capture your voice.
+struct MicrophoneAccessRow: View {
+    var boxed = true
+    @State private var access = SessionPermissions.liveMicrophoneAccess()
+    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
+    var body: some View {
+        AccessRow(
+            granted: access == .granted,
+            neededIcon: "mic.slash.fill",
+            title: access == .granted ? "Microphone access granted"
+                : access == .denied ? "Microphone access is off" : "Microphone access needed",
+            detail: "Lets LockMic record your voice.",
+            action: access == .denied
+                ? .init(title: "Open Settings…") {
+                    openPrivacySettings([
+                        "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Microphone",
+                        "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
+                    ])
+                }
+                : .init(title: "Allow Access…") {
+                    Task {
+                        _ = await SessionPermissions.requestMicrophoneAccess()
+                        access = SessionPermissions.liveMicrophoneAccess()
+                    }
+                },
+            boxed: boxed
+        )
+        .onReceive(timer) { _ in access = SessionPermissions.liveMicrophoneAccess() }
+    }
+}
+
+/// System audio: lets Recording capture what the other participants say.
+struct SystemAudioAccessRow: View {
+    var boxed = true
+    @State private var access = SystemAudioAccess.current
+    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
+    var body: some View {
+        AccessRow(
+            granted: access == .granted,
+            neededIcon: "speaker.slash.fill",
+            title: access == .granted ? "System audio access granted"
+                : access == .denied ? "System audio access is off" : "System audio access needed",
+            detail: "Lets LockMic record what you hear, such as other call participants.",
+            action: access == .denied
+                ? .init(title: "Open Settings…") {
+                    openPrivacySettings([
+                        "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_ScreenCapture",
+                        "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture",
+                    ])
+                }
+                : .init(title: "Allow Access…") {
+                    Task {
+                        _ = await SystemAudioAccess.request()
+                        access = SystemAudioAccess.current
+                    }
+                },
+            boxed: boxed
+        )
+        .onReceive(timer) { _ in access = SystemAudioAccess.current }
     }
 }

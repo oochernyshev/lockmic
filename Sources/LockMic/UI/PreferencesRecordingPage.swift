@@ -10,6 +10,12 @@ struct PreferencesRecordingPage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: PreferencesChrome.pageSpacing) {
             PreferencesChrome.sectionCard {
+                MicrophoneAccessRow(boxed: false)
+                Divider()
+                SystemAudioAccessRow(boxed: false)
+            }
+
+            PreferencesChrome.sectionCard {
                 PreferencesChrome.sectionHeader(L10n.recordingStatusHeader)
                 PreferencesChrome.statusRow(
                     title: L10n.recordingStatusSession,
