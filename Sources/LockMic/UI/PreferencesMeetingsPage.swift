@@ -7,6 +7,11 @@ struct PreferencesMeetingsPage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: PreferencesChrome.pageSpacing) {
             PreferencesChrome.sectionCard {
+                CalendarAccessRow(meetings: meetings, boxed: false)
+                PreferencesChrome.caption(L10n.meetingsAccessCaption)
+            }
+
+            PreferencesChrome.sectionCard {
                 PreferencesChrome.sectionHeader(L10n.meetingsHeader)
                 Toggle(L10n.meetingsEnable, isOn: enableBinding)
                     .disabled(!preferences.featuresEnabled)
@@ -29,11 +34,6 @@ struct PreferencesMeetingsPage: View {
                 .focusable(false)
                 .focusEffectDisabled()
                 PreferencesChrome.caption(L10n.meetingsPreviewPositionCaption)
-            }
-
-            PreferencesChrome.sectionCard {
-                CalendarAccessRow(meetings: meetings, boxed: false)
-                PreferencesChrome.caption(L10n.meetingsAccessCaption)
             }
         }
         .onAppear {
