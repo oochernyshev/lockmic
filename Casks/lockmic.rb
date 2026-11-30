@@ -16,10 +16,10 @@
 # Release archives are Developer ID signed and notarized.
 
 cask "lockmic" do
-  version "2.0.2"
+  version "2.0.3"
   # After first GitHub Release, set sha256 from:
-  #   shasum -a 256 build/dist/LockMic-2.0.2.zip
-  sha256 "be1b666b4e16806067017c6f2b9d4356afba6d2f1ff56e9f34e2d39316e3c54b"
+  #   shasum -a 256 build/dist/LockMic-2.0.3.zip
+  sha256 "457fed17217002cd07b637e48bad292310a1a64400094ed642fd6cf3d23e60c8"
 
   # Point this at your GitHub Releases asset (or a file:// path while testing):
   url "https://github.com/oochernyshev/lockmic/releases/download/v#{version}/LockMic-#{version}.zip"
