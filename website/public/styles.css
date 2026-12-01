@@ -1873,6 +1873,12 @@ kbd {
 .footer-copy a:hover {
   color: var(--text-muted);
 }
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+}
 .footer-badge {
   display: inline-block;
   line-height: 0;
@@ -1881,6 +1887,11 @@ kbd {
   display: block;
   height: 56px;
   width: auto;
+}
+.footer-badge-launchstag img {
+  height: auto;
+  width: 198px;
+  max-width: 100%;
 }
 
 /* Reveal on scroll */
