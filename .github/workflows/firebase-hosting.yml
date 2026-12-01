@@ -1,5 +1,5 @@
 # Optional alternative to Cloud Build.
-# Disabled on push so Cloud Build is the only auto-deploy on main.
+# Manual only: Cloud Build handles automatic deploys.
 # Run manually: Actions → Deploy Firebase Hosting → Run workflow
 #
 # Setup if you switch to Actions later:

@@ -1,6 +1,7 @@
 # Cloud Build → Firebase Hosting (static site)
 #
-# Auto-deploy: trigger on release tags `vX.Y.Z` using THIS file.
+# Auto-deploy: trigger on changes to site and Firebase files on main using THIS file.
+# The existing release-tag trigger also uses this configuration.
 # Do NOT use Buildpacks / Autodetect / Dockerfile (no package.json → exit 21).
 #
 # ── One-time setup (project lockmic-11c1a) ─────────────────────────────
