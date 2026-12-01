@@ -85,9 +85,9 @@ firebase deploy --only hosting
 
 Workflow file: [`.github/workflows/firebase-hosting.yml`](../.github/workflows/firebase-hosting.yml)
 
-### Cloud Build (auto-deploy on release tag)
+### Cloud Build (automatic deploy from main)
 
-This is the supported CI path for this repo.
+The `LockMic-main-deploy` trigger deploys automatically when changes to the site, Firebase configuration, Firestore rules, or `cloudbuild.yaml` are pushed to `main`. The existing release-tag trigger also deploys release tags. The deployment publishes Hosting and Firestore rules.
 
 ```bash
 # One-time IAM/APIs (owner on lockmic-11c1a)
@@ -98,11 +98,12 @@ Then in **Google Cloud Console** (project **lockmic-11c1a**):
 
 1. **Cloud Build → Repositories** → Connect repository → GitHub → `oochernyshev/lockmic`
 2. **Cloud Build → Triggers → Create trigger**
-   - Event: **Push new tag**
-   - Tag: `^v[0-9]+[.][0-9]+[.][0-9]+$`
+   - Event: **Push to a branch**
+   - Branch: `^main$`
+   - Included files: `website/public/**`, `firebase.json`, `.firebaserc`, `firestore.rules`, `firestore.indexes.json`, `cloudbuild.yaml`
    - Configuration: **Cloud Build configuration file**
    - File: **`cloudbuild.yaml`** (never Buildpacks / Autodetect)
-3. Push a new release tag or test:
+3. Merge a change to one of the included files into `main`, or run a manual test:
 
 ```bash
 gcloud config set project lockmic-11c1a
