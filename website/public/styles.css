@@ -1149,7 +1149,7 @@ kbd {
   color: var(--text);
 }
 
-/* Rate / like-dislike */
+/* Community feedback */
 .rate-card {
   max-width: 720px;
   margin: 0 auto;
@@ -1181,311 +1181,42 @@ kbd {
   gap: 20px;
   justify-content: center;
 }
-.rate-btn {
+.review-source {
+  flex: 1 1 180px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-width: min(200px, 42vw);
-  min-height: 168px;
-  padding: 28px 32px 24px;
-  border-radius: 22px;
+  padding: 20px 12px;
   border: 1px solid var(--border-strong);
-  background: rgba(0, 0, 0, 0.35);
-  color: var(--text);
-  cursor: pointer;
-  transition: transform 0.22s var(--ease), border-color 0.22s, background 0.22s, box-shadow 0.22s;
+  border-radius: 16px;
 }
-.rate-btn:hover:not(:disabled) {
-  transform: translateY(-4px) scale(1.02);
-  border-color: rgba(255, 255, 255, 0.28);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-}
-.rate-btn:disabled {
-  cursor: default;
-}
-.rate-btn.is-selected.rate-like {
-  border-color: rgba(52, 211, 153, 0.65);
-  background: linear-gradient(165deg, rgba(52, 211, 153, 0.18), rgba(52, 211, 153, 0.06));
-  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.2), 0 12px 36px rgba(52, 211, 153, 0.12);
-}
-.rate-btn.is-selected.rate-dislike {
-  border-color: rgba(248, 113, 113, 0.6);
-  background: linear-gradient(165deg, rgba(248, 113, 113, 0.16), rgba(248, 113, 113, 0.05));
-  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.18), 0 12px 36px rgba(248, 113, 113, 0.1);
-}
-.rate-emoji {
-  font-size: clamp(2.4rem, 5vw, 3rem);
-  line-height: 1;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
-}
-.rate-label {
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-}
-.rate-count {
-  font-variant-numeric: tabular-nums;
-  font-weight: 800;
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--text);
-  min-height: 1.28em;
-  min-width: 3.2em;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.rate-count.is-loading,
-.rate-count.is-empty {
-  min-width: 3.6em;
-}
-.rate-count.is-empty {
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 1.25rem;
-  letter-spacing: 0.04em;
-  color: var(--text-dim);
-}
-
-/* Odometer-shaped skeleton while counts load */
-.rate-count-skeleton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--odo-gap, 0.12em);
-}
-.rate-skel-digit {
-  width: var(--odo-w, 0.78em);
-  height: var(--odo-h, 1.28em);
-  border-radius: var(--odo-radius, 0.2em);
-  background:
-    linear-gradient(
-      100deg,
-      rgba(255, 255, 255, 0.04) 20%,
-      rgba(255, 255, 255, 0.16) 45%,
-      rgba(255, 255, 255, 0.04) 70%
-    ),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.3)),
-    #141824;
-  background-size: 220% 100%, 100% 100%, 100% 100%;
-  background-position: 100% 0, 0 0, 0 0;
-  box-shadow:
-    0 8px 18px rgba(0, 0, 0, 0.35),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  animation: rate-skel-shimmer 1.15s ease-in-out infinite;
-}
-.rate-like .rate-skel-digit {
-  background-color: #101a16;
-}
-.rate-dislike .rate-skel-digit {
-  background-color: #1a1214;
-}
-.rate-skel-digit:nth-child(2) {
-  animation-delay: 0.12s;
-}
-.rate-skel-digit:nth-child(3) {
-  animation-delay: 0.24s;
-}
-.rate-skel-digit:nth-child(4) {
-  animation-delay: 0.36s;
-}
-@keyframes rate-skel-shimmer {
-  0% {
-    background-position: 120% 0, 0 0, 0 0;
-    opacity: 0.55;
-    transform: translateY(0);
-  }
-  50% {
-    background-position: -20% 0, 0 0, 0 0;
-    opacity: 1;
-    transform: translateY(-1px);
-  }
-  100% {
-    background-position: -120% 0, 0 0, 0 0;
-    opacity: 0.55;
-    transform: translateY(0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rate-skel-digit {
-    animation: none;
-    opacity: 0.65;
-  }
-}
-.rate-btn.is-selected .rate-label {
-  color: var(--text);
-}
-
-/* Odometer-style digit rollers (full digits, smooth flip) */
-.flip-counter {
-  --odo-h: 1.28em;
-  --odo-w: 0.78em;
-  --odo-gap: 0.12em;
-  --odo-radius: 0.2em;
-  --odo-face: #141824;
-  --odo-ink: #f4f6fb;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--odo-gap);
-  font-family: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Monaco, Consolas, monospace;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  user-select: none;
-  line-height: 1;
-}
-.odo-digit {
-  position: relative;
-  width: var(--odo-w);
-  height: var(--odo-h);
-  border-radius: var(--odo-radius);
-  overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 28%, transparent 72%, rgba(0, 0, 0, 0.35)),
-    var(--odo-face);
-  box-shadow:
-    0 8px 18px rgba(0, 0, 0, 0.4),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-.odo-digit.is-comma {
-  width: 0.34em;
-  background: transparent;
-  box-shadow: none;
-  overflow: visible;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 0.08em;
-  color: var(--text-muted);
-  font-size: 0.78em;
-  font-weight: 800;
-}
-/* subtle vignette so digits read cleanly */
-.odo-digit:not(.is-comma)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.25) 0%,
-    transparent 18%,
-    transparent 82%,
-    rgba(0, 0, 0, 0.35) 100%
-  );
-}
-/* center hairline for “mechanical” look */
-.odo-digit:not(.is-comma)::after {
-  content: "";
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 50%;
-  height: 1px;
-  z-index: 3;
-  background: rgba(255, 255, 255, 0.08);
-  pointer-events: none;
-}
-.odo-ribbon {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  will-change: transform;
-  transition: transform 0.7s cubic-bezier(0.2, 0.85, 0.25, 1);
-  color: var(--odo-ink);
-  z-index: 1;
-}
-.odo-ribbon span {
+.review-source h3 { margin: 0; font-size: 1.05rem; }
+.review-source p { margin: 12px 0 20px; color: var(--text-muted); }
+.review-source .github-star-display {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: var(--odo-h);
-  flex: 0 0 var(--odo-h);
-  font-size: 0.92em;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  gap: 12px;
+  text-align: left;
 }
-.rate-like .odo-digit:not(.is-comma) {
-  --odo-face: #101a16;
-}
-.rate-dislike .odo-digit:not(.is-comma) {
-  --odo-face: #1a1214;
-}
-/* Digit tiles only — commas must stay borderless (selected state used to paint a green box on ",") */
-.rate-btn.is-selected.rate-like .odo-digit:not(.is-comma) {
-  --odo-ink: #ecfdf5;
-  box-shadow:
-    0 8px 20px rgba(16, 185, 129, 0.2),
-    inset 0 0 0 1px rgba(52, 211, 153, 0.25);
-}
-.rate-btn.is-selected.rate-dislike .odo-digit:not(.is-comma) {
-  --odo-ink: #fef2f2;
-  box-shadow:
-    0 8px 20px rgba(248, 113, 113, 0.18),
-    inset 0 0 0 1px rgba(248, 113, 113, 0.22);
-}
-.rate-btn.is-selected .odo-digit.is-comma {
-  background: transparent;
-  box-shadow: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .odo-ribbon {
-    transition: none;
-  }
-}
-.rate-remove {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 20px auto 0;
-  padding: 8px 16px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.25);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s var(--ease);
-}
-.rate-remove:hover:not(:disabled) {
-  color: var(--text);
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.06);
-  transform: translateY(-1px);
-}
-.rate-remove:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-.rate-remove[hidden] {
-  display: none;
-}
-.rate-status {
-  min-height: 1.5em;
-  margin: 14px 0 0;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--accent);
-}
+.github-star-icon { color: #f5c96a; font-size: 2.5rem; line-height: 1; }
+.github-star-display strong { display: block; color: var(--text); font-size: 1.65rem; line-height: 1.1; }
+.github-star-caption { display: block; font-size: 0.8rem; margin-top: 4px; }
+.review-source .btn { margin-top: auto; }
+.press-mentions { margin-top: 36px; padding: clamp(20px, 4vw, 30px); color: #29251f; background: #f0eadc; text-align: left; }
+.press-masthead { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 2px solid #29251f; border-bottom: 3px double #29251f; padding: 10px 0; }
+.press-masthead span { font: 600 0.6rem/1.2 system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; }
+.press-heading { margin: 0; text-align: center; font: 700 clamp(1.4rem, 4vw, 2.1rem)/1 Georgia, serif; letter-spacing: -0.04em; }
+.press-deck { margin: 12px 0 0; text-align: center; font: 600 0.65rem/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.13em; }
+.press-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
+.press-mentions blockquote { margin: 0; padding-top: 14px; border-top: 1px solid #a9a093; }
+.press-source { font: 700 1.1rem/1.2 Georgia, serif; }
+.press-mentions blockquote p { margin: 10px 0; font: 1rem/1.5 Georgia, serif; }
+.press-mentions cite { font: 600 0.75rem/1.4 system-ui, sans-serif; }
+.press-mentions cite a { color: #39352e; text-underline-offset: 3px; }
+.press-developer { margin: 22px 0 0; padding-top: 12px; border-top: 3px double #29251f; font: 0.75rem/1.5 system-ui, sans-serif; }
+.press-developer a { color: inherit; text-underline-offset: 3px; }
 .rate-note {
-  margin: 16px 0 0;
+  margin: 24px 0 0;
   font-size: 0.9rem;
   color: var(--text-dim);
 }
@@ -1494,20 +1225,13 @@ kbd {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.rate-note a:hover {
-  color: var(--text);
-}
+.rate-note a:hover { color: var(--text); }
 
 @media (max-width: 480px) {
-  .rate-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .rate-btn {
-    min-width: 0;
-    width: 100%;
-    min-height: 140px;
-  }
+  .rate-actions { flex-direction: column; align-items: stretch; }
+  .press-masthead span { display: none; }
+  .press-masthead { justify-content: center; }
+  .press-columns { grid-template-columns: 1fr; gap: 18px; }
 }
 
 /* Download */

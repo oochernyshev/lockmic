@@ -773,44 +773,67 @@ open /Applications/LockMic.app</code></pre>
       </div>
     </section>
 
-    <!-- Rate / like-dislike (after FAQ) -->
+    <!-- Community feedback -->
     <section class="section" id="rate" aria-labelledby="rate-heading">
       <div class="rate-card reveal">
         <p class="eyebrow">Community</p>
-        <h2 id="rate-heading">Do you like LockMic?</h2>
-        <p class="section-lead rate-lead">One vote per browser — remove it anytime. Counts update for everyone.</p>
-        <div class="rate-actions" role="group" aria-label="Like or dislike LockMic">
-          <button type="button" class="rate-btn rate-like" id="voteLike" aria-pressed="false">
-            <span class="rate-emoji" aria-hidden="true">👍</span>
-            <span class="rate-label">Like</span>
-            <span class="rate-count flip-counter is-loading" id="likeCount" aria-busy="true" aria-label="Loading likes">
-              <span class="rate-count-skeleton" aria-hidden="true">
-                <span class="rate-skel-digit"></span>
-                <span class="rate-skel-digit"></span>
-                <span class="rate-skel-digit"></span>
-                <span class="rate-skel-digit"></span>
-              </span>
-            </span>
-          </button>
-          <button type="button" class="rate-btn rate-dislike" id="voteDislike" aria-pressed="false">
-            <span class="rate-emoji" aria-hidden="true">👎</span>
-            <span class="rate-label">Dislike</span>
-            <span class="rate-count flip-counter is-loading" id="dislikeCount" aria-busy="true"
-              aria-label="Loading dislikes">
-              <span class="rate-count-skeleton" aria-hidden="true">
-                <span class="rate-skel-digit"></span>
-                <span class="rate-skel-digit"></span>
-              </span>
-            </span>
-          </button>
+        <h2 id="rate-heading">Share your experience</h2>
+        <p class="section-lead rate-lead">Your feedback helps make LockMic better.</p>
+        <div class="rate-actions">
+          <div class="review-source">
+            <h3>Mac App Store</h3>
+            <p id="appStoreRating" aria-live="polite">Loading US ratings…</p>
+            <a class="btn btn-primary" href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank">Read or write a review</a>
+          </div>
+          <div class="review-source">
+            <h3>GitHub</h3>
+            <p class="github-star-display" aria-live="polite"><span class="github-star-icon" aria-hidden="true">★</span><span><strong id="githubStars">—</strong><span class="github-star-caption" id="githubStarsLabel">Loading GitHub stars</span></span></p>
+            <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">View on GitHub</a>
+          </div>
+          <div class="review-source">
+            <h3>Product Hunt</h3>
+            <p>See community feedback</p>
+            <a class="btn btn-ghost" href="https://www.producthunt.com/products/lockmic" rel="noopener noreferrer" target="_blank">View on Product Hunt</a>
+          </div>
         </div>
-        <button type="button" class="rate-remove" id="voteRemove" hidden>Remove vote</button>
-        <p class="rate-status" id="voteStatus" role="status" aria-live="polite"></p>
-        <p class="rate-note">
-          Want to say more?
-          <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer"
-            target="_blank">Send feedback on GitHub</a>
-        </p>
+        <div class="press-mentions" aria-label="LockMic around the web">
+          <div class="press-masthead"><span>Community edition</span><p class="press-heading">The LockMic Review</p><span>From the web</span></div>
+          <p class="press-deck">From reviews and app directories</p>
+          <div class="press-columns">
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Après plusieurs essais, il me semble bien que LockMic est un bon choix.”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/flash-du-samedi-8-aout-2026/" rel="noopener noreferrer" target="_blank">Read the review in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">OpenMacApps</span>
+            <p>“Menu bar tool that mutes all microphones with a global hotkey, push-to-talk shortcuts and an on-screen indicator.”</p>
+            <cite><a href="https://openmacapps.com/apps/lockmic/" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac App Index</span>
+            <p>“macOS menu bar app for muting microphone inputs across the system using Core Audio.”</p>
+            <cite><a href="https://macappindex.com/apps/lockmic" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Gérez au mieux les microphones sur votre Mac”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/trouvailles-en-vrac/" rel="noopener noreferrer" target="_blank">Read the article in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac Utils · France</span>
+            <p lang="fr">“Contrôle global du microphone via la barre de menu”</p>
+            <cite><a href="https://mac-utils.com/lockmic-q/" rel="noopener noreferrer" target="_blank">Read the listing in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">AlternativeTo</span>
+            <p>Explore LockMic and related applications.</p>
+            <cite><a href="https://alternativeto.net/software/lockmic/about/" rel="noopener noreferrer" target="_blank">View the listing ↗</a></cite>
+          </blockquote>
+          </div>
+          <p class="press-developer">From the developer: <a href="https://dev.to/oleg_chernyshev_6c214cc1d/muting-the-mic-for-every-app-on-macos-with-core-audio-570k" rel="noopener noreferrer" target="_blank">DEV Community article</a> · <a href="https://www.reddit.com/r/appledevelopers/comments/1vtdl46/macos_still_has_no_global_mic_mute_i_built_one_at/" rel="noopener noreferrer" target="_blank">Reddit discussion</a></p>
+        </div>
+        <p class="rate-note">Have a suggestion or an issue? <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer" target="_blank">Send feedback on GitHub</a></p>
       </div>
     </section>
 
