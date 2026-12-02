@@ -32,16 +32,15 @@ website/public/
   styles.css
   main.js         # landing page interactions
   assets/         # logo, icons, OG image
-firestore.rules   # denies client access
-firebase.json     # hosting + firestore config (repo root)
+firebase.json     # hosting config (repo root)
 .firebaserc       # default Firebase project id
-cloudbuild.yaml   # CI deploy (hosting + firestore rules)
+cloudbuild.yaml   # CI deploy (hosting)
 ```
 
 ### Community feedback
 
 The site links to the Mac App Store, GitHub, and Product Hunt for reviews and feedback.
-The former Firestore vote counters are no longer used; client access is denied by the rules.
+The former Firestore vote counters are no longer used.
 
 ## Deploy
 
@@ -79,7 +78,7 @@ Workflow file: [`.github/workflows/firebase-hosting.yml`](../.github/workflows/f
 
 ### Cloud Build (automatic deploy from main)
 
-The `LockMic-main-deploy` trigger deploys automatically when changes to the site, Firebase configuration, Firestore rules, or `cloudbuild.yaml` are pushed to `main`. The existing release-tag trigger also deploys release tags. The deployment publishes Hosting and Firestore rules.
+The `LockMic-main-deploy` trigger deploys automatically when changes to the site, Firebase configuration, or `cloudbuild.yaml` are pushed to `main`. The existing release-tag trigger also deploys release tags. The deployment publishes Hosting.
 
 ```bash
 # One-time IAM/APIs (owner on lockmic-11c1a)
@@ -92,7 +91,7 @@ Then in **Google Cloud Console** (project **lockmic-11c1a**):
 2. **Cloud Build → Triggers → Create trigger**
    - Event: **Push to a branch**
    - Branch: `^main$`
-   - Included files: `website/public/**`, `firebase.json`, `.firebaserc`, `firestore.rules`, `cloudbuild.yaml`
+   - Included files: `website/public/**`, `firebase.json`, `.firebaserc`, `cloudbuild.yaml`
    - Configuration: **Cloud Build configuration file**
    - File: **`cloudbuild.yaml`** (never Buildpacks / Autodetect)
 3. Merge a change to one of the included files into `main`, or run a manual test:
