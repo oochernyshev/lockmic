@@ -1181,6 +1181,18 @@ kbd {
   gap: 20px;
   justify-content: center;
 }
+.review-source {
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+}
+.review-source h3 { margin: 0; font-size: 1.05rem; }
+.review-source p { margin: 12px 0 20px; color: var(--text-muted); }
+.review-source .btn { margin-top: auto; }
 .rate-note {
   margin: 24px 0 0;
   font-size: 0.9rem;

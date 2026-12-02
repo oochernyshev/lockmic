@@ -546,4 +546,36 @@
       .catch(() => {});
   }
 
+  // Public, read-only summaries; links remain usable if either API is unavailable.
+  const appStoreRating = document.getElementById("appStoreRating");
+  if (appStoreRating) {
+    fetch("https://itunes.apple.com/lookup?id=6813446039&entity=macSoftware&country=us")
+      .then((response) => {
+        if (!response.ok) throw new Error("App Store lookup failed");
+        return response.json();
+      })
+      .then(({ results }) => {
+        const app = results && results[0];
+        if (!app || !Number.isFinite(app.userRatingCount)) throw new Error("Missing rating");
+        const count = app.userRatingCount;
+        appStoreRating.textContent = count > 0 && Number.isFinite(app.averageUserRating)
+          ? `${app.averageUserRating.toFixed(1)} / 5 · ${count.toLocaleString()} US rating${count === 1 ? "" : "s"}`
+          : "No US ratings yet";
+      })
+      .catch(() => { appStoreRating.textContent = "Ratings unavailable"; });
+  }
+
+  const githubStars = document.getElementById("githubStars");
+  if (githubStars) {
+    fetch("https://api.github.com/repos/oochernyshev/lockmic")
+      .then((response) => {
+        if (!response.ok) throw new Error("GitHub lookup failed");
+        return response.json();
+      })
+      .then((repo) => {
+        if (!Number.isFinite(repo.stargazers_count)) throw new Error("Missing stars");
+        githubStars.textContent = `${repo.stargazers_count.toLocaleString()} GitHub stars`;
+      })
+      .catch(() => { githubStars.textContent = "Star count unavailable"; });
+  }
 })();
