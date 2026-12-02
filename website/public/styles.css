@@ -1207,9 +1207,10 @@ kbd {
 .press-masthead span { font: 600 0.6rem/1.2 system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; }
 .press-heading { margin: 0; text-align: center; font: 700 clamp(1.4rem, 4vw, 2.1rem)/1 Georgia, serif; letter-spacing: -0.04em; }
 .press-deck { margin: 12px 0 0; text-align: center; font: 600 0.65rem/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.13em; }
-.press-columns { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; }
+.press-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; }
 .press-mentions blockquote { margin: 0; padding: 0 20px 0 0; }
-.press-mentions blockquote + blockquote { padding: 0 0 0 20px; border-left: 1px solid #a9a093; }
+.press-mentions blockquote + blockquote { padding: 0 20px; border-left: 1px solid #a9a093; }
+.press-mentions blockquote:last-child { padding-right: 0; }
 .press-source { font: 700 1.1rem/1.2 Georgia, serif; }
 .press-mentions blockquote p { margin: 10px 0; font: 1rem/1.5 Georgia, serif; }
 .press-mentions cite { font: 600 0.75rem/1.4 system-ui, sans-serif; }
