@@ -92,7 +92,7 @@ Then in **Google Cloud Console** (project **lockmic-11c1a**):
 2. **Cloud Build → Triggers → Create trigger**
    - Event: **Push to a branch**
    - Branch: `^main$`
-   - Included files: `website/public/**`, `firebase.json`, `.firebaserc`, `firestore.rules`, `firestore.indexes.json`, `cloudbuild.yaml`
+   - Included files: `website/public/**`, `firebase.json`, `.firebaserc`, `firestore.rules`, `cloudbuild.yaml`
    - Configuration: **Cloud Build configuration file**
    - File: **`cloudbuild.yaml`** (never Buildpacks / Autodetect)
 3. Merge a change to one of the included files into `main`, or run a manual test:
