@@ -566,6 +566,7 @@
   }
 
   const githubStars = document.getElementById("githubStars");
+  const githubStarsLabel = document.getElementById("githubStarsLabel");
   if (githubStars) {
     fetch("https://api.github.com/repos/oochernyshev/lockmic")
       .then((response) => {
@@ -574,8 +575,12 @@
       })
       .then((repo) => {
         if (!Number.isFinite(repo.stargazers_count)) throw new Error("Missing stars");
-        githubStars.textContent = `${repo.stargazers_count.toLocaleString()} GitHub stars`;
+        githubStars.textContent = repo.stargazers_count.toLocaleString();
+        if (githubStarsLabel) githubStarsLabel.textContent = repo.stargazers_count === 1 ? "GitHub star" : "GitHub stars";
       })
-      .catch(() => { githubStars.textContent = "Star count unavailable"; });
+      .catch(() => {
+        githubStars.textContent = "—";
+        if (githubStarsLabel) githubStarsLabel.textContent = "Star count unavailable";
+      });
   }
 })();

@@ -1192,6 +1192,15 @@ kbd {
 }
 .review-source h3 { margin: 0; font-size: 1.05rem; }
 .review-source p { margin: 12px 0 20px; color: var(--text-muted); }
+.review-source .github-star-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.github-star-icon { color: #f5c96a; font-size: 2.5rem; line-height: 1; }
+.github-star-display strong { display: block; color: var(--text); font-size: 1.65rem; line-height: 1.1; }
+.github-star-caption { display: block; font-size: 0.8rem; margin-top: 4px; }
 .review-source .btn { margin-top: auto; }
 .rate-note {
   margin: 24px 0 0;
