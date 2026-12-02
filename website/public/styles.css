@@ -1202,12 +1202,18 @@ kbd {
 .github-star-display strong { display: block; color: var(--text); font-size: 1.65rem; line-height: 1.1; }
 .github-star-caption { display: block; font-size: 0.8rem; margin-top: 4px; }
 .review-source .btn { margin-top: auto; }
-.press-mentions { margin-top: 36px; text-align: left; }
-.press-heading { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
-.press-mentions blockquote { margin: 12px 0; padding: 16px 20px; border-left: 2px solid var(--border-strong); background: rgba(255, 255, 255, 0.03); border-radius: 0 12px 12px 0; }
-.press-mentions blockquote p { margin: 0 0 8px; }
-.press-mentions cite { font-size: 0.85rem; font-style: normal; color: var(--text-muted); }
-.press-mentions cite a { color: inherit; text-underline-offset: 3px; }
+.press-mentions { margin-top: 36px; padding: clamp(20px, 4vw, 30px); color: #29251f; background: #f0eadc; text-align: left; }
+.press-masthead { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 2px solid #29251f; border-bottom: 3px double #29251f; padding: 10px 0; }
+.press-masthead span { font: 600 0.6rem/1.2 system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; }
+.press-heading { margin: 0; text-align: center; font: 700 clamp(1.4rem, 4vw, 2.1rem)/1 Georgia, serif; letter-spacing: -0.04em; }
+.press-deck { margin: 12px 0 0; text-align: center; font: 600 0.65rem/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.13em; }
+.press-columns { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; }
+.press-mentions blockquote { margin: 0; padding: 0 20px 0 0; }
+.press-mentions blockquote + blockquote { padding: 0 0 0 20px; border-left: 1px solid #a9a093; }
+.press-source { font: 700 1.1rem/1.2 Georgia, serif; }
+.press-mentions blockquote p { margin: 10px 0; font: 1rem/1.5 Georgia, serif; }
+.press-mentions cite { font: 600 0.75rem/1.4 system-ui, sans-serif; }
+.press-mentions cite a { color: #39352e; text-underline-offset: 3px; }
 .rate-note {
   margin: 24px 0 0;
   font-size: 0.9rem;
@@ -1222,6 +1228,10 @@ kbd {
 
 @media (max-width: 480px) {
   .rate-actions { flex-direction: column; align-items: stretch; }
+  .press-masthead span { display: none; }
+  .press-masthead { justify-content: center; }
+  .press-columns { grid-template-columns: 1fr; gap: 18px; }
+  .press-mentions blockquote + blockquote { padding: 18px 0 0; border-left: 0; border-top: 1px solid #a9a093; }
 }
 
 /* Download */
