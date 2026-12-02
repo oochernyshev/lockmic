@@ -30,26 +30,18 @@ firebase serve --only hosting
 website/public/
   index.html      # landing page
   styles.css
-  main.js         # includes Firestore vote counters
+  main.js         # landing page interactions
   assets/         # logo, icons, OG image
-firestore.rules   # ±1-only rules for public/votes
+firestore.rules   # denies client access
 firebase.json     # hosting + firestore config (repo root)
 .firebaserc       # default Firebase project id
 cloudbuild.yaml   # CI deploy (hosting + firestore rules)
 ```
 
-### Vote counters
+### Community feedback
 
-Likes/dislikes are stored in Firestore `public/votes` (seeded to historical totals).
-
-Security rules allow public **read** and updates of exactly **±1** on `likes` or `dislikes`,
-and require a short-lived **SHA-256 proof** (`_p` / `_t`) of:
-
-`salt:utcDay:field:delta:prevCount`
-
-That blocks casual unauthenticated API spam (no proof / replay / arbitrary set).
-It is **not** strong auth — the salt ships in the website JS (split) and can be reverse-engineered.
-Create/delete/seed still require admin credentials.
+The site links to the Mac App Store, GitHub, and Product Hunt for reviews and feedback.
+The former Firestore vote counters are no longer used; client access is denied by the rules.
 
 ## Deploy
 
