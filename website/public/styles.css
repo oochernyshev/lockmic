@@ -1202,6 +1202,12 @@ kbd {
 .github-star-display strong { display: block; color: var(--text); font-size: 1.65rem; line-height: 1.1; }
 .github-star-caption { display: block; font-size: 0.8rem; margin-top: 4px; }
 .review-source .btn { margin-top: auto; }
+.press-mentions { margin-top: 36px; text-align: left; }
+.press-heading { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.press-mentions blockquote { margin: 12px 0; padding: 16px 20px; border-left: 2px solid var(--border-strong); background: rgba(255, 255, 255, 0.03); border-radius: 0 12px 12px 0; }
+.press-mentions blockquote p { margin: 0 0 8px; }
+.press-mentions cite { font-size: 0.85rem; font-style: normal; color: var(--text-muted); }
+.press-mentions cite a { color: inherit; text-underline-offset: 3px; }
 .rate-note {
   margin: 24px 0 0;
   font-size: 0.9rem;
