@@ -1618,7 +1618,8 @@ kbd {
   max-width: 100%;
 }
 .footer-badge-useful img {
-  height: 48px;
+  height: 56px;
+  width: 210px;
 }
 
 /* Reveal on scroll */
