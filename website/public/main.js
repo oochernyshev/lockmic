@@ -568,13 +568,13 @@
   const githubStars = document.getElementById("githubStars");
   const githubStarsLabel = document.getElementById("githubStarsLabel");
   if (githubStars) {
-    fetch("https://api.github.com/repos/oochernyshev/lockmic")
+    fetch("https://storage.googleapis.com/lockmic-11c1a-site-stats/github-stars.json")
       .then((response) => {
-        if (!response.ok) throw new Error("GitHub lookup failed");
+        if (!response.ok) throw new Error("GitHub star snapshot unavailable");
         return response.json();
       })
       .then((repo) => {
-        if (!Number.isFinite(repo.stargazers_count)) throw new Error("Missing stars");
+        if (!Number.isSafeInteger(repo.stargazers_count) || repo.stargazers_count < 0) throw new Error("Invalid star count");
         githubStars.textContent = repo.stargazers_count.toLocaleString();
         if (githubStarsLabel) githubStarsLabel.textContent = repo.stargazers_count === 1 ? "GitHub star" : "GitHub stars";
       })

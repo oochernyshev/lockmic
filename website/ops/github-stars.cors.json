@@ -1,0 +1,7 @@
+[
+  {
+    "origin": ["https://lockmic.com", "https://lockmic-11c1a.web.app", "https://lockmic-11c1a.firebaseapp.com"],
+    "method": ["GET"],
+    "maxAgeSeconds": 3600
+  }
+]
