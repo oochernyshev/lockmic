@@ -1,0 +1,29 @@
+main:
+  steps:
+    - fetchRepo:
+        call: http.get
+        args:
+          url: https://api.github.com/repos/oochernyshev/lockmic
+          headers:
+            Accept: application/vnd.github+json
+            User-Agent: LockMic-star-count
+          timeout: 20
+        result: repo
+    - readCount:
+        assign:
+          - count: ${map.get(repo.body, "stargazers_count")}
+    - validateCount:
+        switch:
+          - condition: ${get_type(count) != "integer" or count < 0}
+            raise: Invalid GitHub star count
+    - publishSnapshot:
+        call: http.put
+        args:
+          url: https://storage.googleapis.com/lockmic-11c1a-site-stats/github-stars.json
+          auth:
+            type: OAuth2
+          headers:
+            Content-Type: application/json
+            Cache-Control: public, max-age=3600
+          body:
+            stargazers_count: ${count}

@@ -158,7 +158,7 @@ build unsandboxed.
 
 ### 4. Website
 
-Pushing a release tag `vX.Y.Z` triggers **Cloud Build** in `us-central1` → Firebase Hosting (`cloudbuild.yaml`). Merging a PR into `main` does not deploy the site. `website/public/main.js` also rewrites the DMG button from `GET /repos/oochernyshev/lockmic/releases/latest`, but JSON-LD and the visible “Get LockMic X.Y.Z” heading stay whatever you committed in `index.html`.
+Pushing a release tag `vX.Y.Z` triggers **Cloud Build** in `us-central1` → Firebase Hosting (`cloudbuild.yaml`). Merging website changes into `main` also deploys the site through the `LockMic-main-deploy` trigger. `website/public/main.js` also rewrites the DMG button from `GET /repos/oochernyshev/lockmic/releases/latest`, but JSON-LD and the visible “Get LockMic X.Y.Z” heading stay whatever you committed in `index.html`.
 
 Do **not** `cd website/public && firebase deploy` (`firebase.json` is at the repo root). Manual deploy only if CI did not run:
 
@@ -169,6 +169,22 @@ gcloud builds submit --config cloudbuild.yaml .
 ```
 
 Local preview: `cd website/public && python3 -m http.server 8080`
+
+#### GitHub star count
+
+Cloud Scheduler runs `lockmic-github-stars` daily at 05:17 UTC in `us-central1`. The Workflow fetches the count and publishes it to the dedicated public bucket `gs://lockmic-11c1a-site-stats`. If GitHub fails or returns an invalid count, the previous snapshot stays available.
+
+To update the Workflow after merging a change or trigger a refresh manually:
+
+```sh
+gcloud workflows deploy lockmic-github-stars --project=lockmic-11c1a \
+  --location=us-central1 --source=website/ops/github-stars.workflow.yaml \
+  --service-account=lockmic-stars-writer@lockmic-11c1a.iam.gserviceaccount.com
+gcloud scheduler jobs run lockmic-github-stars --project=lockmic-11c1a --location=us-central1
+gcloud workflows executions list lockmic-github-stars --project=lockmic-11c1a --location=us-central1 --limit=3
+```
+
+The public snapshot is cached for up to one hour. Bucket CORS settings are in `website/ops/github-stars.cors.json`.
 
 ### 5. Check the ship
 
