@@ -1621,6 +1621,9 @@ kbd {
   height: 56px;
   width: 210px;
 }
+.footer-badge-macapp-directory img {
+  height: 54px;
+}
 
 /* Reveal on scroll */
 .reveal {
