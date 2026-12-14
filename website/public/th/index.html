@@ -77,13 +77,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
-    window.__lmWipe = function (rtl) {
+    window.__lmWipe = function () {
       var d = document.createElement("div");
       d.setAttribute("aria-hidden", "true");
       var bg = "#07080d";
-      d.style.cssText = "position:fixed;top:0;bottom:0;left:0;width:200vw;z-index:2147483000;pointer-events:none;will-change:transform;" +
-        "background:linear-gradient(" + (rtl ? "270deg" : "90deg") + ",rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 27%," + bg + " 33%," + bg + " 67%,rgba(120,130,255,.22) 73%,rgba(7,8,13,0) 100%)";
-      d.style.transform = "translateX(" + (rtl ? "" : "-") + "200vw)";
+      d.style.cssText = "position:fixed;left:0;right:0;top:0;height:200vh;z-index:2147483000;pointer-events:none;will-change:transform;" +
+        "background:linear-gradient(180deg,rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 27%," + bg + " 33%," + bg + " 67%,rgba(120,130,255,.22) 73%,rgba(7,8,13,0) 100%)";
+      d.style.transform = "translateY(-200vh)";
       (document.body || document.documentElement).appendChild(d);
       return d;
     };
@@ -91,12 +91,13 @@
       if (sessionStorage.getItem("lockmic-lang-wipe")) {
         sessionStorage.removeItem("lockmic-lang-wipe");
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
-          var rtl = document.documentElement.dir === "rtl";
-          var cover = window.__lmWipe(rtl);
-          var sign = rtl ? "" : "-";
-          cover.style.transform = "translateX(" + sign + "50vw)";
+          var cover = window.__lmWipe();
+          cover.style.transform = "translateY(-50vh)";
+          var started = false;
           var out = function () {
-            cover.animate([{ transform: "translateX(" + sign + "50vw)" }, { transform: "translateX(" + (rtl ? "-" : "") + "100vw)" }],
+            if (started) return;
+            started = true;
+            cover.animate([{ transform: "translateY(-50vh)" }, { transform: "translateY(100vh)" }],
               { duration: 650, easing: "cubic-bezier(.2,0,.3,1)", fill: "forwards" }).onfinish = function () { cover.remove(); };
           };
           window.addEventListener("load", function () { setTimeout(out, 60); });
@@ -105,7 +106,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n11" />
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n12" />
   <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
@@ -874,7 +875,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "ปิดเมนู", "js.film.locking": "กำลังล็อก…", "js.film.live.caption": "ไมค์เปิดอยู่ · ระบบได้ยินคุณ", "js.film.locking.caption": "การปิดเสียงของ Core Audio กำลังทำงาน", "js.film.muted": "ปิดเสียงแล้ว", "js.film.muted.caption": "ล็อกการปิดเสียงทั้งระบบแล้ว", "js.film.hint.mid": "เลื่อนต่อไป…", "js.film.hint.end": "ปิดเสียงทั้งระบบ", "js.hud.aria.muted": "เดโม HUD แบบลอย: ปิดเสียงอยู่ คลิกเพื่อเปิดเสียง", "js.menubar.aria.muted": "เดโมปุ่มปิดเสียงบนเมนูบาร์: ปิดเสียงอยู่", "js.copy.done": "คัดลอกแล้ว", "js.copy.failed": "ไม่สำเร็จ", "js.rating.one": "{avg} / 5 · {count} คะแนนจากสหรัฐอเมริกา", "js.rating.other": "{avg} / 5 · {count} คะแนนจากสหรัฐอเมริกา", "js.rating.none": "ยังไม่มีคะแนนจากสหรัฐอเมริกา", "js.rating.unavailable": "ไม่มีข้อมูลคะแนน", "js.stars.one": "ดาวบน GitHub", "js.stars.other": "ดาวบน GitHub", "js.stars.unavailable": "ไม่มีข้อมูลจำนวนดาว", "js.menu.open": "เปิดเมนู", "js.film.live": "สด", "js.film.hint.start": "เลื่อนเพื่อล็อกไมค์", "js.hud.muted": "ปิดเสียงแล้ว", "js.hud.unmuted": "เปิดเสียงอยู่", "js.hud.aria.unmuted": "เดโม HUD แบบลอย: เปิดเสียงอยู่ คลิกเพื่อปิดเสียง", "js.menubar.aria.unmuted": "เดโมปุ่มปิดเสียงบนเมนูบาร์: เปิดเสียงอยู่", "js.copy.label": "คัดลอก"};</script>
-  <script src="/main.js?v=2.0.3-i18n11" defer></script>
+  <script src="/main.js?v=2.0.3-i18n12" defer></script>
 </body>
 
 </html>

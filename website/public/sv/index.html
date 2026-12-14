@@ -77,13 +77,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
-    window.__lmWipe = function (rtl) {
+    window.__lmWipe = function () {
       var d = document.createElement("div");
       d.setAttribute("aria-hidden", "true");
       var bg = "#07080d";
-      d.style.cssText = "position:fixed;top:0;bottom:0;left:0;width:200vw;z-index:2147483000;pointer-events:none;will-change:transform;" +
-        "background:linear-gradient(" + (rtl ? "270deg" : "90deg") + ",rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 27%," + bg + " 33%," + bg + " 67%,rgba(120,130,255,.22) 73%,rgba(7,8,13,0) 100%)";
-      d.style.transform = "translateX(" + (rtl ? "" : "-") + "200vw)";
+      d.style.cssText = "position:fixed;left:0;right:0;top:0;height:200vh;z-index:2147483000;pointer-events:none;will-change:transform;" +
+        "background:linear-gradient(180deg,rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 27%," + bg + " 33%," + bg + " 67%,rgba(120,130,255,.22) 73%,rgba(7,8,13,0) 100%)";
+      d.style.transform = "translateY(-200vh)";
       (document.body || document.documentElement).appendChild(d);
       return d;
     };
@@ -91,12 +91,13 @@
       if (sessionStorage.getItem("lockmic-lang-wipe")) {
         sessionStorage.removeItem("lockmic-lang-wipe");
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
-          var rtl = document.documentElement.dir === "rtl";
-          var cover = window.__lmWipe(rtl);
-          var sign = rtl ? "" : "-";
-          cover.style.transform = "translateX(" + sign + "50vw)";
+          var cover = window.__lmWipe();
+          cover.style.transform = "translateY(-50vh)";
+          var started = false;
           var out = function () {
-            cover.animate([{ transform: "translateX(" + sign + "50vw)" }, { transform: "translateX(" + (rtl ? "-" : "") + "100vw)" }],
+            if (started) return;
+            started = true;
+            cover.animate([{ transform: "translateY(-50vh)" }, { transform: "translateY(100vh)" }],
               { duration: 650, easing: "cubic-bezier(.2,0,.3,1)", fill: "forwards" }).onfinish = function () { cover.remove(); };
           };
           window.addEventListener("load", function () { setTimeout(out, 60); });
@@ -105,7 +106,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n11" />
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n12" />
   <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
@@ -874,7 +875,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "Stäng menyn", "js.film.locking": "Låser…", "js.film.live.caption": "Mikrofonen är öppen · systemet hör dig", "js.film.locking.caption": "Core Audio-avstängningen aktiveras", "js.film.muted": "Avstängd", "js.film.muted.caption": "Systemavstängningen är låst", "js.film.hint.mid": "Fortsätt scrolla…", "js.film.hint.end": "Avstängd i hela systemet", "js.hud.aria.muted": "Demo av det flytande HUD:et: avstängd. Klicka för att slå på.", "js.menubar.aria.muted": "Demo av avstängningsknappen i menyraden: avstängd", "js.copy.done": "Kopierat", "js.copy.failed": "Misslyckades", "js.rating.one": "{avg} / 5 · {count} omdöme från USA", "js.rating.other": "{avg} / 5 · {count} omdömen från USA", "js.rating.none": "Inga omdömen från USA ännu", "js.rating.unavailable": "Omdömen är inte tillgängliga", "js.stars.one": "GitHub-stjärna", "js.stars.other": "GitHub-stjärnor", "js.stars.unavailable": "Antal stjärnor är inte tillgängligt", "js.menu.open": "Öppna menyn", "js.film.live": "Live", "js.film.hint.start": "Scrolla för att låsa mikrofonen", "js.hud.muted": "Avstängd", "js.hud.unmuted": "Ej avstängd", "js.hud.aria.unmuted": "Demo av det flytande HUD:et: ej avstängd. Klicka för att stänga av.", "js.menubar.aria.unmuted": "Demo av avstängningsknappen i menyraden: ej avstängd", "js.copy.label": "Kopiera"};</script>
-  <script src="/main.js?v=2.0.3-i18n11" defer></script>
+  <script src="/main.js?v=2.0.3-i18n12" defer></script>
 </body>
 
 </html>

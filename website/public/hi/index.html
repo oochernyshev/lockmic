@@ -77,13 +77,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
-    window.__lmWipe = function (rtl) {
+    window.__lmWipe = function () {
       var d = document.createElement("div");
       d.setAttribute("aria-hidden", "true");
       var bg = "#07080d";
-      d.style.cssText = "position:fixed;top:0;bottom:0;left:0;width:200vw;z-index:2147483000;pointer-events:none;will-change:transform;" +
-        "background:linear-gradient(" + (rtl ? "270deg" : "90deg") + ",rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 27%," + bg + " 33%," + bg + " 67%,rgba(120,130,255,.22) 73%,rgba(7,8,13,0) 100%)";
-      d.style.transform = "translateX(" + (rtl ? "" : "-") + "200vw)";
+      d.style.cssText = "position:fixed;left:0;right:0;top:0;height:200vh;z-index:2147483000;pointer-events:none;will-change:transform;" +
+        "background:linear-gradient(180deg,rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 27%," + bg + " 33%," + bg + " 67%,rgba(120,130,255,.22) 73%,rgba(7,8,13,0) 100%)";
+      d.style.transform = "translateY(-200vh)";
       (document.body || document.documentElement).appendChild(d);
       return d;
     };
@@ -91,12 +91,13 @@
       if (sessionStorage.getItem("lockmic-lang-wipe")) {
         sessionStorage.removeItem("lockmic-lang-wipe");
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
-          var rtl = document.documentElement.dir === "rtl";
-          var cover = window.__lmWipe(rtl);
-          var sign = rtl ? "" : "-";
-          cover.style.transform = "translateX(" + sign + "50vw)";
+          var cover = window.__lmWipe();
+          cover.style.transform = "translateY(-50vh)";
+          var started = false;
           var out = function () {
-            cover.animate([{ transform: "translateX(" + sign + "50vw)" }, { transform: "translateX(" + (rtl ? "-" : "") + "100vw)" }],
+            if (started) return;
+            started = true;
+            cover.animate([{ transform: "translateY(-50vh)" }, { transform: "translateY(100vh)" }],
               { duration: 650, easing: "cubic-bezier(.2,0,.3,1)", fill: "forwards" }).onfinish = function () { cover.remove(); };
           };
           window.addEventListener("load", function () { setTimeout(out, 60); });
@@ -105,7 +106,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n11" />
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n12" />
   <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
@@ -874,7 +875,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "मेनू बंद करें", "js.film.locking": "लॉक हो रहा है…", "js.film.live.caption": "माइक चालू · सिस्टम आपको सुन रहा है", "js.film.locking.caption": "Core Audio म्यूट लग रहा है", "js.film.muted": "म्यूट", "js.film.muted.caption": "सिस्टम म्यूट लॉक हो गया", "js.film.hint.mid": "स्क्रॉल करते रहें…", "js.film.hint.end": "पूरे सिस्टम में म्यूट", "js.hud.aria.muted": "फ़्लोटिंग HUD का डेमो: म्यूट। अनम्यूट करने के लिए क्लिक करें।", "js.menubar.aria.muted": "मेनू बार म्यूट बटन का डेमो: म्यूट", "js.copy.done": "कॉपी हो गया", "js.copy.failed": "विफल", "js.rating.one": "{avg} / 5 · {count} अमेरिकी रेटिंग", "js.rating.other": "{avg} / 5 · {count} अमेरिकी रेटिंग", "js.rating.none": "अभी कोई अमेरिकी रेटिंग नहीं", "js.rating.unavailable": "रेटिंग उपलब्ध नहीं", "js.stars.one": "GitHub स्टार", "js.stars.other": "GitHub स्टार", "js.stars.unavailable": "स्टार की संख्या उपलब्ध नहीं", "js.menu.open": "मेनू खोलें", "js.film.live": "लाइव", "js.film.hint.start": "माइक लॉक करने के लिए स्क्रॉल करें", "js.hud.muted": "म्यूट", "js.hud.unmuted": "अनम्यूट", "js.hud.aria.unmuted": "फ़्लोटिंग HUD का डेमो: अनम्यूट। म्यूट करने के लिए क्लिक करें।", "js.menubar.aria.unmuted": "मेनू बार म्यूट बटन का डेमो: अनम्यूट", "js.copy.label": "कॉपी करें"};</script>
-  <script src="/main.js?v=2.0.3-i18n11" defer></script>
+  <script src="/main.js?v=2.0.3-i18n12" defer></script>
 </body>
 
 </html>

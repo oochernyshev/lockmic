@@ -653,9 +653,8 @@
       } catch (err) { /* ignore */ }
       window.location.href = href;
     };
-    const rtl = document.documentElement.dir === "rtl";
-    const wipe = window.__lmWipe(rtl);
-    wipe.animate([{ transform: "translateX(" + (rtl ? "" : "-") + "200vw)" }, { transform: "translateX(" + (rtl ? "" : "-") + "50vw)" }],
+    const wipe = window.__lmWipe();
+    wipe.animate([{ transform: "translateY(-200vh)" }, { transform: "translateY(-50vh)" }],
       { duration: 520, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }).onfinish = go;
     setTimeout(go, 900);
   }));

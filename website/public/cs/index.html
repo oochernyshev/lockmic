@@ -77,13 +77,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
-    window.__lmWipe = function (rtl) {
+    window.__lmWipe = function () {
       var d = document.createElement("div");
       d.setAttribute("aria-hidden", "true");
       var bg = "#07080d";
-      d.style.cssText = "position:fixed;top:0;bottom:0;left:0;width:200vw;z-index:2147483000;pointer-events:none;will-change:transform;" +
-        "background:linear-gradient(" + (rtl ? "270deg" : "90deg") + ",rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 27%," + bg + " 33%," + bg + " 67%,rgba(120,130,255,.22) 73%,rgba(7,8,13,0) 100%)";
-      d.style.transform = "translateX(" + (rtl ? "" : "-") + "200vw)";
+      d.style.cssText = "position:fixed;left:0;right:0;top:0;height:200vh;z-index:2147483000;pointer-events:none;will-change:transform;" +
+        "background:linear-gradient(180deg,rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 27%," + bg + " 33%," + bg + " 67%,rgba(120,130,255,.22) 73%,rgba(7,8,13,0) 100%)";
+      d.style.transform = "translateY(-200vh)";
       (document.body || document.documentElement).appendChild(d);
       return d;
     };
@@ -91,12 +91,13 @@
       if (sessionStorage.getItem("lockmic-lang-wipe")) {
         sessionStorage.removeItem("lockmic-lang-wipe");
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
-          var rtl = document.documentElement.dir === "rtl";
-          var cover = window.__lmWipe(rtl);
-          var sign = rtl ? "" : "-";
-          cover.style.transform = "translateX(" + sign + "50vw)";
+          var cover = window.__lmWipe();
+          cover.style.transform = "translateY(-50vh)";
+          var started = false;
           var out = function () {
-            cover.animate([{ transform: "translateX(" + sign + "50vw)" }, { transform: "translateX(" + (rtl ? "-" : "") + "100vw)" }],
+            if (started) return;
+            started = true;
+            cover.animate([{ transform: "translateY(-50vh)" }, { transform: "translateY(100vh)" }],
               { duration: 650, easing: "cubic-bezier(.2,0,.3,1)", fill: "forwards" }).onfinish = function () { cover.remove(); };
           };
           window.addEventListener("load", function () { setTimeout(out, 60); });
@@ -105,7 +106,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n11" />
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n12" />
   <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
@@ -874,7 +875,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "Zavřít nabídku", "js.film.locking": "Zamykání…", "js.film.live.caption": "Mikrofon je otevřený · systém vás slyší", "js.film.locking.caption": "Ztlumení Core Audio se aktivuje", "js.film.muted": "Ztlumeno", "js.film.muted.caption": "Systémové ztlumení je zamčeno", "js.film.hint.mid": "Posouvejte dál…", "js.film.hint.end": "Ztlumeno v celém systému", "js.hud.aria.muted": "Ukázka plovoucího HUD: ztlumeno. Kliknutím zrušíte ztlumení.", "js.menubar.aria.muted": "Ukázka tlačítka ztlumení v řádku nabídek: ztlumeno", "js.copy.done": "Zkopírováno", "js.copy.failed": "Selhalo", "js.rating.one": "{avg} / 5 · {count} hodnocení z USA", "js.rating.other": "{avg} / 5 · {count} hodnocení z USA", "js.rating.none": "Zatím žádná hodnocení z USA", "js.rating.unavailable": "Hodnocení nejsou k dispozici", "js.stars.one": "hvězdička na GitHubu", "js.stars.other": "hvězdiček na GitHubu", "js.stars.unavailable": "Počet hvězdiček není k dispozici", "js.menu.open": "Otevřít nabídku", "js.film.live": "Živě", "js.film.hint.start": "Posouvejte a zamkněte mikrofon", "js.hud.muted": "Ztlumeno", "js.hud.unmuted": "Neztlumeno", "js.hud.aria.unmuted": "Ukázka plovoucího HUD: neztlumeno. Kliknutím ztlumíte.", "js.menubar.aria.unmuted": "Ukázka tlačítka ztlumení v řádku nabídek: neztlumeno", "js.copy.label": "Kopírovat"};</script>
-  <script src="/main.js?v=2.0.3-i18n11" defer></script>
+  <script src="/main.js?v=2.0.3-i18n12" defer></script>
 </body>
 
 </html>
