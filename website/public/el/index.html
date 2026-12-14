@@ -75,7 +75,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n2" />
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n4" />
   <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
@@ -220,6 +220,42 @@
           target="_blank">GitHub</a>
         <a class="btn btn-primary" href="#download" data-i18n="nav.5">Αποκτήστε το LockMic</a>
       </div>
+      <!-- i18n:langmenu -->
+      <details class="lang-menu" id="langMenu">
+        <summary aria-label="Ελληνικά"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>EL</span></summary>
+        <div class="lang-menu-panel">
+          <a href="/">English</a>
+          <a href="/cs" hreflang="cs" lang="cs">Čeština</a>
+          <a href="/da" hreflang="da" lang="da">Dansk</a>
+          <a href="/de" hreflang="de" lang="de">Deutsch</a>
+          <a href="/el" hreflang="el" lang="el" aria-current="true">Ελληνικά</a>
+          <a href="/es" hreflang="es" lang="es">Español</a>
+          <a href="/fi" hreflang="fi" lang="fi">Suomi</a>
+          <a href="/fr" hreflang="fr" lang="fr">Français</a>
+          <a href="/hu" hreflang="hu" lang="hu">Magyar</a>
+          <a href="/it" hreflang="it" lang="it">Italiano</a>
+          <a href="/ja" hreflang="ja" lang="ja">日本語</a>
+          <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+          <a href="/nb" hreflang="nb" lang="nb">Norsk bokmål</a>
+          <a href="/nl" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="/pl" hreflang="pl" lang="pl">Polski</a>
+          <a href="/pt" hreflang="pt" lang="pt">Português (Portugal)</a>
+          <a href="/pt-br" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+          <a href="/ro" hreflang="ro" lang="ro">Română</a>
+          <a href="/ru" hreflang="ru" lang="ru">Русский</a>
+          <a href="/sr" hreflang="sr" lang="sr">Srpski</a>
+          <a href="/sv" hreflang="sv" lang="sv">Svenska</a>
+          <a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
+          <a href="/uk" hreflang="uk" lang="uk">Українська</a>
+          <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="/hi" hreflang="hi" lang="hi">हिन्दी</a>
+          <a href="/th" hreflang="th" lang="th">ไทย</a>
+          <a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a>
+          <a href="/ar" hreflang="ar" lang="ar">العربية</a>
+          <a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </div>
+      </details>
+      <!-- /i18n:langmenu -->
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer"
         aria-label="Άνοιγμα μενού" data-i18n-attrs="aria-label:nav.13">
         <span></span><span></span>
@@ -792,7 +828,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "Κλείσιμο μενού", "js.film.locking": "Κλείδωμα…", "js.film.live.caption": "Μικρόφωνο ανοιχτό · το σύστημα σας ακούει", "js.film.locking.caption": "Η σίγαση του Core Audio ενεργοποιείται", "js.film.muted": "Σε σίγαση", "js.film.muted.caption": "Η σίγαση συστήματος κλειδώθηκε", "js.film.hint.mid": "Συνεχίστε την κύλιση…", "js.film.hint.end": "Σε σίγαση σε όλο το σύστημα", "js.hud.aria.muted": "Επίδειξη του αιωρούμενου HUD: σε σίγαση. Κάντε κλικ για άρση σίγασης.", "js.menubar.aria.muted": "Επίδειξη του κουμπιού σίγασης στη γραμμή μενού: σε σίγαση", "js.copy.done": "Αντιγράφηκε", "js.copy.failed": "Απέτυχε", "js.rating.one": "{avg} / 5 · {count} αξιολόγηση ΗΠΑ", "js.rating.other": "{avg} / 5 · {count} αξιολογήσεις ΗΠΑ", "js.rating.none": "Δεν υπάρχουν ακόμη αξιολογήσεις ΗΠΑ", "js.rating.unavailable": "Οι αξιολογήσεις δεν είναι διαθέσιμες", "js.stars.one": "αστέρι GitHub", "js.stars.other": "αστέρια GitHub", "js.stars.unavailable": "Ο αριθμός αστεριών δεν είναι διαθέσιμος", "js.menu.open": "Άνοιγμα μενού", "js.film.live": "Ζωντανά", "js.film.hint.start": "Κάντε κύλιση για να κλειδώσετε το μικρόφωνο", "js.hud.muted": "Σε σίγαση", "js.hud.unmuted": "Χωρίς σίγαση", "js.hud.aria.unmuted": "Επίδειξη του αιωρούμενου HUD: χωρίς σίγαση. Κάντε κλικ για σίγαση.", "js.menubar.aria.unmuted": "Επίδειξη του κουμπιού σίγασης στη γραμμή μενού: χωρίς σίγαση", "js.copy.label": "Αντιγραφή"};</script>
-  <script src="/main.js?v=2.0.3-i18n" defer></script>
+  <script src="/main.js?v=2.0.3-i18n2" defer></script>
 </body>
 
 </html>

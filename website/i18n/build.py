@@ -338,6 +338,23 @@ def switcher_block(current):
             + "\n        ".join(items) + "\n      </nav>\n      <!-- /i18n:switcher -->")
 
 
+def langmenu_block(current):
+    entries = [("en", EN_NAME)] + [(c, v[1]) for c, v in LANGS.items()]
+    names = dict(entries)
+    items = []
+    for code, name in entries:
+        href = "/" if code == "en" else "/" + LANGS[code][0]
+        cur = ' aria-current="true"' if code == current else ""
+        hl = "" if code == "en" else f' hreflang="{code}" lang="{code}"'
+        items.append(f'<a href="{href}"{hl}{cur}>{html.escape(name)}</a>')
+    globe = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" '
+             'stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')
+    return ('<!-- i18n:langmenu -->\n      <details class="lang-menu" id="langMenu">\n        <summary aria-label="'
+            + html.escape(names[current], quote=True) + '">' + globe + '<span>' + html.escape(current.upper()) + '</span></summary>\n'
+            '        <div class="lang-menu-panel">\n          ' + "\n          ".join(items)
+            + '\n        </div>\n      </details>\n      <!-- /i18n:langmenu -->')
+
+
 def replace_block(text, name, new):
     pat = re.compile(rf"[ \t]*<!-- i18n:{name} -->.*?<!-- /i18n:{name} -->", re.S)
     if not pat.search(text):
@@ -415,6 +432,7 @@ def render(src, code, tr, en):
     out = out.replace('<a href="https://lockmic.com/" data-i18n="footer.2"', f'<a href="/{L[0]}" data-i18n="footer.2"', 1)
 
     out = replace_block(out, "switcher", "      " + switcher_block(code))
+    out = replace_block(out, "langmenu", "      " + langmenu_block(code))
     # JS strings
     js = {k: v for k, v in tr.items() if k.startswith("js.")}
     inject = "<script>window.LOCKMIC_I18N = " + json.dumps(js, ensure_ascii=False) + ";</script>\n  "
@@ -427,6 +445,7 @@ def build(write=True):
     # keep English page's own marker blocks fresh
     src2 = replace_block(src, "alternates", alternates_block())
     src2 = replace_block(src2, "switcher", "      " + switcher_block("en"))
+    src2 = replace_block(src2, "langmenu", "      " + langmenu_block("en"))
     en = extract(src2)
     problems = []
     if write:
