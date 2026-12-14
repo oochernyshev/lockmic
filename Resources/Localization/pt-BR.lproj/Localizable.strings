@@ -299,3 +299,25 @@
 "general.gettingStarted.header" = "Primeiros passos";
 "general.gettingStarted.caption" = "Veja o guia de configuração de novo: noções básicas de silenciamento, o HUD e a sincronia com suas chamadas.";
 "general.gettingStarted.button" = "Abrir Primeiros passos…";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Acesso à Acessibilidade concedido";
+"access.accessibility.needed" = "Acesso à Acessibilidade necessário";
+"access.accessibility.detail" = "Permite que o LockMic sincronize o silêncio com Meet, Teams e Zoom.";
+"access.calendar.granted" = "Acesso ao Calendário concedido";
+"access.calendar.needed" = "Acesso ao Calendário necessário";
+"access.calendar.off" = "Acesso ao Calendário desativado";
+"access.calendar.restricted" = "Acesso ao Calendário restrito";
+"access.calendar.detail" = "Permite que o LockMic mostre a contagem regressiva antes das suas reuniões.";
+"access.microphone.granted" = "Acesso ao microfone concedido";
+"access.microphone.off" = "Acesso ao microfone desativado";
+"access.microphone.needed" = "Acesso ao microfone necessário";
+"access.microphone.detail" = "Permite que o LockMic grave a sua voz.";
+"access.system_audio.granted" = "Acesso ao áudio do sistema concedido";
+"access.system_audio.off" = "Acesso ao áudio do sistema desativado";
+"access.system_audio.needed" = "Acesso ao áudio do sistema necessário";
+"access.system_audio.detail" = "Permite que o LockMic grave o que você ouve, como os outros participantes da chamada.";
+"access.allow" = "Permitir acesso…";
+"access.open_settings" = "Abrir Ajustes…";
+"menu.setup" = "Configurar o LockMic…";
+"about.open_app_store" = "Abrir a Mac App Store";

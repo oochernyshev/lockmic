@@ -299,3 +299,25 @@
 "general.gettingStarted.header" = "शुरुआत करें";
 "general.gettingStarted.caption" = "सेटअप गाइड फिर से देखें: म्यूट की बुनियादी बातें, HUD और अपनी कॉल के साथ सिंक।";
 "general.gettingStarted.button" = "शुरुआत खोलें…";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "एक्सेसिबिलिटी की अनुमति मिल गई है";
+"access.accessibility.needed" = "एक्सेसिबिलिटी की अनुमति चाहिए";
+"access.accessibility.detail" = "LockMic को Meet, Teams और Zoom के साथ म्यूट सिंक करने देता है।";
+"access.calendar.granted" = "कैलेंडर की अनुमति मिल गई है";
+"access.calendar.needed" = "कैलेंडर की अनुमति चाहिए";
+"access.calendar.off" = "कैलेंडर की अनुमति बंद है";
+"access.calendar.restricted" = "कैलेंडर की अनुमति प्रतिबंधित है";
+"access.calendar.detail" = "LockMic को आपकी मीटिंग से पहले काउंटडाउन दिखाने देता है।";
+"access.microphone.granted" = "माइक्रोफ़ोन की अनुमति मिल गई है";
+"access.microphone.off" = "माइक्रोफ़ोन की अनुमति बंद है";
+"access.microphone.needed" = "माइक्रोफ़ोन की अनुमति चाहिए";
+"access.microphone.detail" = "LockMic को आपकी आवाज़ रिकॉर्ड करने देता है।";
+"access.system_audio.granted" = "सिस्टम ऑडियो की अनुमति मिल गई है";
+"access.system_audio.off" = "सिस्टम ऑडियो की अनुमति बंद है";
+"access.system_audio.needed" = "सिस्टम ऑडियो की अनुमति चाहिए";
+"access.system_audio.detail" = "LockMic को वह रिकॉर्ड करने देता है जो आप सुनते हैं, जैसे कॉल के अन्य प्रतिभागी।";
+"access.allow" = "अनुमति दें…";
+"access.open_settings" = "सेटिंग्स खोलें…";
+"menu.setup" = "LockMic सेट अप करें…";
+"about.open_app_store" = "Mac App Store खोलें";

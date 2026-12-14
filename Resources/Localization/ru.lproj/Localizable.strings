@@ -290,3 +290,25 @@
 "general.gettingStarted.header" = "Начало работы";
 "general.gettingStarted.caption" = "Пройти руководство по настройке ещё раз: основы mute, индикатор и синхронизация со звонками.";
 "general.gettingStarted.button" = "Открыть руководство…";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Доступ к Универсальному доступу предоставлен";
+"access.accessibility.needed" = "Требуется доступ к Универсальному доступу";
+"access.accessibility.detail" = "Позволяет LockMic синхронизировать отключение звука с Meet, Teams и Zoom.";
+"access.calendar.granted" = "Доступ к Календарю предоставлен";
+"access.calendar.needed" = "Требуется доступ к Календарю";
+"access.calendar.off" = "Доступ к Календарю отключён";
+"access.calendar.restricted" = "Доступ к Календарю ограничен";
+"access.calendar.detail" = "Позволяет LockMic показывать обратный отсчёт перед встречами.";
+"access.microphone.granted" = "Доступ к микрофону предоставлен";
+"access.microphone.off" = "Доступ к микрофону отключён";
+"access.microphone.needed" = "Требуется доступ к микрофону";
+"access.microphone.detail" = "Позволяет LockMic записывать ваш голос.";
+"access.system_audio.granted" = "Доступ к системному звуку предоставлен";
+"access.system_audio.off" = "Доступ к системному звуку отключён";
+"access.system_audio.needed" = "Требуется доступ к системному звуку";
+"access.system_audio.detail" = "Позволяет LockMic записывать то, что вы слышите, например других участников звонка.";
+"access.allow" = "Разрешить доступ…";
+"access.open_settings" = "Открыть Настройки…";
+"menu.setup" = "Настроить LockMic…";
+"about.open_app_store" = "Открыть Mac App Store";

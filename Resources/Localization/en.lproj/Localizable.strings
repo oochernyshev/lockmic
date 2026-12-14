@@ -302,3 +302,25 @@
 "general.gettingStarted.header" = "Getting Started";
 "general.gettingStarted.caption" = "Walk through the setup guide again: mute basics, the HUD, and syncing with your calls.";
 "general.gettingStarted.button" = "Open Getting Started…";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Accessibility access granted";
+"access.accessibility.needed" = "Accessibility access needed";
+"access.accessibility.detail" = "Lets LockMic sync mute with Meet, Teams and Zoom.";
+"access.calendar.granted" = "Calendar access granted";
+"access.calendar.needed" = "Calendar access needed";
+"access.calendar.off" = "Calendar access is off";
+"access.calendar.restricted" = "Calendar access is restricted";
+"access.calendar.detail" = "Lets LockMic show the countdown before your meetings.";
+"access.microphone.granted" = "Microphone access granted";
+"access.microphone.off" = "Microphone access is off";
+"access.microphone.needed" = "Microphone access needed";
+"access.microphone.detail" = "Lets LockMic record your voice.";
+"access.system_audio.granted" = "System audio access granted";
+"access.system_audio.off" = "System audio access is off";
+"access.system_audio.needed" = "System audio access needed";
+"access.system_audio.detail" = "Lets LockMic record what you hear, such as other call participants.";
+"access.allow" = "Allow Access…";
+"access.open_settings" = "Open Settings…";
+"menu.setup" = "Set Up LockMic…";
+"about.open_app_store" = "Open Mac App Store";

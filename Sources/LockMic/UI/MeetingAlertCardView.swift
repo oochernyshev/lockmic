@@ -138,7 +138,7 @@ final class MeetingAlertCardView: NSView {
         }
 
         let timeText = MeetingAlertLogic.meetingTimeText(start: snapshot.start)
-        let line = MeetingAlertLogic.headline(timeText: timeText, title: snapshot.title)
+        let line = MeetingAlertLogic.headline(timeText: timeText, title: snapshot.title, untitled: L10n.meetingUntitled)
         let headlineSize = 28 * self.scale
         let statusSize = 18 * self.scale
         let body = NSMutableAttributedString(

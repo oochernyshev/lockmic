@@ -160,7 +160,7 @@ struct PreferencesAboutPage: View {
                     Button {
                         UpdateChecker.shared.openUpdate()
                     } label: {
-                        Label("Open Mac App Store", systemImage: "bag")
+                        Label(L10n.tr("about.open_app_store"), systemImage: "bag")
                     }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.regular)

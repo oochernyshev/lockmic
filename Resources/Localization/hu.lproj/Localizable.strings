@@ -251,3 +251,25 @@
 "meeting.untitled" = "Naptári találkozó";
 "meeting.sound.on" = "Hang be";
 "meeting.sound.off" = "Hang ki";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "A Kisegítő lehetőségek hozzáférés megadva";
+"access.accessibility.needed" = "A Kisegítő lehetőségek hozzáférés szükséges";
+"access.accessibility.detail" = "Lehetővé teszi, hogy a LockMic szinkronizálja a némítást a Meet, a Teams és a Zoom alkalmazással.";
+"access.calendar.granted" = "A Naptár-hozzáférés megadva";
+"access.calendar.needed" = "A Naptár-hozzáférés szükséges";
+"access.calendar.off" = "A Naptár-hozzáférés ki van kapcsolva";
+"access.calendar.restricted" = "A Naptár-hozzáférés korlátozott";
+"access.calendar.detail" = "Lehetővé teszi, hogy a LockMic visszaszámlálást mutasson a megbeszélések előtt.";
+"access.microphone.granted" = "A mikrofon-hozzáférés megadva";
+"access.microphone.off" = "A mikrofon-hozzáférés ki van kapcsolva";
+"access.microphone.needed" = "A mikrofon-hozzáférés szükséges";
+"access.microphone.detail" = "Lehetővé teszi, hogy a LockMic rögzítse a hangodat.";
+"access.system_audio.granted" = "A rendszerhang-hozzáférés megadva";
+"access.system_audio.off" = "A rendszerhang-hozzáférés ki van kapcsolva";
+"access.system_audio.needed" = "A rendszerhang-hozzáférés szükséges";
+"access.system_audio.detail" = "Lehetővé teszi, hogy a LockMic rögzítse, amit hallasz, például a hívás többi résztvevőjét.";
+"access.allow" = "Hozzáférés engedélyezése…";
+"access.open_settings" = "Beállítások megnyitása…";
+"menu.setup" = "LockMic beállítása…";
+"about.open_app_store" = "Mac App Store megnyitása";

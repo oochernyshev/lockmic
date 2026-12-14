@@ -251,3 +251,25 @@
 "meeting.untitled" = "Зустріч із календаря";
 "meeting.sound.on" = "Звук увімкнено";
 "meeting.sound.off" = "Звук вимкнено";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Доступ до Універсального доступу надано";
+"access.accessibility.needed" = "Потрібен доступ до Універсального доступу";
+"access.accessibility.detail" = "Дозволяє LockMic синхронізувати вимкнення звуку з Meet, Teams і Zoom.";
+"access.calendar.granted" = "Доступ до Календаря надано";
+"access.calendar.needed" = "Потрібен доступ до Календаря";
+"access.calendar.off" = "Доступ до Календаря вимкнено";
+"access.calendar.restricted" = "Доступ до Календаря обмежено";
+"access.calendar.detail" = "Дозволяє LockMic показувати зворотний відлік перед зустрічами.";
+"access.microphone.granted" = "Доступ до мікрофона надано";
+"access.microphone.off" = "Доступ до мікрофона вимкнено";
+"access.microphone.needed" = "Потрібен доступ до мікрофона";
+"access.microphone.detail" = "Дозволяє LockMic записувати ваш голос.";
+"access.system_audio.granted" = "Доступ до системного звуку надано";
+"access.system_audio.off" = "Доступ до системного звуку вимкнено";
+"access.system_audio.needed" = "Потрібен доступ до системного звуку";
+"access.system_audio.detail" = "Дозволяє LockMic записувати те, що ви чуєте, наприклад інших учасників дзвінка.";
+"access.allow" = "Дозволити доступ…";
+"access.open_settings" = "Відкрити Налаштування…";
+"menu.setup" = "Налаштувати LockMic…";
+"about.open_app_store" = "Відкрити Mac App Store";

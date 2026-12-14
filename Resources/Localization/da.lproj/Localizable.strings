@@ -251,3 +251,25 @@
 "meeting.untitled" = "Kalendermøde";
 "meeting.sound.on" = "Alarmlyd til";
 "meeting.sound.off" = "Alarmlyd fra";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Adgang til Tilgængelighed er givet";
+"access.accessibility.needed" = "Adgang til Tilgængelighed er påkrævet";
+"access.accessibility.detail" = "Lader LockMic synkronisere lydløs med Meet, Teams og Zoom.";
+"access.calendar.granted" = "Adgang til Kalender er givet";
+"access.calendar.needed" = "Adgang til Kalender er påkrævet";
+"access.calendar.off" = "Adgang til Kalender er slået fra";
+"access.calendar.restricted" = "Adgang til Kalender er begrænset";
+"access.calendar.detail" = "Lader LockMic vise nedtællingen før dine møder.";
+"access.microphone.granted" = "Adgang til mikrofonen er givet";
+"access.microphone.off" = "Adgang til mikrofonen er slået fra";
+"access.microphone.needed" = "Adgang til mikrofonen er påkrævet";
+"access.microphone.detail" = "Lader LockMic optage din stemme.";
+"access.system_audio.granted" = "Adgang til systemlyd er givet";
+"access.system_audio.off" = "Adgang til systemlyd er slået fra";
+"access.system_audio.needed" = "Adgang til systemlyd er påkrævet";
+"access.system_audio.detail" = "Lader LockMic optage det, du hører, f.eks. de andre deltagere i opkaldet.";
+"access.allow" = "Tillad adgang…";
+"access.open_settings" = "Åbn Indstillinger…";
+"menu.setup" = "Konfigurer LockMic…";
+"about.open_app_store" = "Åbn Mac App Store";

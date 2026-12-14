@@ -251,3 +251,25 @@
 "meeting.untitled" = "カレンダーの予定";
 "meeting.sound.on" = "通知音オン";
 "meeting.sound.off" = "通知音オフ";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "アクセシビリティへのアクセスが許可されています";
+"access.accessibility.needed" = "アクセシビリティへのアクセスが必要です";
+"access.accessibility.detail" = "LockMic が Meet、Teams、Zoom とミュートを同期できるようにします。";
+"access.calendar.granted" = "カレンダーへのアクセスが許可されています";
+"access.calendar.needed" = "カレンダーへのアクセスが必要です";
+"access.calendar.off" = "カレンダーへのアクセスがオフです";
+"access.calendar.restricted" = "カレンダーへのアクセスが制限されています";
+"access.calendar.detail" = "会議の前に LockMic がカウントダウンを表示できるようにします。";
+"access.microphone.granted" = "マイクへのアクセスが許可されています";
+"access.microphone.off" = "マイクへのアクセスがオフです";
+"access.microphone.needed" = "マイクへのアクセスが必要です";
+"access.microphone.detail" = "LockMic があなたの声を録音できるようにします。";
+"access.system_audio.granted" = "システムオーディオへのアクセスが許可されています";
+"access.system_audio.off" = "システムオーディオへのアクセスがオフです";
+"access.system_audio.needed" = "システムオーディオへのアクセスが必要です";
+"access.system_audio.detail" = "通話の他の参加者の声など、聞こえている音を LockMic が録音できるようにします。";
+"access.allow" = "アクセスを許可…";
+"access.open_settings" = "設定を開く…";
+"menu.setup" = "LockMic をセットアップ…";
+"about.open_app_store" = "Mac App Store を開く";

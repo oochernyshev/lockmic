@@ -411,7 +411,7 @@ final class StatusItemController {
             menu.addItem(.separator())
 
             let agree = NSMenuItem(
-                title: "Set Up LockMic…",
+                title: L10n.tr("menu.setup"),
                 action: #selector(openOnboarding),
                 keyEquivalent: ""
             )

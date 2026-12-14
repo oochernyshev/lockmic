@@ -251,3 +251,25 @@
 "meeting.untitled" = "Sastanak iz kalendara";
 "meeting.sound.on" = "Zvuk uključen";
 "meeting.sound.off" = "Zvuk isključen";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Pristup Pristupačnosti je odobren";
+"access.accessibility.needed" = "Potreban je pristup Pristupačnosti";
+"access.accessibility.detail" = "Omogućava LockMic-u da sinhronizuje isključivanje zvuka sa Meet-om, Teams-om i Zoom-om.";
+"access.calendar.granted" = "Pristup Kalendaru je odobren";
+"access.calendar.needed" = "Potreban je pristup Kalendaru";
+"access.calendar.off" = "Pristup Kalendaru je isključen";
+"access.calendar.restricted" = "Pristup Kalendaru je ograničen";
+"access.calendar.detail" = "Omogućava LockMic-u da prikaže odbrojavanje pre vaših sastanaka.";
+"access.microphone.granted" = "Pristup mikrofonu je odobren";
+"access.microphone.off" = "Pristup mikrofonu je isključen";
+"access.microphone.needed" = "Potreban je pristup mikrofonu";
+"access.microphone.detail" = "Omogućava LockMic-u da snima vaš glas.";
+"access.system_audio.granted" = "Pristup sistemskom zvuku je odobren";
+"access.system_audio.off" = "Pristup sistemskom zvuku je isključen";
+"access.system_audio.needed" = "Potreban je pristup sistemskom zvuku";
+"access.system_audio.detail" = "Omogućava LockMic-u da snima ono što čujete, na primer ostale učesnike poziva.";
+"access.allow" = "Dozvoli pristup…";
+"access.open_settings" = "Otvori Podešavanja…";
+"menu.setup" = "Podesi LockMic…";
+"about.open_app_store" = "Otvori Mac App Store";

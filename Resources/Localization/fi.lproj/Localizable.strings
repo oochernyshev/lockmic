@@ -251,3 +251,25 @@
 "meeting.untitled" = "Kalenterikokous";
 "meeting.sound.on" = "Ääni päällä";
 "meeting.sound.off" = "Ääni pois";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Käytön apu -oikeus myönnetty";
+"access.accessibility.needed" = "Käytön apu -oikeus tarvitaan";
+"access.accessibility.detail" = "Antaa LockMicin synkronoida mykistyksen Meetin, Teamsin ja Zoomin kanssa.";
+"access.calendar.granted" = "Kalenterin käyttöoikeus myönnetty";
+"access.calendar.needed" = "Kalenterin käyttöoikeus tarvitaan";
+"access.calendar.off" = "Kalenterin käyttöoikeus on pois päältä";
+"access.calendar.restricted" = "Kalenterin käyttöoikeus on rajoitettu";
+"access.calendar.detail" = "Antaa LockMicin näyttää lähtölaskennan ennen kokouksiasi.";
+"access.microphone.granted" = "Mikrofonin käyttöoikeus myönnetty";
+"access.microphone.off" = "Mikrofonin käyttöoikeus on pois päältä";
+"access.microphone.needed" = "Mikrofonin käyttöoikeus tarvitaan";
+"access.microphone.detail" = "Antaa LockMicin tallentaa äänesi.";
+"access.system_audio.granted" = "Järjestelmän äänen käyttöoikeus myönnetty";
+"access.system_audio.off" = "Järjestelmän äänen käyttöoikeus on pois päältä";
+"access.system_audio.needed" = "Järjestelmän äänen käyttöoikeus tarvitaan";
+"access.system_audio.detail" = "Antaa LockMicin tallentaa kuulemasi äänen, kuten puhelun muut osallistujat.";
+"access.allow" = "Salli käyttö…";
+"access.open_settings" = "Avaa Asetukset…";
+"menu.setup" = "Määritä LockMic…";
+"about.open_app_store" = "Avaa Mac App Store";

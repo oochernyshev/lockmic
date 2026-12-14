@@ -299,3 +299,25 @@
 "general.gettingStarted.header" = "เริ่มต้นใช้งาน";
 "general.gettingStarted.caption" = "ดูคู่มือการตั้งค่าอีกครั้ง: พื้นฐานการปิดเสียง HUD และการซิงก์กับสายของคุณ";
 "general.gettingStarted.button" = "เปิดเริ่มต้นใช้งาน…";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "ได้รับสิทธิ์การช่วยการเข้าถึงแล้ว";
+"access.accessibility.needed" = "ต้องใช้สิทธิ์การช่วยการเข้าถึง";
+"access.accessibility.detail" = "ให้ LockMic ซิงก์การปิดเสียงกับ Meet, Teams และ Zoom";
+"access.calendar.granted" = "ได้รับสิทธิ์เข้าถึงปฏิทินแล้ว";
+"access.calendar.needed" = "ต้องใช้สิทธิ์เข้าถึงปฏิทิน";
+"access.calendar.off" = "สิทธิ์เข้าถึงปฏิทินปิดอยู่";
+"access.calendar.restricted" = "สิทธิ์เข้าถึงปฏิทินถูกจำกัด";
+"access.calendar.detail" = "ให้ LockMic แสดงการนับถอยหลังก่อนการประชุมของคุณ";
+"access.microphone.granted" = "ได้รับสิทธิ์เข้าถึงไมโครโฟนแล้ว";
+"access.microphone.off" = "สิทธิ์เข้าถึงไมโครโฟนปิดอยู่";
+"access.microphone.needed" = "ต้องใช้สิทธิ์เข้าถึงไมโครโฟน";
+"access.microphone.detail" = "ให้ LockMic บันทึกเสียงของคุณ";
+"access.system_audio.granted" = "ได้รับสิทธิ์เข้าถึงเสียงของระบบแล้ว";
+"access.system_audio.off" = "สิทธิ์เข้าถึงเสียงของระบบปิดอยู่";
+"access.system_audio.needed" = "ต้องใช้สิทธิ์เข้าถึงเสียงของระบบ";
+"access.system_audio.detail" = "ให้ LockMic บันทึกสิ่งที่คุณได้ยิน เช่น ผู้เข้าร่วมสายคนอื่น";
+"access.allow" = "อนุญาตการเข้าถึง…";
+"access.open_settings" = "เปิดการตั้งค่า…";
+"menu.setup" = "ตั้งค่า LockMic…";
+"about.open_app_store" = "เปิด Mac App Store";

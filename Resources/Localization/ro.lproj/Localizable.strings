@@ -251,3 +251,25 @@
 "meeting.untitled" = "Întâlnire din calendar";
 "meeting.sound.on" = "Sunet pornit";
 "meeting.sound.off" = "Sunet oprit";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Acces la Accesibilitate acordat";
+"access.accessibility.needed" = "Acces la Accesibilitate necesar";
+"access.accessibility.detail" = "Permite LockMic să sincronizeze dezactivarea sunetului cu Meet, Teams și Zoom.";
+"access.calendar.granted" = "Acces la Calendar acordat";
+"access.calendar.needed" = "Acces la Calendar necesar";
+"access.calendar.off" = "Accesul la Calendar este dezactivat";
+"access.calendar.restricted" = "Accesul la Calendar este restricționat";
+"access.calendar.detail" = "Permite LockMic să afișeze numărătoarea inversă înainte de ședințe.";
+"access.microphone.granted" = "Acces la microfon acordat";
+"access.microphone.off" = "Accesul la microfon este dezactivat";
+"access.microphone.needed" = "Acces la microfon necesar";
+"access.microphone.detail" = "Permite LockMic să înregistreze vocea ta.";
+"access.system_audio.granted" = "Acces la sunetul sistemului acordat";
+"access.system_audio.off" = "Accesul la sunetul sistemului este dezactivat";
+"access.system_audio.needed" = "Acces la sunetul sistemului necesar";
+"access.system_audio.detail" = "Permite LockMic să înregistreze ce auzi, cum ar fi ceilalți participanți la apel.";
+"access.allow" = "Permite accesul…";
+"access.open_settings" = "Deschide Setările…";
+"menu.setup" = "Configurează LockMic…";
+"about.open_app_store" = "Deschide Mac App Store";

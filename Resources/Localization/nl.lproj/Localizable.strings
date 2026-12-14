@@ -251,3 +251,25 @@
 "meeting.untitled" = "Agenda-afspraak";
 "meeting.sound.on" = "Geluid aan";
 "meeting.sound.off" = "Geluid uit";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Toegang tot Toegankelijkheid verleend";
+"access.accessibility.needed" = "Toegang tot Toegankelijkheid vereist";
+"access.accessibility.detail" = "Laat LockMic het dempen synchroniseren met Meet, Teams en Zoom.";
+"access.calendar.granted" = "Toegang tot Agenda verleend";
+"access.calendar.needed" = "Toegang tot Agenda vereist";
+"access.calendar.off" = "Toegang tot Agenda staat uit";
+"access.calendar.restricted" = "Toegang tot Agenda is beperkt";
+"access.calendar.detail" = "Laat LockMic de aftelling vóór je vergaderingen tonen.";
+"access.microphone.granted" = "Toegang tot de microfoon verleend";
+"access.microphone.off" = "Toegang tot de microfoon staat uit";
+"access.microphone.needed" = "Toegang tot de microfoon vereist";
+"access.microphone.detail" = "Laat LockMic je stem opnemen.";
+"access.system_audio.granted" = "Toegang tot systeemaudio verleend";
+"access.system_audio.off" = "Toegang tot systeemaudio staat uit";
+"access.system_audio.needed" = "Toegang tot systeemaudio vereist";
+"access.system_audio.detail" = "Laat LockMic opnemen wat je hoort, zoals de andere deelnemers aan het gesprek.";
+"access.allow" = "Toegang toestaan…";
+"access.open_settings" = "Open Instellingen…";
+"menu.setup" = "LockMic configureren…";
+"about.open_app_store" = "Open de Mac App Store";

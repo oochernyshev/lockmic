@@ -251,3 +251,25 @@
 "meeting.untitled" = "Kalendermøte";
 "meeting.sound.on" = "Varsellyd på";
 "meeting.sound.off" = "Varsellyd av";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Tilgang til Tilgjengelighet er gitt";
+"access.accessibility.needed" = "Tilgang til Tilgjengelighet kreves";
+"access.accessibility.detail" = "Lar LockMic synkronisere demping med Meet, Teams og Zoom.";
+"access.calendar.granted" = "Tilgang til Kalender er gitt";
+"access.calendar.needed" = "Tilgang til Kalender kreves";
+"access.calendar.off" = "Tilgang til Kalender er slått av";
+"access.calendar.restricted" = "Tilgang til Kalender er begrenset";
+"access.calendar.detail" = "Lar LockMic vise nedtellingen før møtene dine.";
+"access.microphone.granted" = "Tilgang til mikrofonen er gitt";
+"access.microphone.off" = "Tilgang til mikrofonen er slått av";
+"access.microphone.needed" = "Tilgang til mikrofonen kreves";
+"access.microphone.detail" = "Lar LockMic ta opp stemmen din.";
+"access.system_audio.granted" = "Tilgang til systemlyd er gitt";
+"access.system_audio.off" = "Tilgang til systemlyd er slått av";
+"access.system_audio.needed" = "Tilgang til systemlyd kreves";
+"access.system_audio.detail" = "Lar LockMic ta opp det du hører, for eksempel de andre deltakerne i samtalen.";
+"access.allow" = "Tillat tilgang…";
+"access.open_settings" = "Åpne Innstillinger…";
+"menu.setup" = "Konfigurer LockMic…";
+"about.open_app_store" = "Åpne Mac App Store";

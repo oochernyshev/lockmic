@@ -251,3 +251,25 @@
 "meeting.untitled" = "Schůzka v kalendáři";
 "meeting.sound.on" = "Zvuk zapnutý";
 "meeting.sound.off" = "Zvuk vypnutý";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Přístup k Zpřístupnění udělen";
+"access.accessibility.needed" = "Je potřeba přístup k Zpřístupnění";
+"access.accessibility.detail" = "Umožňuje LockMicu synchronizovat ztlumení s Meet, Teams a Zoom.";
+"access.calendar.granted" = "Přístup ke Kalendáři udělen";
+"access.calendar.needed" = "Je potřeba přístup ke Kalendáři";
+"access.calendar.off" = "Přístup ke Kalendáři je vypnutý";
+"access.calendar.restricted" = "Přístup ke Kalendáři je omezený";
+"access.calendar.detail" = "Umožňuje LockMicu zobrazit odpočet před vašimi schůzkami.";
+"access.microphone.granted" = "Přístup k mikrofonu udělen";
+"access.microphone.off" = "Přístup k mikrofonu je vypnutý";
+"access.microphone.needed" = "Je potřeba přístup k mikrofonu";
+"access.microphone.detail" = "Umožňuje LockMicu nahrávat váš hlas.";
+"access.system_audio.granted" = "Přístup k systémovému zvuku udělen";
+"access.system_audio.off" = "Přístup k systémovému zvuku je vypnutý";
+"access.system_audio.needed" = "Je potřeba přístup k systémovému zvuku";
+"access.system_audio.detail" = "Umožňuje LockMicu nahrávat, co slyšíte, například ostatní účastníky hovoru.";
+"access.allow" = "Povolit přístup…";
+"access.open_settings" = "Otevřít Nastavení…";
+"menu.setup" = "Nastavit LockMic…";
+"about.open_app_store" = "Otevřít Mac App Store";

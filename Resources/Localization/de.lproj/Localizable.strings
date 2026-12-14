@@ -251,3 +251,25 @@
 "meeting.untitled" = "Kalendertermin";
 "meeting.sound.on" = "Hinweiston an";
 "meeting.sound.off" = "Hinweiston aus";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Zugriff auf Bedienungshilfen gewährt";
+"access.accessibility.needed" = "Zugriff auf Bedienungshilfen erforderlich";
+"access.accessibility.detail" = "Ermöglicht LockMic, die Stummschaltung mit Meet, Teams und Zoom zu synchronisieren.";
+"access.calendar.granted" = "Kalenderzugriff gewährt";
+"access.calendar.needed" = "Kalenderzugriff erforderlich";
+"access.calendar.off" = "Kalenderzugriff ist deaktiviert";
+"access.calendar.restricted" = "Kalenderzugriff ist eingeschränkt";
+"access.calendar.detail" = "Ermöglicht LockMic, den Countdown vor deinen Meetings anzuzeigen.";
+"access.microphone.granted" = "Mikrofonzugriff gewährt";
+"access.microphone.off" = "Mikrofonzugriff ist deaktiviert";
+"access.microphone.needed" = "Mikrofonzugriff erforderlich";
+"access.microphone.detail" = "Ermöglicht LockMic, deine Stimme aufzunehmen.";
+"access.system_audio.granted" = "Zugriff auf Systemaudio gewährt";
+"access.system_audio.off" = "Zugriff auf Systemaudio ist deaktiviert";
+"access.system_audio.needed" = "Zugriff auf Systemaudio erforderlich";
+"access.system_audio.detail" = "Ermöglicht LockMic, aufzunehmen, was du hörst, etwa die anderen Gesprächsteilnehmer.";
+"access.allow" = "Zugriff erlauben…";
+"access.open_settings" = "Einstellungen öffnen…";
+"menu.setup" = "LockMic einrichten…";
+"about.open_app_store" = "Mac App Store öffnen";

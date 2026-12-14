@@ -251,3 +251,25 @@
 "meeting.untitled" = "캘린더 미팅";
 "meeting.sound.on" = "알림음 켜짐";
 "meeting.sound.off" = "알림음 꺼짐";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "손쉬운 사용 접근 권한이 허용됨";
+"access.accessibility.needed" = "손쉬운 사용 접근 권한 필요";
+"access.accessibility.detail" = "LockMic이 Meet, Teams, Zoom과 음소거를 동기화할 수 있게 합니다.";
+"access.calendar.granted" = "캘린더 접근 권한이 허용됨";
+"access.calendar.needed" = "캘린더 접근 권한 필요";
+"access.calendar.off" = "캘린더 접근 권한이 꺼져 있음";
+"access.calendar.restricted" = "캘린더 접근 권한이 제한됨";
+"access.calendar.detail" = "LockMic이 회의 전에 카운트다운을 표시할 수 있게 합니다.";
+"access.microphone.granted" = "마이크 접근 권한이 허용됨";
+"access.microphone.off" = "마이크 접근 권한이 꺼져 있음";
+"access.microphone.needed" = "마이크 접근 권한 필요";
+"access.microphone.detail" = "LockMic이 내 목소리를 녹음할 수 있게 합니다.";
+"access.system_audio.granted" = "시스템 오디오 접근 권한이 허용됨";
+"access.system_audio.off" = "시스템 오디오 접근 권한이 꺼져 있음";
+"access.system_audio.needed" = "시스템 오디오 접근 권한 필요";
+"access.system_audio.detail" = "LockMic이 통화의 다른 참가자 소리처럼 내가 듣는 소리를 녹음할 수 있게 합니다.";
+"access.allow" = "접근 허용…";
+"access.open_settings" = "설정 열기…";
+"menu.setup" = "LockMic 설정…";
+"about.open_app_store" = "Mac App Store 열기";

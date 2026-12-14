@@ -299,3 +299,25 @@
 "general.gettingStarted.header" = "Memulai";
 "general.gettingStarted.caption" = "Ikuti panduan penyiapan lagi: dasar-dasar bisu, HUD, dan sinkronisasi dengan panggilan Anda.";
 "general.gettingStarted.button" = "Buka Memulai…";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Akses Aksesibilitas diberikan";
+"access.accessibility.needed" = "Akses Aksesibilitas diperlukan";
+"access.accessibility.detail" = "Memungkinkan LockMic menyinkronkan bisu dengan Meet, Teams, dan Zoom.";
+"access.calendar.granted" = "Akses Kalender diberikan";
+"access.calendar.needed" = "Akses Kalender diperlukan";
+"access.calendar.off" = "Akses Kalender dinonaktifkan";
+"access.calendar.restricted" = "Akses Kalender dibatasi";
+"access.calendar.detail" = "Memungkinkan LockMic menampilkan hitung mundur sebelum rapat Anda.";
+"access.microphone.granted" = "Akses mikrofon diberikan";
+"access.microphone.off" = "Akses mikrofon dinonaktifkan";
+"access.microphone.needed" = "Akses mikrofon diperlukan";
+"access.microphone.detail" = "Memungkinkan LockMic merekam suara Anda.";
+"access.system_audio.granted" = "Akses audio sistem diberikan";
+"access.system_audio.off" = "Akses audio sistem dinonaktifkan";
+"access.system_audio.needed" = "Akses audio sistem diperlukan";
+"access.system_audio.detail" = "Memungkinkan LockMic merekam apa yang Anda dengar, seperti peserta panggilan lainnya.";
+"access.allow" = "Izinkan Akses…";
+"access.open_settings" = "Buka Pengaturan…";
+"menu.setup" = "Siapkan LockMic…";
+"about.open_app_store" = "Buka Mac App Store";

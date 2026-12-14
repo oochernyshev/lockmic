@@ -299,3 +299,25 @@
 "general.gettingStarted.header" = "البدء";
 "general.gettingStarted.caption" = "استعرض دليل الإعداد مرة أخرى: أساسيات الكتم، وHUD، والمزامنة مع مكالماتك.";
 "general.gettingStarted.button" = "فتح البدء…";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "تم منح إذن إمكانية الوصول";
+"access.accessibility.needed" = "إذن إمكانية الوصول مطلوب";
+"access.accessibility.detail" = "يتيح لـ LockMic مزامنة الكتم مع Meet وTeams وZoom.";
+"access.calendar.granted" = "تم منح إذن التقويم";
+"access.calendar.needed" = "إذن التقويم مطلوب";
+"access.calendar.off" = "إذن التقويم متوقف";
+"access.calendar.restricted" = "إذن التقويم مقيَّد";
+"access.calendar.detail" = "يتيح لـ LockMic عرض العد التنازلي قبل اجتماعاتك.";
+"access.microphone.granted" = "تم منح إذن الميكروفون";
+"access.microphone.off" = "إذن الميكروفون متوقف";
+"access.microphone.needed" = "إذن الميكروفون مطلوب";
+"access.microphone.detail" = "يتيح لـ LockMic تسجيل صوتك.";
+"access.system_audio.granted" = "تم منح إذن صوت النظام";
+"access.system_audio.off" = "إذن صوت النظام متوقف";
+"access.system_audio.needed" = "إذن صوت النظام مطلوب";
+"access.system_audio.detail" = "يتيح لـ LockMic تسجيل ما تسمعه، مثل المشاركين الآخرين في المكالمة.";
+"access.allow" = "السماح بالوصول…";
+"access.open_settings" = "فتح الإعدادات…";
+"menu.setup" = "إعداد LockMic…";
+"about.open_app_store" = "فتح Mac App Store";

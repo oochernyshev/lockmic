@@ -299,3 +299,25 @@
 "general.gettingStarted.header" = "開始使用";
 "general.gettingStarted.caption" = "再次瀏覽設定指南：靜音基礎、HUD，以及與你的通話同步。";
 "general.gettingStarted.button" = "打開「開始使用」…";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "已授予輔助使用權限";
+"access.accessibility.needed" = "需要輔助使用權限";
+"access.accessibility.detail" = "讓 LockMic 與 Meet、Teams 和 Zoom 同步靜音。";
+"access.calendar.granted" = "已授予行事曆權限";
+"access.calendar.needed" = "需要行事曆權限";
+"access.calendar.off" = "行事曆權限已關閉";
+"access.calendar.restricted" = "行事曆權限受限";
+"access.calendar.detail" = "讓 LockMic 在會議開始前顯示倒數。";
+"access.microphone.granted" = "已授予麥克風權限";
+"access.microphone.off" = "麥克風權限已關閉";
+"access.microphone.needed" = "需要麥克風權限";
+"access.microphone.detail" = "讓 LockMic 錄製你的聲音。";
+"access.system_audio.granted" = "已授予系統音訊權限";
+"access.system_audio.off" = "系統音訊權限已關閉";
+"access.system_audio.needed" = "需要系統音訊權限";
+"access.system_audio.detail" = "讓 LockMic 錄製你聽到的聲音，例如通話中其他參與者的聲音。";
+"access.allow" = "允許存取…";
+"access.open_settings" = "打開設定…";
+"menu.setup" = "設定 LockMic…";
+"about.open_app_store" = "打開 Mac App Store";

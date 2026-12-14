@@ -251,3 +251,25 @@
 "meeting.untitled" = "Takvim toplantısı";
 "meeting.sound.on" = "Ses açık";
 "meeting.sound.off" = "Ses kapalı";
+
+/* Permissions and setup */
+"access.accessibility.granted" = "Erişilebilirlik erişimi verildi";
+"access.accessibility.needed" = "Erişilebilirlik erişimi gerekiyor";
+"access.accessibility.detail" = "LockMic’in sessize almayı Meet, Teams ve Zoom ile eşzamanlamasını sağlar.";
+"access.calendar.granted" = "Takvim erişimi verildi";
+"access.calendar.needed" = "Takvim erişimi gerekiyor";
+"access.calendar.off" = "Takvim erişimi kapalı";
+"access.calendar.restricted" = "Takvim erişimi kısıtlı";
+"access.calendar.detail" = "LockMic’in toplantılarınızdan önce geri sayımı göstermesini sağlar.";
+"access.microphone.granted" = "Mikrofon erişimi verildi";
+"access.microphone.off" = "Mikrofon erişimi kapalı";
+"access.microphone.needed" = "Mikrofon erişimi gerekiyor";
+"access.microphone.detail" = "LockMic’in sesinizi kaydetmesini sağlar.";
+"access.system_audio.granted" = "Sistem sesi erişimi verildi";
+"access.system_audio.off" = "Sistem sesi erişimi kapalı";
+"access.system_audio.needed" = "Sistem sesi erişimi gerekiyor";
+"access.system_audio.detail" = "LockMic’in duyduklarınızı, örneğin görüşmedeki diğer katılımcıları kaydetmesini sağlar.";
+"access.allow" = "Erişime İzin Ver…";
+"access.open_settings" = "Ayarlar’ı Aç…";
+"menu.setup" = "LockMic’i Ayarla…";
+"about.open_app_store" = "Mac App Store’u Aç";
