@@ -41,23 +41,23 @@ struct OnboardingView: View {
 
             HStack {
                 if page > 0 {
-                    Button("Back") { page -= 1 }
+                    Button(L10n.tr("onboarding.back")) { page -= 1 }
                 }
                 Spacer()
                 if page == 0 {
-                    Button("Continue") { page = 1 }
+                    Button(L10n.tr("onboarding.continue")) { page = 1 }
                         .keyboardShortcut(.defaultAction)
                 } else if page == 1 {
-                    Button("Agree & Continue") {
+                    Button(L10n.tr("onboarding.agree")) {
                         preferences.shareAnonymousUsage = true
                         page = 2
                     }
                         .keyboardShortcut(.defaultAction)
                 } else if page >= 2 && page <= 4 {
-                    Button("Continue") { continueFromPage() }
+                    Button(L10n.tr("onboarding.continue")) { continueFromPage() }
                         .keyboardShortcut(.defaultAction)
                 } else {
-                    Button("Start Using LockMic") {
+                    Button(L10n.tr("onboarding.start")) {
                         preferences.hasCompletedOnboarding = true
                         finish()
                     }
@@ -68,6 +68,12 @@ struct OnboardingView: View {
         }
         .frame(width: 620, height: 660)
         .background(.ultraThinMaterial)
+        .environment(\.layoutDirection, L10n.isRightToLeft ? .rightToLeft : .leftToRight)
+    }
+
+    /// "Preferences → General" with the translated names.
+    private static func prefsPath(_ tab: String) -> String {
+        "\(L10n.preferencesTitle) → \(tab)"
     }
 
     /// On the Sync and Alerts pages the permission is asked first; the page changes on the next press.
@@ -90,17 +96,17 @@ struct OnboardingView: View {
         VStack(spacing: 20) {
             PreferencesAppIcon(size: 92, muted: true)
             VStack(spacing: 8) {
-                Text("Welcome to LockMic")
+                Text(L10n.tr("onboarding.welcome.title"))
                     .font(.system(size: 28, weight: .bold))
-                Text("One mute control for your whole Mac")
+                Text(L10n.tr("onboarding.welcome.subtitle"))
                     .font(.title3)
                     .foregroundStyle(.secondary)
             }
             VStack(alignment: .leading, spacing: 14) {
-                onboardingFeature("mic.slash.fill", "Mute every controllable microphone at once")
-                onboardingFeature("arrow.left.arrow.right", "Stay in sync with Meet, Teams and Zoom, both ways")
-                onboardingFeature("keyboard", "Use global shortcuts from any app")
-                onboardingFeature("waveform", "Record microphone and system audio when you need it")
+                onboardingFeature("mic.slash.fill", L10n.tr("onboarding.welcome.f1"))
+                onboardingFeature("arrow.left.arrow.right", L10n.tr("onboarding.welcome.f2"))
+                onboardingFeature("keyboard", L10n.tr("onboarding.welcome.f3"))
+                onboardingFeature("waveform", L10n.tr("onboarding.welcome.f4"))
             }
             .frame(maxWidth: 410, alignment: .leading)
         }
@@ -112,17 +118,17 @@ struct OnboardingView: View {
             Image(systemName: "chart.bar.xaxis")
                 .font(.system(size: 48, weight: .medium))
                 .foregroundStyle(.tint)
-            Text("Free, supported by anonymous analytics")
+            Text(L10n.tr("onboarding.analytics.title"))
                 .font(.system(size: 25, weight: .bold))
-            Text("LockMic is free because anonymous usage data helps us understand which features matter and where the app needs improvement. Sharing it is required to use LockMic.")
+            Text(L10n.tr("onboarding.analytics.body"))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: 470)
 
             VStack(alignment: .leading, spacing: 10) {
-                Label("Shared: a random anonymous install ID, app and macOS versions, language, HUD mode, and actions such as mute or recording start and stop", systemImage: "checkmark.circle.fill")
+                Label(L10n.tr("onboarding.analytics.shared"), systemImage: "checkmark.circle.fill")
                     .foregroundStyle(.primary)
-                Label("Never shared: microphone audio, recordings, filenames, device names, or personal information", systemImage: "lock.shield.fill")
+                Label(L10n.tr("onboarding.analytics.never"), systemImage: "lock.shield.fill")
                     .foregroundStyle(.primary)
             }
             .font(.callout)
@@ -130,7 +136,7 @@ struct OnboardingView: View {
             .padding(16)
             .background(Color.secondary.opacity(0.09), in: RoundedRectangle(cornerRadius: 12))
 
-            Link("Read the Privacy Policy", destination: URL(string: "https://lockmic.com/privacy.html")!)
+            Link(L10n.tr("onboarding.analytics.privacy"), destination: URL(string: "https://lockmic.com/privacy.html")!)
                 .font(.callout)
 
         }
@@ -143,24 +149,24 @@ struct OnboardingView: View {
                 .font(.system(size: 42))
                 .foregroundStyle(.green)
             VStack(spacing: 4) {
-                Text("You’re ready")
+                Text(L10n.tr("onboarding.ready.title"))
                     .font(.system(size: 24, weight: .bold))
-                Text("LockMic lives in your menu bar. Start with these controls:")
+                Text(L10n.tr("onboarding.ready.subtitle"))
                     .foregroundStyle(.secondary)
             }
 
             VStack(spacing: 8) {
-                controlRow(icon: "mic.slash.fill", title: "Toggle mute", detail: "Click the menu-bar microphone or press", shortcut: "⇧⌘M")
-                controlRow(icon: "hand.tap.fill", title: "Momentary control", detail: "Hold to invert mute, then release", shortcut: "⌥Space")
-                controlRow(icon: "record.circle", title: "Start recording", detail: "Record from anywhere with", shortcut: "⇧⌘R")
+                controlRow(icon: "mic.slash.fill", title: L10n.tr("keyboard.toggle"), detail: L10n.tr("onboarding.ready.toggle.detail"), shortcut: "⇧⌘M")
+                controlRow(icon: "hand.tap.fill", title: L10n.tr("onboarding.ready.momentary.title"), detail: L10n.tr("onboarding.ready.momentary.detail"), shortcut: "⌥Space")
+                controlRow(icon: "record.circle", title: L10n.tr("keyboard.start_recording"), detail: L10n.tr("onboarding.ready.record.detail"), shortcut: "⇧⌘R")
             }
             .frame(maxWidth: 470)
 
             VStack(alignment: .leading, spacing: 4) {
-                Toggle("Show LockMic in the Dock", isOn: $preferences.showInDock)
+                Toggle(L10n.tr("onboarding.ready.dock"), isOn: $preferences.showInDock)
                     .toggleStyle(.checkbox)
                     .fontWeight(.medium)
-                Text("LockMic normally lives in the menu bar. You can change this later in Preferences → General.")
+                Text(L10n.format("onboarding.ready.dock.caption", Self.prefsPath(L10n.tabGeneral)))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -168,7 +174,7 @@ struct OnboardingView: View {
             .padding(10)
             .background(Color.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
 
-            Text("Right-click the menu-bar icon for recording and Preferences. You can reopen this guide from Preferences → General.")
+            Text(L10n.format("onboarding.ready.footer", Self.prefsPath(L10n.tabGeneral)))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -178,9 +184,9 @@ struct OnboardingView: View {
     private var hudPage: some View {
         VStack(spacing: 12) {
             VStack(spacing: 4) {
-                Text("Meet the HUD")
+                Text(L10n.tr("onboarding.hud.title"))
                     .font(.system(size: 24, weight: .bold))
-                Text("A Heads-Up Display keeps your microphone status visible on screen.")
+                Text(L10n.tr("onboarding.hud.subtitle"))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
@@ -200,8 +206,8 @@ struct OnboardingView: View {
                         .contentShape(RoundedRectangle(cornerRadius: 36, style: .continuous))
                 }
                 .buttonStyle(.plain)
-                .help(mic.effectiveMuted ? "Click to test unmute" : "Click to test mute")
-                .accessibilityLabel(mic.effectiveMuted ? "Test unmute" : "Test mute")
+                .help(mic.effectiveMuted ? L10n.tr("onboarding.hud.help.unmute") : L10n.tr("onboarding.hud.help.mute"))
+                .accessibilityLabel(mic.effectiveMuted ? L10n.tr("onboarding.hud.label.unmute") : L10n.tr("onboarding.hud.label.mute"))
             }
             .frame(width: 310, height: 176)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -211,17 +217,17 @@ struct OnboardingView: View {
             }
             .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
 
-            Label("Try it now—click the HUD to mute or unmute", systemImage: "hand.tap.fill")
+            Label(L10n.tr("onboarding.hud.try"), systemImage: "hand.tap.fill")
                 .font(.body.weight(.semibold))
                 .foregroundStyle(.tint)
 
             VStack(alignment: .leading, spacing: 8) {
-                Toggle("Show on-screen HUD when muting", isOn: $preferences.hudEnabled)
+                Toggle(L10n.tr("general.options.hud"), isOn: $preferences.hudEnabled)
                     .toggleStyle(.checkbox)
-                Toggle("Keep HUD indicator floating", isOn: $preferences.hudFloating)
+                Toggle(L10n.tr("general.options.floating"), isOn: $preferences.hudFloating)
                     .toggleStyle(.checkbox)
 
-                Text("You can change these options anytime in Preferences → General.")
+                Text(L10n.format("onboarding.hud.caption", Self.prefsPath(L10n.tabGeneral)))
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
@@ -233,9 +239,9 @@ struct OnboardingView: View {
                         .foregroundStyle(.tint)
                         .frame(width: 24)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Place it anywhere")
+                        Text(L10n.tr("onboarding.hud.place.title"))
                             .font(.callout.weight(.semibold))
-                        Text("Drag the floating HUD to move it. Right-click to hide it on that monitor, or manage each display from the menu-bar icon → Floating HUD.")
+                        Text(L10n.format("onboarding.hud.place.body", L10n.menuFloatingHUD))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -255,9 +261,9 @@ struct OnboardingView: View {
                 .font(.system(size: 44, weight: .medium))
                 .foregroundStyle(.tint)
             VStack(spacing: 4) {
-                Text("Never walk into a meeting live")
+                Text(L10n.tr("onboarding.alerts.title"))
                     .font(.system(size: 24, weight: .bold))
-                Text("Two minutes before a calendar event, a floating countdown card reminds you to check your microphone.")
+                Text(L10n.tr("onboarding.alerts.subtitle"))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 470)
@@ -267,10 +273,10 @@ struct OnboardingView: View {
                 .frame(maxWidth: 360)
 
             VStack(alignment: .leading, spacing: 10) {
-                Toggle("Show meeting countdown", isOn: $preferences.meetingAlertsEnabled)
+                Toggle(L10n.tr("meetings.enable"), isOn: $preferences.meetingAlertsEnabled)
                 .toggleStyle(.checkbox)
                 .fontWeight(.medium)
-                Toggle("Play an alert sound near the start", isOn: $preferences.meetingAlertSoundEnabled)
+                Toggle(L10n.tr("onboarding.alerts.sound"), isOn: $preferences.meetingAlertSoundEnabled)
                     .toggleStyle(.checkbox)
                     .disabled(!preferences.meetingAlertsEnabled)
             }
@@ -279,8 +285,8 @@ struct OnboardingView: View {
             .background(Color.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
 
             VStack(alignment: .leading, spacing: 6) {
-                Label("LockMic reads event titles and start times on this Mac and uploads nothing.", systemImage: "lock.shield.fill")
-                Label("You can change this anytime in Preferences → Alerts.", systemImage: "gearshape.fill")
+                Label(L10n.tr("onboarding.alerts.privacy"), systemImage: "lock.shield.fill")
+                Label(L10n.format("onboarding.alerts.caption", Self.prefsPath(L10n.tabAlerts)), systemImage: "gearshape.fill")
             }
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -298,9 +304,9 @@ struct OnboardingView: View {
                 .font(.system(size: 44, weight: .medium))
                 .foregroundStyle(.tint)
             VStack(spacing: 4) {
-                Text("Keep your calls in sync")
+                Text(L10n.tr("onboarding.sync.title"))
                     .font(.system(size: 24, weight: .bold))
-                Text("Mute in LockMic and the call mutes. Mute in the call and LockMic follows, both ways, within a second.")
+                Text(L10n.tr("onboarding.sync.subtitle"))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 470)
@@ -308,20 +314,20 @@ struct OnboardingView: View {
 
             VStack(alignment: .leading, spacing: 10) {
                 syncOption(
-                    "Web calls",
-                    detail: "Google Meet, Microsoft Teams and Zoom in your browser. Safari: calls in every tab. Chrome and other Chromium browsers: the tab that is open and visible in its window.",
+                    L10n.tr("sync.web"),
+                    detail: L10n.tr("onboarding.sync.web.detail"),
                     isOn: $preferences.syncWebEnabled
                 )
                 Divider()
                 syncOption(
-                    "Microsoft Teams app",
-                    detail: "Follows mute in the Teams desktop app.",
+                    L10n.tr("sync.teamsApp"),
+                    detail: L10n.tr("onboarding.sync.teams.detail"),
                     isOn: $preferences.syncTeamsAppEnabled
                 )
                 Divider()
                 syncOption(
-                    "Zoom app",
-                    detail: "Follows mute in the Zoom desktop app.",
+                    L10n.tr("sync.zoomApp"),
+                    detail: L10n.tr("onboarding.sync.zoom.detail"),
                     isOn: $preferences.syncZoomAppEnabled
                 )
             }
@@ -330,8 +336,8 @@ struct OnboardingView: View {
             .background(Color.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
 
             VStack(alignment: .leading, spacing: 6) {
-                Label("LockMic only reads each call's mute button and the page address needed to find it, never audio or what is on the page.", systemImage: "lock.shield.fill")
-                Label("You can change these anytime in Preferences → Sync.", systemImage: "gearshape.fill")
+                Label(L10n.tr("onboarding.sync.privacy"), systemImage: "lock.shield.fill")
+                Label(L10n.format("onboarding.sync.caption", Self.prefsPath(L10n.tabCalls)), systemImage: "gearshape.fill")
             }
             .font(.caption)
             .foregroundStyle(.secondary)

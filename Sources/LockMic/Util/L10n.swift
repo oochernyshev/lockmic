@@ -7,6 +7,14 @@ enum L10n {
         String(localized: key)
     }
 
+    /// The app's UI language (the localization the strings resolve to) is right-to-left, e.g. Arabic.
+    /// `NSApp.userInterfaceLayoutDirection` stays left-to-right for this app and SwiftUI inside hosting
+    /// controllers does not mirror by itself, so windows decide from the language directly.
+    static var isRightToLeft: Bool {
+        let language = Bundle.main.preferredLocalizations.first ?? Locale.preferredLanguages.first ?? "en"
+        return Locale.Language(identifier: language).characterDirection == .rightToLeft
+    }
+
     static func format(_ key: String, _ args: CVarArg...) -> String {
         let template = String(localized: String.LocalizationValue(key))
         return String(format: template, locale: .current, arguments: args)

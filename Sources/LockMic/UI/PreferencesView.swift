@@ -40,14 +40,6 @@ struct PreferencesView: View {
     @ObservedObject var callSync: CallSyncCoordinator
     @State private var selection: PreferencesTab
     @State private var updateAvailable = UpdateChecker.shared.availableUpdate != nil
-    /// The app's UI language (the localization the strings resolve to) is right-to-left, e.g. Arabic.
-    /// `NSApp.userInterfaceLayoutDirection` stays left-to-right for this app, and SwiftUI inside the
-    /// hosting controller does not mirror by itself, so decide from the language directly.
-    private var isRightToLeft: Bool {
-        let language = Bundle.main.preferredLocalizations.first ?? Locale.preferredLanguages.first ?? "en"
-        return Locale.Language(identifier: language).characterDirection == .rightToLeft
-    }
-
     init(
         preferences: PreferencesStore,
         mic: MicController,
@@ -91,7 +83,7 @@ struct PreferencesView: View {
     /// sidebar sits on the right like System Settings does.
     @ViewBuilder
     private var container: some View {
-        if isRightToLeft {
+        if L10n.isRightToLeft {
             HStack(spacing: 0) {
                 sidebar
                     .frame(width: 190)
