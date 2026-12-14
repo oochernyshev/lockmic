@@ -411,6 +411,8 @@
           <span class="dot"></span>
           <span data-i18n="top.11">Two-way call sync</span>
           <span class="dot"></span>
+          <span data-i18n="top.13">Calendar alerts</span>
+          <span class="dot"></span>
           <span data-i18n="top.12">23 languages</span>
         </p>
       </div>
@@ -564,7 +566,7 @@
           </div>
           <h3 data-i18n="features.4">Record locally</h3>
           <p data-i18n="features.5">Optionally capture your default mic and what you hear. LockMic writes a dated mix on your Mac — nothing is
-            uploaded, and mute still works while you record.</p>
+            uploaded, and mute still works while you record. It can stop by itself after 30 seconds, 1 or 2 minutes of silence.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -578,7 +580,7 @@
           </div>
           <h3 data-i18n="features.6">Mute all inputs</h3>
           <p data-i18n="features.7">By default LockMic mutes every controllable input device — ideal when Zoom and Meet disagree about which
-            mic is “the” mic.</p>
+            mic is “the” mic. Choose how it mutes: the system mute, input volume set to 0 (so apps never show a “muted by system” warning), or both.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -619,8 +621,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.12">Menu bar control</h3>
-          <p data-i18n="features.13">Click the icon to toggle. Right-click for status, mute scope, floating HUD per display, and Preferences.
-          </p>
+          <p data-i18n="features.13">Click the icon to toggle. Right-click for status, mute scope, floating HUD per display, and Preferences. Pick the icon style: red/green, monochrome, red box, or ON / OFF text.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -637,6 +638,17 @@
           <p data-i18n="features.15">New mics and headsets you plug in later are muted too. If an app without call sync tries to unmute
             the input, LockMic re-applies mute. For Meet, Teams and Zoom you decide who is in charge: mute in the call
             or in LockMic, and the other follows.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="feature-icon-accent" d="M12 13v3l2 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.18">Calendar alerts</h3>
+          <p data-i18n="features.19">Optional countdown before your meetings. Two minutes before a calendar event, a floating card appears with a live countdown, snooze, and an alert sound that gets harder to miss as the start nears. LockMic reads event titles and times from calendars on your Mac. Nothing is uploaded.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -704,6 +716,9 @@
           <div class="key-row muted-row"><span data-i18n="hotkeys.12">Push to flip</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">Space</kbd><em data-i18n="hotkeys.14">off by default</em>
           </div>
         </div>
+          <div class="key-row"><span data-i18n="hotkeys.15">Start recording</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.16">Stop recording</span><kbd>⌥</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.17">Dismiss meeting card</span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
       </div>
     </section>
 
