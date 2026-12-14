@@ -1,6 +1,9 @@
 (() => {
   "use strict";
 
+  /** Localized UI strings injected per page as window.LOCKMIC_I18N; English fallback. */
+  const t = (key, fallback) => (window.LOCKMIC_I18N && window.LOCKMIC_I18N[key]) || fallback;
+
   /** GA4 (same property as the macOS app: G-0ZRQC93T49). No-op if gtag missing. */
   const track = (name, params) => {
     if (typeof gtag !== "function") return;
@@ -48,7 +51,7 @@
   if (toggle && drawer) {
     const setOpen = (open) => {
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle.setAttribute("aria-label", open ? t("js.menu.close", "Close menu") : t("js.menu.open", "Open menu"));
       if (open) drawer.removeAttribute("hidden");
       else drawer.setAttribute("hidden", "");
     };
@@ -130,9 +133,9 @@
   };
 
   const stateForProgress = (p) => {
-    if (p < 0.28) return { key: "live", label: "Live", caption: "Mic open · system hears you" };
-    if (p < 0.62) return { key: "locking", label: "Locking…", caption: "Core Audio mute engaging" };
-    return { key: "muted", label: "Muted", caption: "System-wide mute locked" };
+    if (p < 0.28) return { key: "live", label: t("js.film.live", "Live"), caption: t("js.film.live.caption", "Mic open · system hears you") };
+    if (p < 0.62) return { key: "locking", label: t("js.film.locking", "Locking…"), caption: t("js.film.locking.caption", "Core Audio mute engaging") };
+    return { key: "muted", label: t("js.film.muted", "Muted"), caption: t("js.film.muted.caption", "System-wide mute locked") };
   };
 
   let filmDuration = 0;
@@ -203,7 +206,7 @@
       if (scrollFilmDot) scrollFilmDot.dataset.state = state.key;
       if (scrollFilmHint) {
         scrollFilmHint.textContent =
-          p <= 0.02 ? "Scroll to lock the mic" : p >= 0.98 ? "Muted system-wide" : "Keep scrolling…";
+          p <= 0.02 ? t("js.film.hint.start", "Scroll to lock the mic") : p >= 0.98 ? t("js.film.hint.end", "Muted system-wide") : t("js.film.hint.mid", "Keep scrolling…");
       }
       if (heroMedia) heroMedia.dataset.filmState = state.key;
     }
@@ -452,9 +455,9 @@
       hudDemo.setAttribute("aria-pressed", muted ? "true" : "false");
       hudDemo.setAttribute(
         "aria-label",
-        muted ? "Floating HUD demo: muted. Click to unmute." : "Floating HUD demo: unmuted. Click to mute."
+        muted ? t("js.hud.aria.muted", "Floating HUD demo: muted. Click to unmute.") : t("js.hud.aria.unmuted", "Floating HUD demo: unmuted. Click to mute.")
       );
-      hudDemoLabel.textContent = muted ? "Muted" : "Unmuted";
+      hudDemoLabel.textContent = muted ? t("js.hud.muted", "Muted") : t("js.hud.unmuted", "Unmuted");
       // Replace icon entirely (avoids dual-SVG / [hidden] fights)
       hudDemoIcon.innerHTML = muted ? ICON_MUTED : ICON_UNMUTED;
 
@@ -462,7 +465,7 @@
         hudDemoMenubar.classList.toggle("is-muted", muted);
         hudDemoMenubar.setAttribute(
           "aria-label",
-          muted ? "Menu bar mute toggle demo: muted" : "Menu bar mute toggle demo: unmuted"
+          muted ? t("js.menubar.aria.muted", "Menu bar mute toggle demo: muted") : t("js.menubar.aria.unmuted", "Menu bar mute toggle demo: unmuted")
         );
       }
 
@@ -500,16 +503,16 @@
       try {
         await navigator.clipboard.writeText(text);
         const prev = btn.textContent;
-        btn.textContent = "Copied";
+        btn.textContent = t("js.copy.done", "Copied");
         btn.classList.add("copied");
         setTimeout(() => {
           btn.textContent = prev;
           btn.classList.remove("copied");
         }, 1600);
       } catch {
-        btn.textContent = "Failed";
+        btn.textContent = t("js.copy.failed", "Failed");
         setTimeout(() => {
-          btn.textContent = "Copy";
+          btn.textContent = t("js.copy.label", "Copy");
         }, 1600);
       }
     });
@@ -559,10 +562,12 @@
         if (!app || !Number.isFinite(app.userRatingCount)) throw new Error("Missing rating");
         const count = app.userRatingCount;
         appStoreRating.textContent = count > 0 && Number.isFinite(app.averageUserRating)
-          ? `${app.averageUserRating.toFixed(1)} / 5 · ${count.toLocaleString()} US rating${count === 1 ? "" : "s"}`
-          : "No US ratings yet";
+          ? t(count === 1 ? "js.rating.one" : "js.rating.other", "{avg} / 5 · {count} US ratings")
+              .replace("{avg}", app.averageUserRating.toFixed(1))
+              .replace("{count}", count.toLocaleString(document.documentElement.lang))
+          : t("js.rating.none", "No US ratings yet");
       })
-      .catch(() => { appStoreRating.textContent = "Ratings unavailable"; });
+      .catch(() => { appStoreRating.textContent = t("js.rating.unavailable", "Ratings unavailable"); });
   }
 
   const githubStars = document.getElementById("githubStars");
@@ -575,12 +580,12 @@
       })
       .then((repo) => {
         if (!Number.isSafeInteger(repo.stargazers_count) || repo.stargazers_count < 0) throw new Error("Invalid star count");
-        githubStars.textContent = repo.stargazers_count.toLocaleString();
-        if (githubStarsLabel) githubStarsLabel.textContent = repo.stargazers_count === 1 ? "GitHub star" : "GitHub stars";
+        githubStars.textContent = repo.stargazers_count.toLocaleString(document.documentElement.lang);
+        if (githubStarsLabel) githubStarsLabel.textContent = repo.stargazers_count === 1 ? t("js.stars.one", "GitHub star") : t("js.stars.other", "GitHub stars");
       })
       .catch(() => {
         githubStars.textContent = "—";
-        if (githubStarsLabel) githubStarsLabel.textContent = "Star count unavailable";
+        if (githubStarsLabel) githubStarsLabel.textContent = t("js.stars.unavailable", "Star count unavailable");
       });
   }
 })();

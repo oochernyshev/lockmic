@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LockMic – Systemdækkende mikrofon-lydløs til macOS</title>
+  <meta name="description"
+    content="LockMic er en gratis app til menulinjen i macOS, der slår mikrofonen fra i hele systemet. Valgfri lokal optagelse af din mikrofon og det, du hører – filerne bliver på din Mac. Virker i Zoom, Teams, Meet og alle apps." />
+  <meta name="keywords"
+    content="LockMic, macOS mic mute, system-wide microphone mute, menu bar mute, local recording, Zoom mute, Teams mute, Meet mute, Core Audio, push to talk, Homebrew, WIXEE.AI" />
+  <meta name="author" content="WIXEE.AI" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="application-name" content="LockMic" />
+  <link rel="canonical" href="https://lockmic.com/da" />
+  <!-- i18n:alternates -->
+  <link rel="alternate" hreflang="en" href="https://lockmic.com/" />
+  <link rel="alternate" hreflang="cs" href="https://lockmic.com/cs" />
+  <link rel="alternate" hreflang="da" href="https://lockmic.com/da" />
+  <link rel="alternate" hreflang="de" href="https://lockmic.com/de" />
+  <link rel="alternate" hreflang="el" href="https://lockmic.com/el" />
+  <link rel="alternate" hreflang="es" href="https://lockmic.com/es" />
+  <link rel="alternate" hreflang="fi" href="https://lockmic.com/fi" />
+  <link rel="alternate" hreflang="fr" href="https://lockmic.com/fr" />
+  <link rel="alternate" hreflang="hu" href="https://lockmic.com/hu" />
+  <link rel="alternate" hreflang="it" href="https://lockmic.com/it" />
+  <link rel="alternate" hreflang="ja" href="https://lockmic.com/ja" />
+  <link rel="alternate" hreflang="ko" href="https://lockmic.com/ko" />
+  <link rel="alternate" hreflang="nb" href="https://lockmic.com/nb" />
+  <link rel="alternate" hreflang="nl" href="https://lockmic.com/nl" />
+  <link rel="alternate" hreflang="pl" href="https://lockmic.com/pl" />
+  <link rel="alternate" hreflang="pt" href="https://lockmic.com/pt" />
+  <link rel="alternate" hreflang="ro" href="https://lockmic.com/ro" />
+  <link rel="alternate" hreflang="ru" href="https://lockmic.com/ru" />
+  <link rel="alternate" hreflang="sr" href="https://lockmic.com/sr" />
+  <link rel="alternate" hreflang="sv" href="https://lockmic.com/sv" />
+  <link rel="alternate" hreflang="tr" href="https://lockmic.com/tr" />
+  <link rel="alternate" hreflang="uk" href="https://lockmic.com/uk" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://lockmic.com/zh-hans" />
+  <link rel="alternate" hreflang="x-default" href="https://lockmic.com/" />
+  <!-- /i18n:alternates -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="da_DK" />
+  <meta property="og:site_name" content="LockMic" />
+  <meta property="og:url" content="https://lockmic.com/da" />
+  <meta property="og:title" content="LockMic – Systemdækkende mikrofon-lydløs til macOS" />
+  <meta property="og:description"
+    content="Slå mikrofonen fra på systemniveau fra menulinjen. Valgfri lokal optagelse bliver på din Mac. Genveje, HUD, slå alle indgange fra. Gratis og open source fra WIXEE.AI." />
+  <meta property="og:image" content="https://lockmic.com/assets/og-v2.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LockMic – systemdækkende mikrofon-lydløs til macOS" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LockMic – Systemdækkende mikrofon-lydløs til macOS" />
+  <meta name="twitter:description"
+    content="Lydløs fra menulinjen, der virker overalt. Valgfri lokal optagelse bliver på din Mac. MIT open source fra WIXEE.AI." />
+  <meta name="twitter:image" content="https://lockmic.com/assets/og-v2.png" />
+  <meta name="twitter:image:alt" content="LockMic – systemdækkende mikrofon-lydløs til macOS" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://lockmic.com/assets/favicon-32-v2.png" />
+  <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
+  <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n" />
+  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
+
+  <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("set", { platform: "web", product: "lockmic_website" });
+    gtag("config", "G-0ZRQC93T49", {
+      anonymize_ip: true,
+      send_page_view: true
+    });
+  </script>
+
+  <!-- Structured data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LockMic",
+    "alternateName": "LockMic for macOS",
+    "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
+    "url": "https://lockmic.com/",
+    "image": "https://lockmic.com/assets/og-v2.png",
+    "screenshot": "https://lockmic.com/assets/og-v2.png",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Audio",
+    "operatingSystem": "macOS 14 or later, including macOS 27",
+    "softwareVersion": "2.0.3",
+    "downloadUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
+    "installUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
+    "softwareHelp": "https://github.com/oochernyshev/lockmic",
+    "releaseNotes": "https://github.com/oochernyshev/lockmic/releases/tag/v2.0.3",
+    "license": "https://github.com/oochernyshev/lockmic/blob/main/LICENSE",
+    "codeRepository": "https://github.com/oochernyshev/lockmic",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    },
+    "featureList": [
+      "System-wide microphone mute via Core Audio",
+      "Mute all input devices or default input only",
+      "Re-applies mute when devices change or apps try to unmute",
+      "Menu bar control",
+      "Global hotkeys including push-to-talk and push-to-mute",
+      "On-screen and floating HUD",
+      "Record microphone and system playback to a dated mix stored only on your Mac",
+      "23 languages",
+      "Mac App Store, Homebrew, and DMG install"
+    ],
+    "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
+  }
+  </script>
+
+  <!-- Structured data: WebSite + WebPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "LockMic",
+    "url": "https://lockmic.com/",
+    "description": "Official site for LockMic — system-wide microphone mute for macOS.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "LockMic — System-wide microphone mute for macOS",
+    "url": "https://lockmic.com/",
+    "description": "Download LockMic, a free open-source macOS app for system-wide mic mute from the menu bar.",
+    "isPartOf": { "@type": "WebSite", "url": "https://lockmic.com/" },
+    "about": { "@type": "SoftwareApplication", "name": "LockMic" },
+    "inLanguage": "en"
+  }
+  </script>
+
+  <!-- Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "WIXEE.AI",
+    "url": "https://wixee.ai",
+    "email": "info@wixee.ai",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "email": "info@wixee.ai",
+        "contactType": "sales",
+        "description": "Partnerships, distribution, OEM, and press for LockMic"
+      }
+    ],
+    "sameAs": [
+      "https://github.com/oochernyshev/lockmic"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-i18n="page.1">Gå til indholdet</a>
+
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/da" aria-label="LockMic forside" data-i18n-attrs="aria-label:nav.10">
+        <img src="/assets/logo-v2.png" width="36" height="36" alt="LockMic-logo" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
+        <span class="brand-name">LockMic</span>
+      </a>
+      <nav class="nav-links" aria-label="Hovedmenu" data-i18n-attrs="aria-label:nav.12">
+        <a href="#features" data-i18n="nav.1">Funktioner</a>
+        <a href="#how" data-i18n="nav.2">Sådan virker det</a>
+        <a href="#rate" data-i18n="nav.3">Anmeldelser</a>
+        <a href="#download" data-i18n="nav.4">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer"
+          target="_blank">GitHub</a>
+        <a class="btn btn-primary" href="#download" data-i18n="nav.5">Hent LockMic</a>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer"
+        aria-label="Åbn menu" data-i18n-attrs="aria-label:nav.13">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-drawer" id="navDrawer" hidden>
+      <a href="#features" data-i18n="nav.6">Funktioner</a>
+      <a href="#how" data-i18n="nav.7">Sådan virker det</a>
+      <a href="#rate" data-i18n="nav.8">Anmeldelser</a>
+      <a href="#download" data-i18n="nav.9">Download</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero copy -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="eyebrow reveal">
+          <span class="pill" data-i18n="top.1">macOS 14–27</span>
+          <a class="pill" href="#v2" data-i18n="top.2">Nyt · LockMic 2.0 · Tovejssynkronisering</a>
+          <span class="pill pill-soft" data-i18n="top.3">MIT · Open source</span>
+          <a class="pill pill-soft" href="https://wixee.ai" rel="noopener noreferrer" target="_blank" data-i18n="top.4">af WIXEE.AI</a>
+        </p>
+        <h1 class="hero-title reveal" data-i18n="top.5">Slå mikrofonen fra<br /> <span class="gradient-text">i alle apps.</span></h1>
+        <p class="hero-lead reveal" data-i18n="top.6"><strong>LockMic</strong> er en gratis app til menulinjen i macOS, der <strong>slår mikrofonen fra i hele systemet</strong>. Den bruger Core Audio – ikke appernes egne lydløsknapper – så Zoom, Teams, Meet, FaceTime, browsere og alle andre apps ser en slukket mikrofon. Globale genveje, HUD på skærmen og en valgfri svævende indikator er med. <strong>Nyt i 2.0:</strong> tovejssynkronisering af lydløs – slå fra i LockMic, og Meet, Teams og Zoom følger med med det samme; slå fra i opkaldet, og LockMic følger dig.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary btn-lg app-store-link"
+            href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="top.7">Hent i Mac App Store</a>
+          <a class="btn btn-secondary btn-lg" href="#features" data-i18n="top.8">Se funktioner</a>
+        </div>
+        <p class="hero-meta reveal">
+          <span data-i18n="top.9">⌘⇧M skifter</span>
+          <span class="dot"></span>
+          <span data-i18n="top.10">Slå alle indgange fra</span>
+          <span class="dot"></span>
+          <span data-i18n="top.11">Tovejssynkronisering af opkald</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">23 sprog</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Scroll-scrubbed product film: progress = scroll through this tall track -->
+    <section class="scroll-film" id="scrollFilm" aria-label="Scroll for at se mikrofonen blive slået fra" data-i18n-attrs="aria-label:scrollfilm.6">
+      <div class="scroll-film-track" id="scrollFilmTrack">
+        <div class="scroll-film-sticky">
+          <div class="hero-ambient" aria-hidden="true">
+            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+              <source src="/assets/hero-mic.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="scroll-film-inner">
+            <div class="hero-stage">
+              <div class="stage-glow" aria-hidden="true"></div>
+              <div class="hero-media" id="heroMedia">
+                <video class="hero-video" id="heroVideo" poster="/assets/hero-mic-poster.jpg" width="1280" height="720"
+                  muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
+                  aria-label="Scroll-driven product film: microphone goes from live to muted as you scroll">
+                  <source src="/assets/hero-mic.mp4" type="video/mp4" />
+                </video>
+
+                <!-- Hint lives on the film so it stays visible on mobile sticky/fullscreen -->
+                <div class="scroll-film-top" aria-hidden="true">
+                  <span class="scroll-film-hint" id="scrollFilmHint" data-i18n="scrollfilm.1">Scroll for at låse mikrofonen</span>
+                </div>
+
+                <div class="scroll-film-chrome" aria-hidden="true">
+                  <div class="scroll-film-state" id="scrollFilmState">
+                    <span class="scroll-film-dot" id="scrollFilmDot"></span>
+                    <span id="scrollFilmStateLabel" data-i18n="scrollfilm.2">Live</span>
+                  </div>
+                  <div class="scroll-film-bar">
+                    <div class="scroll-film-bar-fill" id="scrollFilmBar"></div>
+                  </div>
+                </div>
+
+                <!-- Compact interactive demo -->
+                <div class="hero-demo">
+                  <button type="button" class="mb-mic hero-demo-menubar" id="hudDemoMenubar"
+                    title="LockMic – klik for at skifte lydløs" aria-label="Demo af lydløsknappen i menulinjen: ikke slået fra" data-i18n-attrs="aria-label:scrollfilm.7,title:scrollfilm.8">
+                    <svg class="mb-mic-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Z" stroke="currentColor"
+                        stroke-width="1.8" />
+                      <path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" />
+                      <path class="mb-mic-slash" d="M5 5l14 14" stroke="#f97316" stroke-width="2"
+                        stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="hud-card hero-demo-hud" id="hudDemo" aria-pressed="false"
+                    aria-label="Demo af den svævende HUD: ikke slået fra. Klik for at slå fra." data-i18n-attrs="aria-label:scrollfilm.9">
+                    <span class="hud-icon" id="hudDemoIcon" aria-hidden="true"></span>
+                    <span class="hud-label" id="hudDemoLabel" data-i18n="scrollfilm.3">Ikke slået fra</span>
+                    <span class="hud-hint" data-i18n="scrollfilm.4">Klik for at skifte</span>
+                  </button>
+                </div>
+              </div>
+              <p class="hud-demo-caption" id="scrollFilmCaption" data-i18n="scrollfilm.5">Scroll eller tryk på HUD’en · live → slået fra</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social proof strip -->
+    <section class="strip" aria-label="Højdepunkter" data-i18n-attrs="aria-label:main.13">
+      <div class="strip-inner">
+        <div class="strip-item reveal"><strong data-i18n="main.1">På systemniveau</strong><span data-i18n="main.2">Core Audio, ikke app-knapper</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.3">Tovejssynkronisering</strong><span data-i18n="main.4">Zoom · Teams · Meet følger din lydløs</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.5">Kun lokalt</strong><span data-i18n="main.6">Optagelser bliver på din Mac</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.7">Gratis for evigt</strong><span data-i18n="main.8">MIT open source</span></div>
+      </div>
+    </section>
+
+    <!-- 2.0 announcement -->
+    <section class="section v2" id="v2" aria-labelledby="v2-heading">
+      <div class="v2-glow" aria-hidden="true"></div>
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="pill" data-i18n="v2.1">Her er LockMic 2.0</span></p>
+        <h2 id="v2-heading" data-i18n="v2.2">Én lydløs. <span class="gradient-text">Overalt. I perfekt harmoni.</span></h2>
+        <p class="section-lead" data-i18n="v2.3">Den mest ambitiøse version i LockMics historie er her. Din menulinje og dit opkald er ikke længere to adskilte verdener – de er én sammenhængende, <strong>tovejs</strong> lydløs. Rør ved den hvor som helst, og alt svarer på et øjeblik.</p>
+      </div>
+      <figure class="v2-shot reveal">
+        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+          alt="LockMic-indstillinger, fanen Synk: adgang via Hjælpemidler givet, kontakter til webopkald, Teams-appen og Zoom-appen med live status for hver"  data-i18n-attrs="alt:v2.14"/>
+        <figcaption data-i18n="v2.4">Indstillinger → Synk: én kontakt pr. integration, live status for hvert opkald.</figcaption>
+      </figure>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.5">Tovejs, i realtid <span class="feature-new">Nyt i 2.0</span></h3>
+          <p data-i18n="v2.6">Slå fra i LockMic – og Google Meet, Microsoft Teams og Zoom slår fra sammen med dig på under et sekund. Slå fra i opkaldet – og LockMic følger straks: systemets lydløs, lydstyrke, HUD og menulinjeikon, alt i takt.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.7">Meet, Teams &amp; Zoom – apps og browsere</h3>
+          <p data-i18n="v2.8">Skrivebordsapperne til Teams og Zoom, plus alle tre i Safari og Chrome. Hvert aktivt opkald holdes i takt, selv når flere er åbne samtidig.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.9">Aldrig mere tvivl om, hvilken lydløsknap du skal trykke på</h3>
+          <p data-i18n="v2.10">Brug lydløsknappen, hvor din hånd nu er – i opkaldet, i Teams- eller Zoom-appen, i en browserfane eller i LockMic. Alt holdes i takt, så du altid ved, at du virkelig er slået fra.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.11">Privat fra grunden</h3>
+          <p data-i18n="v2.12">Det virker via Hjælpemidler i macOS: LockMic leder kun efter hvert opkalds lydløsknap og læser eller gemmer aldrig andet. Tre uafhængige kontakter, slået til som standard og fra, når du vil. macOS beder om tilladelse til Hjælpemidler én gang, første gang synkroniseringen starter.</p>
+        </article>
+      </div>
+      <p class="v2-cta reveal"><a class="btn btn-primary btn-lg" href="#download" data-i18n="v2.13">Hent LockMic 2.0</a></p>
+    </section>
+
+    <!-- What is -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="about.1">Hvad er LockMic?</p>
+        <h2 id="about-heading" data-i18n="about.2">En systemdækkende mikrofon-lydløs til macOS.</h2>
+        <p class="section-lead" data-i18n="about.3">LockMic kører i menulinjen og slår din mikrofonhardware (eller alle indgange) fra via Core Audio. I modsætning til lydløs i Zoom eller Meet – som kun gælder den app – blokerer LockMic optagelse for alt på din Mac. Ideelt til opkald, streaming og privatliv, når du har brug for én pålidelig lydløs.</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="features.1">Funktioner</p>
+        <h2 data-i18n="features.2">Bygget til opkald, du ikke må gå glip af.</h2>
+        <p class="section-lead" data-i18n="features.3">Alt, hvad du skal bruge for at styre mikrofonen uden at lede efter den rigtige lydløsknap i den rigtige app.</p>
+      </div>
+      <div class="feature-grid">
+        <!-- Icons: 24×24 monoline set, stroke 2, round caps — SF Symbols weight -->
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <circle cx="12" cy="12" r="3.2" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.4">Optag lokalt</h3>
+          <p data-i18n="features.5">Optag om ønsket din standardmikrofon og det, du hører. LockMic skriver en dateret mix på din Mac – intet uploades, og lydløs virker også, mens du optager.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M19 11a7 7 0 0 1-14 0M12 18v3M9 21h6" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path class="feature-icon-accent" d="m4 4 16 16" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.6">Slå alle indgange fra</h3>
+          <p data-i18n="features.7">Som standard slår LockMic alle styrbare indgangsenheder fra – ideelt, når Zoom og Meet er uenige om, hvilken mikrofon der er “den” mikrofon.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.8">Globale genveje</h3>
+          <p data-i18n="features.9">Skift med ⌘⇧M (og valgfrit ⌘F5). Tilføj kun slå fra, kun slå til, push-to-talk, push-to-mute og push-to-flip. Advarsler ved konflikter er med.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="3" width="16" height="18" rx="4" stroke="currentColor" stroke-width="2" />
+              <path d="M12 7a2 2 0 0 0-2 2v3a2 2 0 0 0 4 0V9a2 2 0 0 0-2-2Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9 13a3 3 0 0 0 6 0M12 16v1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.10">HUD på skærmen</h3>
+          <p data-i18n="features.11">Kort besked ved fra- og tilslag. Valgfri svævende indikator på hver skærm – træk for at flytte, klik for at skifte, højreklik for at skjule.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="6" rx="2" stroke="currentColor" stroke-width="2" />
+              <circle cx="7" cy="7" r="1" fill="currentColor" />
+              <circle cx="10.5" cy="7" r="1" fill="currentColor" opacity="0.5" />
+              <path d="M16 5.6a1.2 1.2 0 0 1 1.2 1.2v0.8a1.2 1.2 0 0 1-2.4 0v-0.8A1.2 1.2 0 0 1 16 5.6Z"
+                stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <path d="M14.6 8.2a2.2 2.2 0 0 0 2.8 0" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" />
+              <path d="M6 14h12M6 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.12">Styring fra menulinjen</h3>
+          <p data-i18n="features.13">Klik på ikonet for at skifte. Højreklik for status, lydløsomfang, svævende HUD pr. skærm og Indstillinger.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M3 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M16 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 14a9 9 0 0 1 18 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.14">Forbliver slået fra</h3>
+          <p data-i18n="features.15">Nye mikrofoner og headset, du tilslutter senere, bliver også slået fra. Hvis en app uden opkaldssynkronisering forsøger at slå indgangen til igen, genindfører LockMic lydløs. Med Meet, Teams og Zoom bestemmer du, hvem der styrer: slå fra i opkaldet eller i LockMic, og den anden følger med.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.16">23 sprog</h3>
+          <p data-i18n="features.17">Følger automatisk dit macOS-sprog – engelsk, tysk, fransk, spansk, japansk, kinesisk, koreansk og mange flere.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" id="how">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="how.1">Sådan virker det</p>
+        <h2 data-i18n="how.2">Tre trin. Ingen besvær.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">01</span>
+          <div>
+            <h3 data-i18n="how.3">Installér</h3>
+            <p data-i18n="how.4">Homebrew-cask eller træk fra DMG til Programmer. macOS 14 eller nyere, fuldt kompatibel med macOS 27.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">02</span>
+          <div>
+            <h3 data-i18n="how.5">Acceptér én gang</h3>
+            <p data-i18n="how.6">Brugsstatistik er slået fra, indtil du accepterer. Accepten kræves for at bruge mikrofonstyring og optagelse.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">03</span>
+          <div>
+            <h3 data-i18n="how.7">Slå fra overalt</h3>
+            <p data-i18n="how.8">Menulinjen, ⌘⇧M eller den svævende HUD. Din mikrofon er under kontrol i alle opkaldsapps.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Hotkeys -->
+    <section class="section" id="hotkeys">
+      <div class="hotkeys-layout">
+        <div class="section-head left reveal">
+          <p class="eyebrow" data-i18n="hotkeys.1">Tastatur</p>
+          <h2 data-i18n="hotkeys.2">Genveje, der ikke er i vejen.</h2>
+          <p class="section-lead" data-i18n="hotkeys.3">Standardværdier, du kan ændre i Indstillinger → Tastatur. Midlertidige genveje gendanner tilstanden, når du slipper.</p>
+        </div>
+        <div class="keys-panel reveal">
+          <div class="key-row"><span data-i18n="hotkeys.4">Skift lydløs</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.5">Skifter også</span><kbd>⌘</kbd><kbd>F5</kbd></div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.6">Push-to-talk</span><kbd>⇧</kbd><kbd data-i18n="hotkeys.7">Mellemrum</kbd><em data-i18n="hotkeys.8">slået fra som standard</em>
+          </div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.9">Push-to-mute</span><kbd>⇧</kbd><kbd>⌥</kbd><kbd data-i18n="hotkeys.10">Mellemrum</kbd><em data-i18n="hotkeys.11">slået fra som standard</em></div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.12">Push-to-flip</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">Mellemrum</kbd><em data-i18n="hotkeys.14">slået fra som standard</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section section-download" id="download">
+      <div class="download-card reveal">
+        <img src="/assets/icon-512-v2.png" width="88" height="88" alt="LockMic-appikon" class="download-icon"  data-i18n-attrs="alt:download.12"/>
+        <h2 data-i18n="download.1">Download LockMic</h2>
+        <p data-i18n="download.2">Gratis i Mac App Store.</p>
+        <div class="download-actions">
+          <a class="btn btn-primary btn-lg app-store-link" id="downloadAppStore"
+            href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="download.3">Hent i Mac App Store</a>
+        </div>
+        <p class="download-note" data-i18n="download.4">Ét klik, installér og åbn. Opdateringer sker automatisk.</p>
+        <p class="download-req" data-i18n="download.5">Fuldt kompatibel med macOS 27. Kræver macOS 14 eller nyere.</p>
+
+        <details class="alternative-installs">
+          <summary data-i18n="download.6">Andre installationsmuligheder</summary>
+          <div class="alternative-installs-body">
+            <a class="btn btn-secondary" id="downloadDmg"
+              href="https://github.com/oochernyshev/lockmic/releases/download/v2.0.3/LockMic-2.0.3.dmg"
+              download="LockMic-2.0.3.dmg" data-i18n="download.7">Download DMG</a>
+            <a class="source-link" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer"
+              target="_blank" data-i18n="download.8">Se kildekoden på GitHub</a>
+            <div class="code-block" role="region" aria-label="Alternativ med Homebrew" data-i18n-attrs="aria-label:download.13">
+              <div class="code-header">
+                <span>Homebrew</span>
+                <button type="button" class="copy-btn"
+                  data-copy="brew tap oochernyshev/lockmic https://github.com/oochernyshev/lockmic && brew trust --cask oochernyshev/lockmic/lockmic && brew update && { brew reinstall --cask --yes lockmic || brew install --cask lockmic; } && open /Applications/LockMic.app"
+                  aria-label="Kopiér Homebrew-kommandoen" data-i18n-attrs="aria-label:download.14" data-i18n="download.9">Kopiér</button>
+              </div>
+              <pre><code>brew tap oochernyshev/lockmic https://github.com/oochernyshev/lockmic
+brew trust --cask oochernyshev/lockmic/lockmic
+brew update
+brew reinstall --cask --yes lockmic || brew install --cask lockmic
+open /Applications/LockMic.app</code></pre>
+              <p class="code-note" data-i18n="download.10">Afinstallér: <code>brew uninstall --cask lockmic</code>.</p>
+            </div>
+            <p class="alternative-note" data-i18n="download.11">Ved installation fra DMG åbner du filen og trækker LockMic til Programmer.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 data-i18n="faq.1">Hurtige svar</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.2">Hvad er LockMic?</summary>
+          <p data-i18n="faq.3">LockMic er en gratis open source-app til menulinjen i macOS, der slår din mikrofon fra på systemniveau via Core Audio. Den virker i Zoom, Microsoft Teams, Google Meet, FaceTime, browsere og alle andre apps – ikke kun via én apps lydløsknap.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.4">Hvordan adskiller det sig fra Zooms lydløsknap?</summary>
+          <p data-i18n="faq.5">Appens lydløs gør kun den app tavs. LockMic slår indgangsenheden fra i Core Audio, så alle apps ser en slukket mikrofon – også dem uden en god lydløsfunktion.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.6">Virker det med virtuelle mikrofoner?</summary>
+          <p data-i18n="faq.7">Virtuelle mikrofoner vises på listen, men LockMic slår dem ikke fra, så virtuelle mixere og kabler fortsætter med at virke som forventet.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.8">Hvilke data sendes?</summary>
+          <p data-i18n="faq.9">LockMic sender kun brugsstatistik, efter du har accepteret. Hændelser kan omfatte app- og macOS-versioner, et installations-id og handlinger som at slå fra eller starte en optagelse. LockMic sender hverken mikrofonlyd eller optagelsesfiler. Accepten kræves for at bruge mikrofonstyring og optagelse. Du kan slå deling fra i LockMics indstillinger, hvilket også deaktiverer de funktioner. Dette websted bruger Google Analytics til sidevisninger og downloadklik.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.10">Hvordan virker opkaldssynkronisering?</summary>
+          <p data-i18n="faq.11">LockMic bruger Hjælpemidler i macOS til at finde lydløsknappen i dit opkald og trykke på den, når du slår fra i LockMic – og til at registrere, når du slår fra i opkaldet. Det virker med Teams- og Zoom-apperne og med Meet, Teams og Zoom i Safari og Chrome. Hver integration har sin egen kontakt i Indstillinger → Synk. macOS beder om tilladelse til Hjælpemidler én gang.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.12">Skal jeg bruge en browserudvidelse?</summary>
+          <p data-i18n="faq.13">Nej. Opkaldssynkronisering kræver ingen udvidelse, plugin eller tilføjelse i Safari eller Chrome – kun tilladelsen til Hjælpemidler for LockMic.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.14">Kan LockMic optage lyd?</summary>
+          <p data-i18n="faq.15">Ja – som tilvalg, fra 1.4. <strong>Start optagelse</strong> i menulinjen optager din standardmikrofon og systemets afspilning og skriver en dateret mix på din Mac (som standard i <code>Movies/LockMic</code>). Optagelser bliver på din disk. LockMic uploader dem ikke. macOS beder først om adgang til mikrofon og systemlyd.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.16">Er det gratis?</summary>
+          <p data-i18n="faq.17">Ja. LockMic er open source under MIT-licensen fra WIXEE.AI. Valgfrie betalte Pro-moduler kan komme senere; kernen forbliver åben.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.18">Hvordan installerer jeg LockMic?</summary>
+          <p data-i18n="faq.19">Hent LockMic i <a href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank">Mac App Store</a>, klik på <strong>Hent</strong> og derefter på <strong>Installér</strong>. Installation via Homebrew og DMG findes også under <a href="#download">Download</a>. Kræver macOS 14 eller nyere, fuldt kompatibel med macOS 27.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.20">Hvordan opdaterer jeg til den nyeste version?</summary>
+          <p data-i18n="faq.21"><strong>Mac App Store:</strong> opdateringer sker automatisk, eller åbn App Store og vælg Opdateringer. <strong>Homebrew:</strong> kør de samme kommandoer som ved installation (se <a href="#download">Download</a>). <strong>DMG:</strong> download den nyeste DMG, erstat appen i Programmer og åbn den.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.22">Jeg slettede LockMic.app. Hvordan installerer jeg den igen?</summary>
+          <p data-i18n="faq.23"><strong>Mac App Store:</strong> åbn LockMics side og klik på knappen til download fra skyen. <strong>Homebrew:</strong> kør kommandoerne under <a href="#download">Download</a> igen – <code>reinstall</code> sætter appen tilbage. Fuld afinstallation: <code>brew uninstall --cask lockmic</code>. Med DMG downloader du filen igen og trækker LockMic tilbage til Programmer.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.24">Partnerskaber, distribution eller presse?</summary>
+          <p data-i18n="faq.25">Kontakt WIXEE.AI på <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a> – distribution, OEM, sponsorat eller medier. Skriv LockMic i emnelinjen, så vi hurtigt kan sende det videre.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Community feedback -->
+    <section class="section" id="rate" aria-labelledby="rate-heading">
+      <div class="rate-card reveal">
+        <p class="eyebrow" data-i18n="rate.1">Fællesskab</p>
+        <h2 id="rate-heading" data-i18n="rate.2">Del din oplevelse</h2>
+        <p class="section-lead rate-lead" data-i18n="rate.3">Din feedback hjælper os med at gøre LockMic bedre.</p>
+        <div class="rate-actions">
+          <div class="review-source">
+            <h3 data-i18n="rate.4">Mac App Store</h3>
+            <p id="appStoreRating" aria-live="polite" data-i18n="rate.5">Indlæser amerikanske anmeldelser…</p>
+            <a class="btn btn-primary" href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="rate.6">Læs eller skriv en anmeldelse</a>
+          </div>
+          <div class="review-source">
+            <h3>GitHub</h3>
+            <p class="github-star-display" aria-live="polite"><span class="github-star-icon" aria-hidden="true">★</span><span><strong id="githubStars">—</strong><span class="github-star-caption" id="githubStarsLabel" data-i18n="rate.7">Indlæser GitHub-stjerner</span></span></p>
+            <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank" data-i18n="rate.8">Se på GitHub</a>
+          </div>
+          <div class="review-source">
+            <h3>Product Hunt</h3>
+            <p data-i18n="rate.9">Se feedback fra fællesskabet</p>
+            <a class="btn btn-ghost" href="https://www.producthunt.com/products/lockmic" rel="noopener noreferrer" target="_blank" data-i18n="rate.10">Se på Product Hunt</a>
+          </div>
+        </div>
+        <div class="press-mentions" aria-label="LockMic around the web">
+          <div class="press-masthead"><span>Community edition</span><p class="press-heading">The LockMic Review</p><span>From the web</span></div>
+          <p class="press-deck">From reviews and app directories</p>
+          <div class="press-columns">
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Après plusieurs essais, il me semble bien que LockMic est un bon choix.”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/flash-du-samedi-8-aout-2026/" rel="noopener noreferrer" target="_blank">Read the review in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">OpenMacApps</span>
+            <p>“Menu bar tool that mutes all microphones with a global hotkey, push-to-talk shortcuts and an on-screen indicator.”</p>
+            <cite><a href="https://openmacapps.com/apps/lockmic/" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac App Index</span>
+            <p>“macOS menu bar app for muting microphone inputs across the system using Core Audio.”</p>
+            <cite><a href="https://macappindex.com/apps/lockmic" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Gérez au mieux les microphones sur votre Mac”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/trouvailles-en-vrac/" rel="noopener noreferrer" target="_blank">Read the article in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac Utils · France</span>
+            <p lang="fr">“Contrôle global du microphone via la barre de menu”</p>
+            <cite><a href="https://mac-utils.com/lockmic-q/" rel="noopener noreferrer" target="_blank">Read the listing in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">AlternativeTo</span>
+            <p>Explore LockMic and related applications.</p>
+            <cite><a href="https://alternativeto.net/software/lockmic/about/" rel="noopener noreferrer" target="_blank">View the listing ↗</a></cite>
+          </blockquote>
+          </div>
+          <p class="press-developer">From the developer: <a href="https://dev.to/oleg_chernyshev_6c214cc1d/muting-the-mic-for-every-app-on-macos-with-core-audio-570k" rel="noopener noreferrer" target="_blank">DEV Community article</a> · <a href="https://www.reddit.com/r/appledevelopers/comments/1vtdl46/macos_still_has_no_global_mic_mute_i_built_one_at/" rel="noopener noreferrer" target="_blank">Reddit discussion</a></p>
+        </div>
+        <div class="press-badges" aria-label="Featured on">
+          <a class="press-badge" href="https://macappindex.com/apps/lockmic?ref=badge" target="_blank"
+            rel="noopener noreferrer" title="LockMic on Mac App Index">
+            <img src="https://macappindex.com/apps/lockmic/badge.svg?theme=light&amp;height=56"
+              alt="LockMic on Mac App Index" width="224" height="56" />
+          </a>
+          <a class="press-badge press-badge-launchstag" href="https://launchstag.com/p/lockmic" target="_blank"
+            rel="noopener">
+            <img src="https://launchstag.com/badge-light.svg" alt="Featured on Launchstag" width="198" height="62" />
+          </a>
+          <a class="press-badge" href="https://macbase.app/apps/lockmic?ref=badge" target="_blank" rel="noopener">
+            <img src="https://macbase.app/badge/featured-on-macbase-dark.svg"
+              alt="LockMic is featured on MacBase" width="240" height="72" />
+          </a>
+          <a class="press-badge press-badge-useful"
+            href="https://theusefulmedia.com/apps/app/lockmic/?utm_source=badge&utm_content=lockmic" target="_blank"
+            rel="noopener">
+            <img src="https://theusefulmedia.com/apps/api/badge/lockmic.svg" alt="Listed on The Useful Apps" width="210" height="56" />
+          </a>
+          <a class="press-badge press-badge-macapp-directory"
+            href="https://macapp.directory/apps/lockmic?ref=badge" target="_blank" rel="noopener">
+            <img src="https://macapp.directory/badge/listed-light.svg" alt="Listed on macapp.directory" width="208" height="54" />
+          </a>
+        </div>
+        <p class="rate-note" data-i18n="rate.11">Har du et forslag eller et problem? <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer" target="_blank">Send feedback på GitHub</a></p>
+      </div>
+    </section>
+
+    <!-- CTA footer band -->
+    <section class="cta-band">
+      <div class="cta-inner reveal">
+        <h2 data-i18n="main.9">Hold styr på mikrofonen.</h2>
+        <p data-i18n="main.10">Ét menulinjeikon. Alle apps. Gratis for evigt.</p>
+        <a class="btn btn-primary btn-lg app-store-link"
+          href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="main.11">Hent i Mac App Store</a>
+        <p class="cta-partners" data-i18n="main.12">Partnerskaber &amp; presse – <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-v2.png" width="28" height="28" alt="LockMic-logo"  data-i18n-attrs="alt:footer.9"/>
+        <div>
+          <strong>LockMic</strong>
+          <p data-i18n="footer.1">Systemdækkende mikrofon-lydløs til macOS</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/da" data-i18n="footer.2">Forside</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.3">Feedback</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=bug.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.4">Rapportér en fejl</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feature.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.5">Foreslå en funktion</a>
+        <a href="mailto:info@wixee.ai?subject=LockMic%20partnership" data-i18n="footer.6">Partnerskaber</a>
+        <a href="/privacy.html" data-i18n="footer.7">Privatliv</a>
+        <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="https://wixee.ai" rel="noopener noreferrer" target="_blank">WIXEE.AI</a>
+        <a href="https://github.com/oochernyshev/lockmic/blob/main/LICENSE" rel="noopener noreferrer"
+          target="_blank">MIT License</a>
+      </div>
+      <p class="footer-copy" data-i18n="footer.8">© 2026 WIXEE.AI · LockMic er open source under MIT-licensen. · <a href="https://lockmic.com/">lockmic.com</a> · Partnerskaber: <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a></p>
+      <!-- i18n:switcher -->
+      <nav class="lang-switcher" aria-label="Language">
+        <a href="/">English</a>
+        <a href="/cs" hreflang="cs" lang="cs">Čeština</a>
+        <a href="/da" hreflang="da" lang="da" aria-current="true">Dansk</a>
+        <a href="/de" hreflang="de" lang="de">Deutsch</a>
+        <a href="/el" hreflang="el" lang="el">Ελληνικά</a>
+        <a href="/es" hreflang="es" lang="es">Español</a>
+        <a href="/fi" hreflang="fi" lang="fi">Suomi</a>
+        <a href="/fr" hreflang="fr" lang="fr">Français</a>
+        <a href="/hu" hreflang="hu" lang="hu">Magyar</a>
+        <a href="/it" hreflang="it" lang="it">Italiano</a>
+        <a href="/ja" hreflang="ja" lang="ja">日本語</a>
+        <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+        <a href="/nb" hreflang="nb" lang="nb">Norsk bokmål</a>
+        <a href="/nl" hreflang="nl" lang="nl">Nederlands</a>
+        <a href="/pl" hreflang="pl" lang="pl">Polski</a>
+        <a href="/pt" hreflang="pt" lang="pt">Português</a>
+        <a href="/ro" hreflang="ro" lang="ro">Română</a>
+        <a href="/ru" hreflang="ru" lang="ru">Русский</a>
+        <a href="/sr" hreflang="sr" lang="sr">Srpski</a>
+        <a href="/sv" hreflang="sv" lang="sv">Svenska</a>
+        <a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
+        <a href="/uk" hreflang="uk" lang="uk">Українська</a>
+        <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+      </nav>
+      <!-- /i18n:switcher -->
+    </div>
+  </footer>
+
+  <script>window.LOCKMIC_I18N = {"js.menu.close": "Luk menu", "js.film.locking": "Låser…", "js.film.live.caption": "Mikrofonen er åben · systemet kan høre dig", "js.film.locking.caption": "Core Audio-lydløs aktiveres", "js.film.muted": "Slået fra", "js.film.muted.caption": "Systemets lydløs er låst", "js.film.hint.mid": "Bliv ved med at scrolle…", "js.film.hint.end": "Slået fra i hele systemet", "js.hud.aria.muted": "Demo af den svævende HUD: slået fra. Klik for at slå til.", "js.menubar.aria.muted": "Demo af lydløsknappen i menulinjen: slået fra", "js.copy.done": "Kopieret", "js.copy.failed": "Mislykkedes", "js.rating.one": "{avg} / 5 · {count} amerikansk anmeldelse", "js.rating.other": "{avg} / 5 · {count} amerikanske anmeldelser", "js.rating.none": "Ingen amerikanske anmeldelser endnu", "js.rating.unavailable": "Anmeldelser er ikke tilgængelige", "js.stars.one": "GitHub-stjerne", "js.stars.other": "GitHub-stjerner", "js.stars.unavailable": "Antal stjerner er ikke tilgængeligt", "js.menu.open": "Åbn menu", "js.film.live": "Live", "js.film.hint.start": "Scroll for at låse mikrofonen", "js.hud.muted": "Slået fra", "js.hud.unmuted": "Ikke slået fra", "js.hud.aria.unmuted": "Demo af den svævende HUD: ikke slået fra. Klik for at slå fra.", "js.menubar.aria.unmuted": "Demo af lydløsknappen i menulinjen: ikke slået fra", "js.copy.label": "Kopiér"};</script>
+  <script src="/main.js?v=2.0.3-i18n" defer></script>
+</body>
+
+</html>

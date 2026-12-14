@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LockMic — Σίγαση μικροφώνου σε όλο το σύστημα για macOS</title>
+  <meta name="description"
+    content="Το LockMic είναι μια δωρεάν εφαρμογή για τη γραμμή μενού του macOS για σίγαση του μικροφώνου σε όλο το σύστημα. Προαιρετική τοπική εγγραφή του μικροφώνου και όσων ακούτε — τα αρχεία μένουν στο Mac σας. Λειτουργεί σε Zoom, Teams, Meet και κάθε εφαρμογή." />
+  <meta name="keywords"
+    content="LockMic, macOS mic mute, system-wide microphone mute, menu bar mute, local recording, Zoom mute, Teams mute, Meet mute, Core Audio, push to talk, Homebrew, WIXEE.AI" />
+  <meta name="author" content="WIXEE.AI" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="application-name" content="LockMic" />
+  <link rel="canonical" href="https://lockmic.com/el" />
+  <!-- i18n:alternates -->
+  <link rel="alternate" hreflang="en" href="https://lockmic.com/" />
+  <link rel="alternate" hreflang="cs" href="https://lockmic.com/cs" />
+  <link rel="alternate" hreflang="da" href="https://lockmic.com/da" />
+  <link rel="alternate" hreflang="de" href="https://lockmic.com/de" />
+  <link rel="alternate" hreflang="el" href="https://lockmic.com/el" />
+  <link rel="alternate" hreflang="es" href="https://lockmic.com/es" />
+  <link rel="alternate" hreflang="fi" href="https://lockmic.com/fi" />
+  <link rel="alternate" hreflang="fr" href="https://lockmic.com/fr" />
+  <link rel="alternate" hreflang="hu" href="https://lockmic.com/hu" />
+  <link rel="alternate" hreflang="it" href="https://lockmic.com/it" />
+  <link rel="alternate" hreflang="ja" href="https://lockmic.com/ja" />
+  <link rel="alternate" hreflang="ko" href="https://lockmic.com/ko" />
+  <link rel="alternate" hreflang="nb" href="https://lockmic.com/nb" />
+  <link rel="alternate" hreflang="nl" href="https://lockmic.com/nl" />
+  <link rel="alternate" hreflang="pl" href="https://lockmic.com/pl" />
+  <link rel="alternate" hreflang="pt" href="https://lockmic.com/pt" />
+  <link rel="alternate" hreflang="ro" href="https://lockmic.com/ro" />
+  <link rel="alternate" hreflang="ru" href="https://lockmic.com/ru" />
+  <link rel="alternate" hreflang="sr" href="https://lockmic.com/sr" />
+  <link rel="alternate" hreflang="sv" href="https://lockmic.com/sv" />
+  <link rel="alternate" hreflang="tr" href="https://lockmic.com/tr" />
+  <link rel="alternate" hreflang="uk" href="https://lockmic.com/uk" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://lockmic.com/zh-hans" />
+  <link rel="alternate" hreflang="x-default" href="https://lockmic.com/" />
+  <!-- /i18n:alternates -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="el_GR" />
+  <meta property="og:site_name" content="LockMic" />
+  <meta property="og:url" content="https://lockmic.com/el" />
+  <meta property="og:title" content="LockMic — Σίγαση μικροφώνου σε όλο το σύστημα για macOS" />
+  <meta property="og:description"
+    content="Κάντε σίγαση στο μικρόφωνο σε επίπεδο συστήματος από τη γραμμή μενού. Η προαιρετική τοπική εγγραφή μένει στο Mac σας. Συντομεύσεις, HUD, σίγαση όλων των εισόδων. Δωρεάν και ανοιχτού κώδικα από τη WIXEE.AI." />
+  <meta property="og:image" content="https://lockmic.com/assets/og-v2.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LockMic — σίγαση μικροφώνου σε όλο το σύστημα για macOS" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LockMic — Σίγαση μικροφώνου σε όλο το σύστημα για macOS" />
+  <meta name="twitter:description"
+    content="Σίγαση από τη γραμμή μενού που δουλεύει παντού. Η προαιρετική τοπική εγγραφή μένει στο Mac σας. Ανοιχτός κώδικας MIT από τη WIXEE.AI." />
+  <meta name="twitter:image" content="https://lockmic.com/assets/og-v2.png" />
+  <meta name="twitter:image:alt" content="LockMic — σίγαση μικροφώνου σε όλο το σύστημα για macOS" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://lockmic.com/assets/favicon-32-v2.png" />
+  <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
+  <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n" />
+  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
+
+  <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("set", { platform: "web", product: "lockmic_website" });
+    gtag("config", "G-0ZRQC93T49", {
+      anonymize_ip: true,
+      send_page_view: true
+    });
+  </script>
+
+  <!-- Structured data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LockMic",
+    "alternateName": "LockMic for macOS",
+    "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
+    "url": "https://lockmic.com/",
+    "image": "https://lockmic.com/assets/og-v2.png",
+    "screenshot": "https://lockmic.com/assets/og-v2.png",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Audio",
+    "operatingSystem": "macOS 14 or later, including macOS 27",
+    "softwareVersion": "2.0.3",
+    "downloadUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
+    "installUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
+    "softwareHelp": "https://github.com/oochernyshev/lockmic",
+    "releaseNotes": "https://github.com/oochernyshev/lockmic/releases/tag/v2.0.3",
+    "license": "https://github.com/oochernyshev/lockmic/blob/main/LICENSE",
+    "codeRepository": "https://github.com/oochernyshev/lockmic",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    },
+    "featureList": [
+      "System-wide microphone mute via Core Audio",
+      "Mute all input devices or default input only",
+      "Re-applies mute when devices change or apps try to unmute",
+      "Menu bar control",
+      "Global hotkeys including push-to-talk and push-to-mute",
+      "On-screen and floating HUD",
+      "Record microphone and system playback to a dated mix stored only on your Mac",
+      "23 languages",
+      "Mac App Store, Homebrew, and DMG install"
+    ],
+    "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
+  }
+  </script>
+
+  <!-- Structured data: WebSite + WebPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "LockMic",
+    "url": "https://lockmic.com/",
+    "description": "Official site for LockMic — system-wide microphone mute for macOS.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "LockMic — System-wide microphone mute for macOS",
+    "url": "https://lockmic.com/",
+    "description": "Download LockMic, a free open-source macOS app for system-wide mic mute from the menu bar.",
+    "isPartOf": { "@type": "WebSite", "url": "https://lockmic.com/" },
+    "about": { "@type": "SoftwareApplication", "name": "LockMic" },
+    "inLanguage": "en"
+  }
+  </script>
+
+  <!-- Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "WIXEE.AI",
+    "url": "https://wixee.ai",
+    "email": "info@wixee.ai",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "email": "info@wixee.ai",
+        "contactType": "sales",
+        "description": "Partnerships, distribution, OEM, and press for LockMic"
+      }
+    ],
+    "sameAs": [
+      "https://github.com/oochernyshev/lockmic"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-i18n="page.1">Μετάβαση στο περιεχόμενο</a>
+
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/el" aria-label="Αρχική σελίδα LockMic" data-i18n-attrs="aria-label:nav.10">
+        <img src="/assets/logo-v2.png" width="36" height="36" alt="Λογότυπο LockMic" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
+        <span class="brand-name">LockMic</span>
+      </a>
+      <nav class="nav-links" aria-label="Κύριο μενού" data-i18n-attrs="aria-label:nav.12">
+        <a href="#features" data-i18n="nav.1">Λειτουργίες</a>
+        <a href="#how" data-i18n="nav.2">Πώς λειτουργεί</a>
+        <a href="#rate" data-i18n="nav.3">Αξιολογήσεις</a>
+        <a href="#download" data-i18n="nav.4">Λήψη</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer"
+          target="_blank">GitHub</a>
+        <a class="btn btn-primary" href="#download" data-i18n="nav.5">Αποκτήστε το LockMic</a>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer"
+        aria-label="Άνοιγμα μενού" data-i18n-attrs="aria-label:nav.13">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-drawer" id="navDrawer" hidden>
+      <a href="#features" data-i18n="nav.6">Λειτουργίες</a>
+      <a href="#how" data-i18n="nav.7">Πώς λειτουργεί</a>
+      <a href="#rate" data-i18n="nav.8">Αξιολογήσεις</a>
+      <a href="#download" data-i18n="nav.9">Λήψη</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero copy -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="eyebrow reveal">
+          <span class="pill" data-i18n="top.1">macOS 14–27</span>
+          <a class="pill" href="#v2" data-i18n="top.2">Νέο · LockMic 2.0 · Αμφίδρομος συγχρονισμός</a>
+          <span class="pill pill-soft" data-i18n="top.3">MIT · Ανοιχτός κώδικας</span>
+          <a class="pill pill-soft" href="https://wixee.ai" rel="noopener noreferrer" target="_blank" data-i18n="top.4">από τη WIXEE.AI</a>
+        </p>
+        <h1 class="hero-title reveal" data-i18n="top.5">Σίγαση του μικροφώνου<br /> <span class="gradient-text">σε κάθε εφαρμογή.</span></h1>
+        <p class="hero-lead reveal" data-i18n="top.6">Το <strong>LockMic</strong> είναι μια δωρεάν εφαρμογή για τη γραμμή μενού του macOS που <strong>κάνει σίγαση του μικροφώνου σε όλο το σύστημα</strong>. Χρησιμοποιεί το Core Audio — όχι τα κουμπιά σίγασης μέσα στις εφαρμογές — ώστε τα Zoom, Teams, Meet, FaceTime, οι περιηγητές και κάθε άλλη εφαρμογή να βλέπουν σιγασμένο μικρόφωνο. Περιλαμβάνονται καθολικές συντομεύσεις, HUD στην οθόνη και προαιρετικός αιωρούμενος δείκτης. <strong>Νέο στο 2.0:</strong> αμφίδρομος συγχρονισμός σίγασης — κάντε σίγαση στο LockMic και τα Meet, Teams και Zoom ακολουθούν αμέσως· κάντε σίγαση στην κλήση και το LockMic σας ακολουθεί.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary btn-lg app-store-link"
+            href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="top.7">Αποκτήστε το από το Mac App Store</a>
+          <a class="btn btn-secondary btn-lg" href="#features" data-i18n="top.8">Δείτε τις λειτουργίες</a>
+        </div>
+        <p class="hero-meta reveal">
+          <span data-i18n="top.9">⌘⇧M εναλλαγή</span>
+          <span class="dot"></span>
+          <span data-i18n="top.10">Σίγαση όλων των εισόδων</span>
+          <span class="dot"></span>
+          <span data-i18n="top.11">Αμφίδρομος συγχρονισμός κλήσεων</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">23 γλώσσες</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Scroll-scrubbed product film: progress = scroll through this tall track -->
+    <section class="scroll-film" id="scrollFilm" aria-label="Κάντε κύλιση για να δείτε το μικρόφωνο να σιγάζει" data-i18n-attrs="aria-label:scrollfilm.6">
+      <div class="scroll-film-track" id="scrollFilmTrack">
+        <div class="scroll-film-sticky">
+          <div class="hero-ambient" aria-hidden="true">
+            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+              <source src="/assets/hero-mic.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="scroll-film-inner">
+            <div class="hero-stage">
+              <div class="stage-glow" aria-hidden="true"></div>
+              <div class="hero-media" id="heroMedia">
+                <video class="hero-video" id="heroVideo" poster="/assets/hero-mic-poster.jpg" width="1280" height="720"
+                  muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
+                  aria-label="Scroll-driven product film: microphone goes from live to muted as you scroll">
+                  <source src="/assets/hero-mic.mp4" type="video/mp4" />
+                </video>
+
+                <!-- Hint lives on the film so it stays visible on mobile sticky/fullscreen -->
+                <div class="scroll-film-top" aria-hidden="true">
+                  <span class="scroll-film-hint" id="scrollFilmHint" data-i18n="scrollfilm.1">Κάντε κύλιση για να κλειδώσετε το μικρόφωνο</span>
+                </div>
+
+                <div class="scroll-film-chrome" aria-hidden="true">
+                  <div class="scroll-film-state" id="scrollFilmState">
+                    <span class="scroll-film-dot" id="scrollFilmDot"></span>
+                    <span id="scrollFilmStateLabel" data-i18n="scrollfilm.2">Ζωντανά</span>
+                  </div>
+                  <div class="scroll-film-bar">
+                    <div class="scroll-film-bar-fill" id="scrollFilmBar"></div>
+                  </div>
+                </div>
+
+                <!-- Compact interactive demo -->
+                <div class="hero-demo">
+                  <button type="button" class="mb-mic hero-demo-menubar" id="hudDemoMenubar"
+                    title="LockMic — κάντε κλικ για εναλλαγή σίγασης" aria-label="Επίδειξη του κουμπιού σίγασης στη γραμμή μενού: χωρίς σίγαση" data-i18n-attrs="aria-label:scrollfilm.7,title:scrollfilm.8">
+                    <svg class="mb-mic-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Z" stroke="currentColor"
+                        stroke-width="1.8" />
+                      <path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" />
+                      <path class="mb-mic-slash" d="M5 5l14 14" stroke="#f97316" stroke-width="2"
+                        stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="hud-card hero-demo-hud" id="hudDemo" aria-pressed="false"
+                    aria-label="Επίδειξη του αιωρούμενου HUD: χωρίς σίγαση. Κάντε κλικ για σίγαση." data-i18n-attrs="aria-label:scrollfilm.9">
+                    <span class="hud-icon" id="hudDemoIcon" aria-hidden="true"></span>
+                    <span class="hud-label" id="hudDemoLabel" data-i18n="scrollfilm.3">Χωρίς σίγαση</span>
+                    <span class="hud-hint" data-i18n="scrollfilm.4">Κάντε κλικ για εναλλαγή</span>
+                  </button>
+                </div>
+              </div>
+              <p class="hud-demo-caption" id="scrollFilmCaption" data-i18n="scrollfilm.5">Κύλιση ή πάτημα στο HUD · ζωντανά → σίγαση</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social proof strip -->
+    <section class="strip" aria-label="Βασικά σημεία" data-i18n-attrs="aria-label:main.13">
+      <div class="strip-inner">
+        <div class="strip-item reveal"><strong data-i18n="main.1">Σε επίπεδο συστήματος</strong><span data-i18n="main.2">Core Audio, όχι κουμπιά εφαρμογών</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.3">Αμφίδρομος συγχρονισμός</strong><span data-i18n="main.4">Τα Zoom · Teams · Meet ακολουθούν τη σίγασή σας</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.5">Μόνο τοπικά</strong><span data-i18n="main.6">Οι εγγραφές μένουν στο Mac σας</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.7">Δωρεάν για πάντα</strong><span data-i18n="main.8">Ανοιχτός κώδικας MIT</span></div>
+      </div>
+    </section>
+
+    <!-- 2.0 announcement -->
+    <section class="section v2" id="v2" aria-labelledby="v2-heading">
+      <div class="v2-glow" aria-hidden="true"></div>
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="pill" data-i18n="v2.1">Παρουσιάζουμε το LockMic 2.0</span></p>
+        <h2 id="v2-heading" data-i18n="v2.2">Μία σίγαση. <span class="gradient-text">Παντού. Σε τέλεια αρμονία.</span></h2>
+        <p class="section-lead" data-i18n="v2.3">Η πιο φιλόδοξη έκδοση στην ιστορία του LockMic έφτασε. Η γραμμή μενού και η κλήση σας δεν είναι πια δύο ξεχωριστοί κόσμοι — είναι μία ενιαία, απρόσκοπτη, <strong>αμφίδρομη</strong> σίγαση. Αγγίξτε την οπουδήποτε και όλα ανταποκρίνονται σε μια στιγμή.</p>
+      </div>
+      <figure class="v2-shot reveal">
+        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+          alt="Προτιμήσεις του LockMic, καρτέλα Συγχρονισμός: παραχωρήθηκε πρόσβαση Προσβασιμότητας, διακόπτες για κλήσεις στον ιστό, την εφαρμογή Teams και την εφαρμογή Zoom, με ζωντανή κατάσταση για καθεμία"  data-i18n-attrs="alt:v2.14"/>
+        <figcaption data-i18n="v2.4">Προτιμήσεις → Συγχρονισμός: ένας διακόπτης ανά ενσωμάτωση, ζωντανή κατάσταση για κάθε κλήση.</figcaption>
+      </figure>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.5">Αμφίδρομα, σε πραγματικό χρόνο <span class="feature-new">Νέο στο 2.0</span></h3>
+          <p data-i18n="v2.6">Κάντε σίγαση στο LockMic — και τα Google Meet, Microsoft Teams και Zoom σιγάζουν μαζί σας σε λιγότερο από ένα δευτερόλεπτο. Κάντε σίγαση μέσα στην κλήση — και το LockMic ακολουθεί αμέσως: σίγαση συστήματος, ένταση, HUD και εικονίδιο γραμμής μενού, όλα συγχρονισμένα.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.7">Meet, Teams &amp; Zoom — εφαρμογές και περιηγητές</h3>
+          <p data-i18n="v2.8">Οι εφαρμογές επιφάνειας εργασίας Teams και Zoom, καθώς και οι τρεις σε Safari και Chrome. Κάθε ενεργή κλήση μένει συγχρονισμένη, ακόμη και όταν είναι ανοιχτές πολλές ταυτόχρονα.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.9">Μη σκέφτεστε ποιο κουμπί σίγασης να πατήσετε</h3>
+          <p data-i18n="v2.10">Χρησιμοποιήστε το κουμπί σίγασης όπου βρίσκεται το χέρι σας — στην κλήση, στην εφαρμογή Teams ή Zoom, σε μια καρτέλα περιηγητή ή στο LockMic. Όλα μένουν συγχρονισμένα, ώστε να ξέρετε πάντα ότι είστε πραγματικά σε σίγαση.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.11">Ιδιωτικό εκ σχεδιασμού</h3>
+          <p data-i18n="v2.12">Λειτουργεί μέσω της Προσβασιμότητας του macOS: το LockMic ψάχνει μόνο το κουμπί σίγασης κάθε κλήσης και δεν διαβάζει ούτε αποθηκεύει τίποτα άλλο. Τρεις ανεξάρτητοι διακόπτες, ενεργοί από προεπιλογή και απενεργοποιήσιμοι όποτε θέλετε. Το macOS ζητά την άδεια Προσβασιμότητας μία φορά, την πρώτη φορά που ξεκινά ο συγχρονισμός.</p>
+        </article>
+      </div>
+      <p class="v2-cta reveal"><a class="btn btn-primary btn-lg" href="#download" data-i18n="v2.13">Αποκτήστε το LockMic 2.0</a></p>
+    </section>
+
+    <!-- What is -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="about.1">Τι είναι το LockMic;</p>
+        <h2 id="about-heading" data-i18n="about.2">Σίγαση μικροφώνου σε όλο το σύστημα για macOS.</h2>
+        <p class="section-lead" data-i18n="about.3">Το LockMic τρέχει στη γραμμή μενού και κάνει σίγαση στο υλικό του μικροφώνου σας (ή σε όλες τις εισόδους) μέσω του Core Audio. Σε αντίθεση με τη σίγαση σε Zoom ή Meet — που επηρεάζει μόνο εκείνη την εφαρμογή — το LockMic μπλοκάρει τη λήψη ήχου για ό,τι τρέχει στο Mac σας. Ιδανικό για κλήσεις, streaming και ιδιωτικότητα όταν χρειάζεστε μία αξιόπιστη σίγαση.</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="features.1">Λειτουργίες</p>
+        <h2 data-i18n="features.2">Φτιαγμένο για κλήσεις που δεν πρέπει να χάσετε.</h2>
+        <p class="section-lead" data-i18n="features.3">Ό,τι χρειάζεστε για να ελέγχετε το μικρόφωνο χωρίς να ψάχνετε το σωστό κουμπί σίγασης στη σωστή εφαρμογή.</p>
+      </div>
+      <div class="feature-grid">
+        <!-- Icons: 24×24 monoline set, stroke 2, round caps — SF Symbols weight -->
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <circle cx="12" cy="12" r="3.2" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.4">Τοπική εγγραφή</h3>
+          <p data-i18n="features.5">Προαιρετικά, καταγράψτε το προεπιλεγμένο μικρόφωνο και ό,τι ακούτε. Το LockMic γράφει στο Mac σας ένα μείγμα με ημερομηνία — τίποτα δεν ανεβαίνει και η σίγαση συνεχίζει να δουλεύει κατά την εγγραφή.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M19 11a7 7 0 0 1-14 0M12 18v3M9 21h6" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path class="feature-icon-accent" d="m4 4 16 16" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.6">Σίγαση όλων των εισόδων</h3>
+          <p data-i18n="features.7">Από προεπιλογή, το LockMic κάνει σίγαση σε κάθε ελέγξιμη συσκευή εισόδου — ιδανικό όταν τα Zoom και Meet διαφωνούν για το ποιο είναι «το» μικρόφωνο.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.8">Καθολικές συντομεύσεις</h3>
+          <p data-i18n="features.9">Εναλλαγή με ⌘⇧M (και προαιρετικά ⌘F5). Προσθέστε μόνο σίγαση, μόνο άρση σίγασης, push-to-talk, push-to-mute και push-to-flip. Με προειδοποιήσεις συγκρούσεων.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="3" width="16" height="18" rx="4" stroke="currentColor" stroke-width="2" />
+              <path d="M12 7a2 2 0 0 0-2 2v3a2 2 0 0 0 4 0V9a2 2 0 0 0-2-2Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9 13a3 3 0 0 0 6 0M12 16v1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.10">HUD στην οθόνη</h3>
+          <p data-i18n="features.11">Σύντομη ειδοποίηση σε σίγαση και άρση σίγασης. Προαιρετικός αιωρούμενος δείκτης σε κάθε οθόνη — σύρετε για μετακίνηση, κάντε κλικ για εναλλαγή, δεξί κλικ για απόκρυψη.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="6" rx="2" stroke="currentColor" stroke-width="2" />
+              <circle cx="7" cy="7" r="1" fill="currentColor" />
+              <circle cx="10.5" cy="7" r="1" fill="currentColor" opacity="0.5" />
+              <path d="M16 5.6a1.2 1.2 0 0 1 1.2 1.2v0.8a1.2 1.2 0 0 1-2.4 0v-0.8A1.2 1.2 0 0 1 16 5.6Z"
+                stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <path d="M14.6 8.2a2.2 2.2 0 0 0 2.8 0" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" />
+              <path d="M6 14h12M6 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.12">Έλεγχος από τη γραμμή μενού</h3>
+          <p data-i18n="features.13">Κάντε κλικ στο εικονίδιο για εναλλαγή. Δεξί κλικ για κατάσταση, εύρος σίγασης, αιωρούμενο HUD ανά οθόνη και Προτιμήσεις.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M3 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M16 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 14a9 9 0 0 1 18 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.14">Μένει σε σίγαση</h3>
+          <p data-i18n="features.15">Τα νέα μικρόφωνα και ακουστικά που συνδέετε αργότερα σιγάζονται κι αυτά. Αν μια εφαρμογή χωρίς συγχρονισμό κλήσεων προσπαθήσει να άρει τη σίγαση της εισόδου, το LockMic την εφαρμόζει ξανά. Για Meet, Teams και Zoom αποφασίζετε εσείς ποιος έχει τον έλεγχο: σίγαση στην κλήση ή στο LockMic, και το άλλο ακολουθεί.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.16">23 γλώσσες</h3>
+          <p data-i18n="features.17">Ακολουθεί αυτόματα τη γλώσσα του macOS — αγγλικά, γερμανικά, γαλλικά, ισπανικά, ιαπωνικά, κινεζικά, κορεατικά και πολλά ακόμη.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" id="how">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="how.1">Πώς λειτουργεί</p>
+        <h2 data-i18n="how.2">Τρία βήματα. Μηδενική τριβή.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">01</span>
+          <div>
+            <h3 data-i18n="how.3">Εγκατάσταση</h3>
+            <p data-i18n="how.4">Homebrew cask ή σύρετε από το DMG στις Εφαρμογές. macOS 14 ή νεότερο, πλήρως συμβατό με το macOS 27.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">02</span>
+          <div>
+            <h3 data-i18n="how.5">Συμφωνήστε μία φορά</h3>
+            <p data-i18n="how.6">Τα στατιστικά χρήσης είναι απενεργοποιημένα μέχρι να συμφωνήσετε. Η συγκατάθεση απαιτείται για τη χρήση των ελέγχων μικροφώνου και της εγγραφής.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">03</span>
+          <div>
+            <h3 data-i18n="how.7">Σίγαση οπουδήποτε</h3>
+            <p data-i18n="how.8">Γραμμή μενού, ⌘⇧M ή το αιωρούμενο HUD. Το μικρόφωνό σας μένει υπό έλεγχο σε κάθε εφαρμογή κλήσεων.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Hotkeys -->
+    <section class="section" id="hotkeys">
+      <div class="hotkeys-layout">
+        <div class="section-head left reveal">
+          <p class="eyebrow" data-i18n="hotkeys.1">Πληκτρολόγιο</p>
+          <h2 data-i18n="hotkeys.2">Συντομεύσεις που δεν σας εμποδίζουν.</h2>
+          <p class="section-lead" data-i18n="hotkeys.3">Προεπιλογές που μπορείτε να αλλάξετε στις Προτιμήσεις → Πληκτρολόγιο. Οι στιγμιαίες συντομεύσεις επαναφέρουν την κατάσταση όταν τις αφήσετε.</p>
+        </div>
+        <div class="keys-panel reveal">
+          <div class="key-row"><span data-i18n="hotkeys.4">Εναλλαγή σίγασης</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.5">Επίσης εναλλαγή</span><kbd>⌘</kbd><kbd>F5</kbd></div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.6">Push-to-talk</span><kbd>⇧</kbd><kbd data-i18n="hotkeys.7">Πλήκτρο διαστήματος</kbd><em data-i18n="hotkeys.8">απενεργοποιημένο από προεπιλογή</em>
+          </div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.9">Push-to-mute</span><kbd>⇧</kbd><kbd>⌥</kbd><kbd data-i18n="hotkeys.10">Πλήκτρο διαστήματος</kbd><em data-i18n="hotkeys.11">απενεργοποιημένο από προεπιλογή</em></div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.12">Push-to-flip</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">Πλήκτρο διαστήματος</kbd><em data-i18n="hotkeys.14">απενεργοποιημένο από προεπιλογή</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section section-download" id="download">
+      <div class="download-card reveal">
+        <img src="/assets/icon-512-v2.png" width="88" height="88" alt="Εικονίδιο της εφαρμογής LockMic" class="download-icon"  data-i18n-attrs="alt:download.12"/>
+        <h2 data-i18n="download.1">Λήψη του LockMic</h2>
+        <p data-i18n="download.2">Δωρεάν στο Mac App Store.</p>
+        <div class="download-actions">
+          <a class="btn btn-primary btn-lg app-store-link" id="downloadAppStore"
+            href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="download.3">Αποκτήστε το από το Mac App Store</a>
+        </div>
+        <p class="download-note" data-i18n="download.4">Ένα κλικ, εγκατάσταση και άνοιγμα. Οι ενημερώσεις γίνονται αυτόματα.</p>
+        <p class="download-req" data-i18n="download.5">Πλήρως συμβατό με το macOS 27. Απαιτεί macOS 14 ή νεότερο.</p>
+
+        <details class="alternative-installs">
+          <summary data-i18n="download.6">Άλλοι τρόποι εγκατάστασης</summary>
+          <div class="alternative-installs-body">
+            <a class="btn btn-secondary" id="downloadDmg"
+              href="https://github.com/oochernyshev/lockmic/releases/download/v2.0.3/LockMic-2.0.3.dmg"
+              download="LockMic-2.0.3.dmg" data-i18n="download.7">Λήψη DMG</a>
+            <a class="source-link" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer"
+              target="_blank" data-i18n="download.8">Δείτε τον πηγαίο κώδικα στο GitHub</a>
+            <div class="code-block" role="region" aria-label="Εναλλακτική με Homebrew" data-i18n-attrs="aria-label:download.13">
+              <div class="code-header">
+                <span>Homebrew</span>
+                <button type="button" class="copy-btn"
+                  data-copy="brew tap oochernyshev/lockmic https://github.com/oochernyshev/lockmic && brew trust --cask oochernyshev/lockmic/lockmic && brew update && { brew reinstall --cask --yes lockmic || brew install --cask lockmic; } && open /Applications/LockMic.app"
+                  aria-label="Αντιγραφή της εντολής Homebrew" data-i18n-attrs="aria-label:download.14" data-i18n="download.9">Αντιγραφή</button>
+              </div>
+              <pre><code>brew tap oochernyshev/lockmic https://github.com/oochernyshev/lockmic
+brew trust --cask oochernyshev/lockmic/lockmic
+brew update
+brew reinstall --cask --yes lockmic || brew install --cask lockmic
+open /Applications/LockMic.app</code></pre>
+              <p class="code-note" data-i18n="download.10">Για απεγκατάσταση: <code>brew uninstall --cask lockmic</code>.</p>
+            </div>
+            <p class="alternative-note" data-i18n="download.11">Για εγκατάσταση από DMG, ανοίξτε το αρχείο και σύρετε το LockMic στις Εφαρμογές.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 data-i18n="faq.1">Γρήγορες απαντήσεις</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.2">Τι είναι το LockMic;</summary>
+          <p data-i18n="faq.3">Το LockMic είναι μια δωρεάν εφαρμογή ανοιχτού κώδικα για τη γραμμή μενού του macOS που κάνει σίγαση του μικροφώνου σε επίπεδο συστήματος μέσω του Core Audio. Λειτουργεί σε Zoom, Microsoft Teams, Google Meet, FaceTime, περιηγητές και κάθε άλλη εφαρμογή — όχι μόνο μέσα από το κουμπί σίγασης μιας εφαρμογής.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.4">Σε τι διαφέρει από το κουμπί σίγασης του Zoom;</summary>
+          <p data-i18n="faq.5">Η σίγαση εφαρμογής σιωπά μόνο εκείνη την εφαρμογή. Το LockMic κάνει σίγαση στη συσκευή εισόδου μέσα στο Core Audio, ώστε κάθε εφαρμογή να βλέπει σιγασμένο μικρόφωνο — ακόμη και όσες δεν έχουν καλό έλεγχο σίγασης.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.6">Λειτουργεί με εικονικά μικρόφωνα;</summary>
+          <p data-i18n="faq.7">Τα εικονικά μικρόφωνα εμφανίζονται στη λίστα, αλλά το LockMic δεν τα σιγάζει, ώστε οι εικονικοί μίκτες και τα καλώδια να συνεχίζουν να δουλεύουν όπως αναμένεται.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.8">Ποια δεδομένα αποστέλλονται;</summary>
+          <p data-i18n="faq.9">Το LockMic στέλνει στατιστικά χρήσης μόνο αφού συμφωνήσετε. Τα συμβάντα μπορεί να περιλαμβάνουν εκδόσεις της εφαρμογής και του macOS, αναγνωριστικό εγκατάστασης και ενέργειες όπως σίγαση ή έναρξη εγγραφής. Το LockMic δεν στέλνει ήχο μικροφώνου ούτε αρχεία εγγραφής. Η συγκατάθεση απαιτείται για τη χρήση των ελέγχων μικροφώνου και της εγγραφής. Μπορείτε να απενεργοποιήσετε την κοινοποίηση στις ρυθμίσεις του LockMic, κάτι που απενεργοποιεί και αυτές τις λειτουργίες. Αυτός ο ιστότοπος χρησιμοποιεί το Google Analytics για προβολές σελίδων και κλικ λήψης.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.10">Πώς λειτουργεί ο συγχρονισμός κλήσεων;</summary>
+          <p data-i18n="faq.11">Το LockMic χρησιμοποιεί την Προσβασιμότητα του macOS για να βρει το κουμπί σίγασης στην κλήση σας και να το πατήσει όταν κάνετε σίγαση στο LockMic — και για να αντιληφθεί πότε κάνετε σίγαση στην κλήση. Λειτουργεί με τις εφαρμογές Teams και Zoom και με Meet, Teams και Zoom σε Safari και Chrome. Κάθε ενσωμάτωση έχει δικό της διακόπτη στις Προτιμήσεις → Συγχρονισμός. Το macOS ζητά την άδεια Προσβασιμότητας μία φορά.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.12">Χρειάζομαι επέκταση περιηγητή;</summary>
+          <p data-i18n="faq.13">Όχι. Ο συγχρονισμός κλήσεων δεν χρειάζεται επέκταση, πρόσθετο ή πρόσθετη λειτουργία σε Safari ή Chrome — μόνο την άδεια Προσβασιμότητας για το LockMic.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.14">Μπορεί το LockMic να εγγράψει ήχο;</summary>
+          <p data-i18n="faq.15">Ναι — προαιρετικά, από την έκδοση 1.4. Η επιλογή <strong>Έναρξη εγγραφής</strong> στη γραμμή μενού καταγράφει το προεπιλεγμένο μικρόφωνο και την αναπαραγωγή του συστήματος και γράφει στο Mac σας ένα μείγμα με ημερομηνία (από προεπιλογή στο <code>Movies/LockMic</code>). Οι εγγραφές μένουν στον δίσκο σας. Το LockMic δεν τις ανεβάζει. Το macOS ζητά πρώτα πρόσβαση στο μικρόφωνο και στον ήχο του συστήματος.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.16">Είναι δωρεάν;</summary>
+          <p data-i18n="faq.17">Ναι. Το LockMic είναι ανοιχτού κώδικα με άδεια MIT από τη WIXEE.AI. Αργότερα μπορεί να εμφανιστούν προαιρετικές επί πληρωμή μονάδες Pro· ο πυρήνας μένει ανοιχτός.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.18">Πώς εγκαθιστώ το LockMic;</summary>
+          <p data-i18n="faq.19">Αποκτήστε το LockMic από το <a href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank">Mac App Store</a>, κάντε κλικ στο <strong>Λήψη</strong> και μετά στο <strong>Εγκατάσταση</strong>. Εγκαταστάσεις με Homebrew και DMG υπάρχουν επίσης στην ενότητα <a href="#download">Λήψη</a>. Απαιτεί macOS 14 ή νεότερο, πλήρως συμβατό με το macOS 27.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.20">Πώς ενημερώνω στην τελευταία έκδοση;</summary>
+          <p data-i18n="faq.21"><strong>Mac App Store:</strong> οι ενημερώσεις γίνονται αυτόματα, ή ανοίξτε το App Store και επιλέξτε Ενημερώσεις. <strong>Homebrew:</strong> εκτελέστε τις ίδιες εντολές με την εγκατάσταση (δείτε <a href="#download">Λήψη</a>). <strong>DMG:</strong> κατεβάστε το τελευταίο DMG, αντικαταστήστε την εφαρμογή στις Εφαρμογές και ανοίξτε την.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.22">Διέγραψα το LockMic.app. Πώς το εγκαθιστώ ξανά;</summary>
+          <p data-i18n="faq.23"><strong>Mac App Store:</strong> ανοίξτε τη σελίδα του LockMic και πατήστε το κουμπί λήψης από το σύννεφο. <strong>Homebrew:</strong> εκτελέστε ξανά τις εντολές στην ενότητα <a href="#download">Λήψη</a> — το <code>reinstall</code> επαναφέρει την εφαρμογή. Για πλήρη απεγκατάσταση: <code>brew uninstall --cask lockmic</code>. Με το DMG, κατεβάστε το ξανά και σύρετε το LockMic πίσω στις Εφαρμογές.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.24">Συνεργασίες, διανομή ή τύπος;</summary>
+          <p data-i18n="faq.25">Επικοινωνήστε με τη WIXEE.AI στο <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a> — διανομή, OEM, χορηγίες ή μέσα ενημέρωσης. Αναφέρετε το LockMic στο θέμα ώστε να το προωθήσουμε γρήγορα.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Community feedback -->
+    <section class="section" id="rate" aria-labelledby="rate-heading">
+      <div class="rate-card reveal">
+        <p class="eyebrow" data-i18n="rate.1">Κοινότητα</p>
+        <h2 id="rate-heading" data-i18n="rate.2">Μοιραστείτε την εμπειρία σας</h2>
+        <p class="section-lead rate-lead" data-i18n="rate.3">Τα σχόλιά σας βοηθούν να γίνει το LockMic καλύτερο.</p>
+        <div class="rate-actions">
+          <div class="review-source">
+            <h3 data-i18n="rate.4">Mac App Store</h3>
+            <p id="appStoreRating" aria-live="polite" data-i18n="rate.5">Φόρτωση αξιολογήσεων ΗΠΑ…</p>
+            <a class="btn btn-primary" href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="rate.6">Διαβάστε ή γράψτε μια κριτική</a>
+          </div>
+          <div class="review-source">
+            <h3>GitHub</h3>
+            <p class="github-star-display" aria-live="polite"><span class="github-star-icon" aria-hidden="true">★</span><span><strong id="githubStars">—</strong><span class="github-star-caption" id="githubStarsLabel" data-i18n="rate.7">Φόρτωση αστεριών GitHub</span></span></p>
+            <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank" data-i18n="rate.8">Προβολή στο GitHub</a>
+          </div>
+          <div class="review-source">
+            <h3>Product Hunt</h3>
+            <p data-i18n="rate.9">Δείτε τα σχόλια της κοινότητας</p>
+            <a class="btn btn-ghost" href="https://www.producthunt.com/products/lockmic" rel="noopener noreferrer" target="_blank" data-i18n="rate.10">Προβολή στο Product Hunt</a>
+          </div>
+        </div>
+        <div class="press-mentions" aria-label="LockMic around the web">
+          <div class="press-masthead"><span>Community edition</span><p class="press-heading">The LockMic Review</p><span>From the web</span></div>
+          <p class="press-deck">From reviews and app directories</p>
+          <div class="press-columns">
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Après plusieurs essais, il me semble bien que LockMic est un bon choix.”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/flash-du-samedi-8-aout-2026/" rel="noopener noreferrer" target="_blank">Read the review in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">OpenMacApps</span>
+            <p>“Menu bar tool that mutes all microphones with a global hotkey, push-to-talk shortcuts and an on-screen indicator.”</p>
+            <cite><a href="https://openmacapps.com/apps/lockmic/" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac App Index</span>
+            <p>“macOS menu bar app for muting microphone inputs across the system using Core Audio.”</p>
+            <cite><a href="https://macappindex.com/apps/lockmic" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Gérez au mieux les microphones sur votre Mac”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/trouvailles-en-vrac/" rel="noopener noreferrer" target="_blank">Read the article in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac Utils · France</span>
+            <p lang="fr">“Contrôle global du microphone via la barre de menu”</p>
+            <cite><a href="https://mac-utils.com/lockmic-q/" rel="noopener noreferrer" target="_blank">Read the listing in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">AlternativeTo</span>
+            <p>Explore LockMic and related applications.</p>
+            <cite><a href="https://alternativeto.net/software/lockmic/about/" rel="noopener noreferrer" target="_blank">View the listing ↗</a></cite>
+          </blockquote>
+          </div>
+          <p class="press-developer">From the developer: <a href="https://dev.to/oleg_chernyshev_6c214cc1d/muting-the-mic-for-every-app-on-macos-with-core-audio-570k" rel="noopener noreferrer" target="_blank">DEV Community article</a> · <a href="https://www.reddit.com/r/appledevelopers/comments/1vtdl46/macos_still_has_no_global_mic_mute_i_built_one_at/" rel="noopener noreferrer" target="_blank">Reddit discussion</a></p>
+        </div>
+        <div class="press-badges" aria-label="Featured on">
+          <a class="press-badge" href="https://macappindex.com/apps/lockmic?ref=badge" target="_blank"
+            rel="noopener noreferrer" title="LockMic on Mac App Index">
+            <img src="https://macappindex.com/apps/lockmic/badge.svg?theme=light&amp;height=56"
+              alt="LockMic on Mac App Index" width="224" height="56" />
+          </a>
+          <a class="press-badge press-badge-launchstag" href="https://launchstag.com/p/lockmic" target="_blank"
+            rel="noopener">
+            <img src="https://launchstag.com/badge-light.svg" alt="Featured on Launchstag" width="198" height="62" />
+          </a>
+          <a class="press-badge" href="https://macbase.app/apps/lockmic?ref=badge" target="_blank" rel="noopener">
+            <img src="https://macbase.app/badge/featured-on-macbase-dark.svg"
+              alt="LockMic is featured on MacBase" width="240" height="72" />
+          </a>
+          <a class="press-badge press-badge-useful"
+            href="https://theusefulmedia.com/apps/app/lockmic/?utm_source=badge&utm_content=lockmic" target="_blank"
+            rel="noopener">
+            <img src="https://theusefulmedia.com/apps/api/badge/lockmic.svg" alt="Listed on The Useful Apps" width="210" height="56" />
+          </a>
+          <a class="press-badge press-badge-macapp-directory"
+            href="https://macapp.directory/apps/lockmic?ref=badge" target="_blank" rel="noopener">
+            <img src="https://macapp.directory/badge/listed-light.svg" alt="Listed on macapp.directory" width="208" height="54" />
+          </a>
+        </div>
+        <p class="rate-note" data-i18n="rate.11">Έχετε πρόταση ή πρόβλημα; <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer" target="_blank">Στείλτε σχόλια στο GitHub</a></p>
+      </div>
+    </section>
+
+    <!-- CTA footer band -->
+    <section class="cta-band">
+      <div class="cta-inner reveal">
+        <h2 data-i18n="main.9">Κρατήστε τον έλεγχο του μικροφώνου.</h2>
+        <p data-i18n="main.10">Ένα εικονίδιο στη γραμμή μενού. Κάθε εφαρμογή. Δωρεάν για πάντα.</p>
+        <a class="btn btn-primary btn-lg app-store-link"
+          href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="main.11">Αποκτήστε το από το Mac App Store</a>
+        <p class="cta-partners" data-i18n="main.12">Συνεργασίες &amp; τύπος — <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-v2.png" width="28" height="28" alt="Λογότυπο LockMic"  data-i18n-attrs="alt:footer.9"/>
+        <div>
+          <strong>LockMic</strong>
+          <p data-i18n="footer.1">Σίγαση μικροφώνου σε όλο το σύστημα για macOS</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/el" data-i18n="footer.2">Αρχική</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.3">Σχόλια</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=bug.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.4">Αναφορά σφάλματος</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feature.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.5">Αίτημα λειτουργίας</a>
+        <a href="mailto:info@wixee.ai?subject=LockMic%20partnership" data-i18n="footer.6">Συνεργασίες</a>
+        <a href="/privacy.html" data-i18n="footer.7">Απόρρητο</a>
+        <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="https://wixee.ai" rel="noopener noreferrer" target="_blank">WIXEE.AI</a>
+        <a href="https://github.com/oochernyshev/lockmic/blob/main/LICENSE" rel="noopener noreferrer"
+          target="_blank">MIT License</a>
+      </div>
+      <p class="footer-copy" data-i18n="footer.8">© 2026 WIXEE.AI · Το LockMic είναι ανοιχτού κώδικα με την άδεια MIT. · <a href="https://lockmic.com/">lockmic.com</a> · Συνεργασίες: <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a></p>
+      <!-- i18n:switcher -->
+      <nav class="lang-switcher" aria-label="Language">
+        <a href="/">English</a>
+        <a href="/cs" hreflang="cs" lang="cs">Čeština</a>
+        <a href="/da" hreflang="da" lang="da">Dansk</a>
+        <a href="/de" hreflang="de" lang="de">Deutsch</a>
+        <a href="/el" hreflang="el" lang="el" aria-current="true">Ελληνικά</a>
+        <a href="/es" hreflang="es" lang="es">Español</a>
+        <a href="/fi" hreflang="fi" lang="fi">Suomi</a>
+        <a href="/fr" hreflang="fr" lang="fr">Français</a>
+        <a href="/hu" hreflang="hu" lang="hu">Magyar</a>
+        <a href="/it" hreflang="it" lang="it">Italiano</a>
+        <a href="/ja" hreflang="ja" lang="ja">日本語</a>
+        <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+        <a href="/nb" hreflang="nb" lang="nb">Norsk bokmål</a>
+        <a href="/nl" hreflang="nl" lang="nl">Nederlands</a>
+        <a href="/pl" hreflang="pl" lang="pl">Polski</a>
+        <a href="/pt" hreflang="pt" lang="pt">Português</a>
+        <a href="/ro" hreflang="ro" lang="ro">Română</a>
+        <a href="/ru" hreflang="ru" lang="ru">Русский</a>
+        <a href="/sr" hreflang="sr" lang="sr">Srpski</a>
+        <a href="/sv" hreflang="sv" lang="sv">Svenska</a>
+        <a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
+        <a href="/uk" hreflang="uk" lang="uk">Українська</a>
+        <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+      </nav>
+      <!-- /i18n:switcher -->
+    </div>
+  </footer>
+
+  <script>window.LOCKMIC_I18N = {"js.menu.close": "Κλείσιμο μενού", "js.film.locking": "Κλείδωμα…", "js.film.live.caption": "Μικρόφωνο ανοιχτό · το σύστημα σας ακούει", "js.film.locking.caption": "Η σίγαση του Core Audio ενεργοποιείται", "js.film.muted": "Σε σίγαση", "js.film.muted.caption": "Η σίγαση συστήματος κλειδώθηκε", "js.film.hint.mid": "Συνεχίστε την κύλιση…", "js.film.hint.end": "Σε σίγαση σε όλο το σύστημα", "js.hud.aria.muted": "Επίδειξη του αιωρούμενου HUD: σε σίγαση. Κάντε κλικ για άρση σίγασης.", "js.menubar.aria.muted": "Επίδειξη του κουμπιού σίγασης στη γραμμή μενού: σε σίγαση", "js.copy.done": "Αντιγράφηκε", "js.copy.failed": "Απέτυχε", "js.rating.one": "{avg} / 5 · {count} αξιολόγηση ΗΠΑ", "js.rating.other": "{avg} / 5 · {count} αξιολογήσεις ΗΠΑ", "js.rating.none": "Δεν υπάρχουν ακόμη αξιολογήσεις ΗΠΑ", "js.rating.unavailable": "Οι αξιολογήσεις δεν είναι διαθέσιμες", "js.stars.one": "αστέρι GitHub", "js.stars.other": "αστέρια GitHub", "js.stars.unavailable": "Ο αριθμός αστεριών δεν είναι διαθέσιμος", "js.menu.open": "Άνοιγμα μενού", "js.film.live": "Ζωντανά", "js.film.hint.start": "Κάντε κύλιση για να κλειδώσετε το μικρόφωνο", "js.hud.muted": "Σε σίγαση", "js.hud.unmuted": "Χωρίς σίγαση", "js.hud.aria.unmuted": "Επίδειξη του αιωρούμενου HUD: χωρίς σίγαση. Κάντε κλικ για σίγαση.", "js.menubar.aria.unmuted": "Επίδειξη του κουμπιού σίγασης στη γραμμή μενού: χωρίς σίγαση", "js.copy.label": "Αντιγραφή"};</script>
+  <script src="/main.js?v=2.0.3-i18n" defer></script>
+</body>
+
+</html>
