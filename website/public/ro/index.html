@@ -81,9 +81,9 @@
       var d = document.createElement("div");
       d.setAttribute("aria-hidden", "true");
       var bg = "#07080d";
-      d.style.cssText = "position:fixed;left:0;right:0;top:0;height:200vh;z-index:2147483000;pointer-events:none;will-change:transform;" +
-        "background:linear-gradient(180deg,rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 27%," + bg + " 33%," + bg + " 67%,rgba(120,130,255,.22) 73%,rgba(7,8,13,0) 100%)";
-      d.style.transform = "translateY(-200vh)";
+      d.style.cssText = "position:fixed;left:0;right:0;top:0;height:300vh;z-index:2147483000;pointer-events:none;will-change:transform;" +
+        "background:linear-gradient(180deg,rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 25%," + bg + " 30%," + bg + " 70%,rgba(120,130,255,.22) 75%,rgba(7,8,13,0) 100%)";
+      d.style.transform = "translateY(-300vh)";
       (document.body || document.documentElement).appendChild(d);
       return d;
     };
@@ -92,12 +92,12 @@
         sessionStorage.removeItem("lockmic-lang-wipe");
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
           var cover = window.__lmWipe();
-          cover.style.transform = "translateY(-50vh)";
+          cover.style.transform = "translateY(-100vh)";
           var started = false;
           var out = function () {
             if (started) return;
             started = true;
-            cover.animate([{ transform: "translateY(-50vh)" }, { transform: "translateY(100vh)" }],
+            cover.animate([{ transform: "translateY(-100vh)" }, { transform: "translateY(100vh)" }],
               { duration: 650, easing: "cubic-bezier(.2,0,.3,1)", fill: "forwards" }).onfinish = function () { cover.remove(); };
           };
           window.addEventListener("load", function () { setTimeout(out, 60); });
@@ -106,7 +106,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n12" />
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n13" />
   <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
@@ -875,7 +875,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "Închide meniul", "js.film.locking": "Se blochează…", "js.film.live.caption": "Microfon deschis · sistemul te aude", "js.film.locking.caption": "Dezactivarea Core Audio se activează", "js.film.muted": "Dezactivat", "js.film.muted.caption": "Dezactivarea sistemului este blocată", "js.film.hint.mid": "Continuă să derulezi…", "js.film.hint.end": "Dezactivat la nivel de sistem", "js.hud.aria.muted": "Demonstrație a HUD-ului plutitor: dezactivat. Fă clic pentru a reactiva.", "js.menubar.aria.muted": "Demonstrație a butonului de dezactivare din bara de meniu: dezactivat", "js.copy.done": "Copiat", "js.copy.failed": "Eșuat", "js.rating.one": "{avg} / 5 · {count} evaluare din SUA", "js.rating.other": "{avg} / 5 · {count} evaluări din SUA", "js.rating.none": "Încă nu există evaluări din SUA", "js.rating.unavailable": "Evaluările nu sunt disponibile", "js.stars.one": "stea GitHub", "js.stars.other": "stele GitHub", "js.stars.unavailable": "Numărul de stele nu este disponibil", "js.menu.open": "Deschide meniul", "js.film.live": "Activ", "js.film.hint.start": "Derulează pentru a bloca microfonul", "js.hud.muted": "Dezactivat", "js.hud.unmuted": "Activat", "js.hud.aria.unmuted": "Demonstrație a HUD-ului plutitor: activat. Fă clic pentru a dezactiva.", "js.menubar.aria.unmuted": "Demonstrație a butonului de dezactivare din bara de meniu: activat", "js.copy.label": "Copiază"};</script>
-  <script src="/main.js?v=2.0.3-i18n12" defer></script>
+  <script src="/main.js?v=2.0.3-i18n13" defer></script>
 </body>
 
 </html>

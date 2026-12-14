@@ -654,7 +654,7 @@
       window.location.href = href;
     };
     const wipe = window.__lmWipe();
-    wipe.animate([{ transform: "translateY(-200vh)" }, { transform: "translateY(-50vh)" }],
+    wipe.animate([{ transform: "translateY(-300vh)" }, { transform: "translateY(-100vh)" }],
       { duration: 520, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }).onfinish = go;
     setTimeout(go, 900);
   }));

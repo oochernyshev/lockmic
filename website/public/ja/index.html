@@ -81,9 +81,9 @@
       var d = document.createElement("div");
       d.setAttribute("aria-hidden", "true");
       var bg = "#07080d";
-      d.style.cssText = "position:fixed;left:0;right:0;top:0;height:200vh;z-index:2147483000;pointer-events:none;will-change:transform;" +
-        "background:linear-gradient(180deg,rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 27%," + bg + " 33%," + bg + " 67%,rgba(120,130,255,.22) 73%,rgba(7,8,13,0) 100%)";
-      d.style.transform = "translateY(-200vh)";
+      d.style.cssText = "position:fixed;left:0;right:0;top:0;height:300vh;z-index:2147483000;pointer-events:none;will-change:transform;" +
+        "background:linear-gradient(180deg,rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 25%," + bg + " 30%," + bg + " 70%,rgba(120,130,255,.22) 75%,rgba(7,8,13,0) 100%)";
+      d.style.transform = "translateY(-300vh)";
       (document.body || document.documentElement).appendChild(d);
       return d;
     };
@@ -92,12 +92,12 @@
         sessionStorage.removeItem("lockmic-lang-wipe");
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
           var cover = window.__lmWipe();
-          cover.style.transform = "translateY(-50vh)";
+          cover.style.transform = "translateY(-100vh)";
           var started = false;
           var out = function () {
             if (started) return;
             started = true;
-            cover.animate([{ transform: "translateY(-50vh)" }, { transform: "translateY(100vh)" }],
+            cover.animate([{ transform: "translateY(-100vh)" }, { transform: "translateY(100vh)" }],
               { duration: 650, easing: "cubic-bezier(.2,0,.3,1)", fill: "forwards" }).onfinish = function () { cover.remove(); };
           };
           window.addEventListener("load", function () { setTimeout(out, 60); });
@@ -106,7 +106,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n12" />
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n13" />
   <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
@@ -875,7 +875,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "メニューを閉じる", "js.film.locking": "ロック中…", "js.film.live.caption": "マイクはオープン · システムに音声が届いています", "js.film.locking.caption": "Core Audio のミュートを適用中", "js.film.muted": "ミュート", "js.film.muted.caption": "システム全体のミュートをロックしました", "js.film.hint.mid": "そのままスクロール…", "js.film.hint.end": "システム全体でミュート中", "js.hud.aria.muted": "フローティング HUD のデモ：ミュート中。クリックで解除。", "js.menubar.aria.muted": "メニューバーのミュートボタンのデモ：ミュート中", "js.copy.done": "コピーしました", "js.copy.failed": "失敗", "js.rating.one": "{avg} / 5 · 米国のレーティング {count} 件", "js.rating.other": "{avg} / 5 · 米国のレーティング {count} 件", "js.rating.none": "米国のレーティングはまだありません", "js.rating.unavailable": "レーティングを取得できません", "js.stars.one": "GitHub スター", "js.stars.other": "GitHub スター", "js.stars.unavailable": "スター数を取得できません", "js.menu.open": "メニューを開く", "js.film.live": "ライブ", "js.film.hint.start": "スクロールしてマイクをロック", "js.hud.muted": "ミュート", "js.hud.unmuted": "ミュート解除中", "js.hud.aria.unmuted": "フローティング HUD のデモ：ミュート解除中。クリックでミュート。", "js.menubar.aria.unmuted": "メニューバーのミュートボタンのデモ：ミュート解除中", "js.copy.label": "コピー"};</script>
-  <script src="/main.js?v=2.0.3-i18n12" defer></script>
+  <script src="/main.js?v=2.0.3-i18n13" defer></script>
 </body>
 
 </html>
