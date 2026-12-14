@@ -636,11 +636,11 @@
     }
   } catch (e) { /* storage unavailable */ }
 
-  const FLIP_MAX = 36;
   const visible = (el) => {
     const r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
   };
+
   const textNodes = (root) => {
     const out = [];
     const w = (root.ownerDocument || document).createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -648,46 +648,41 @@
     return out;
   };
 
-  // Replace one text node by a wrapper holding per-character spans that flip to the new text.
-  function flipShort(node, text, delay) {
+  // Split-flap: every character flips (top edge falls away, new character swings in), as a left-to-right wave.
+  function flipText(node, text, delay) {
     const old = Array.from(node.nodeValue);
     const next = Array.from(text);
-    const wrap = document.createElement("span");
-    wrap.style.display = "inline";
-    node.parentNode.replaceChild(wrap, node);
     const n = Math.max(old.length, next.length);
+    const step = Math.min(26, 520 / n);
+    const wrap = document.createElement("span");
+    node.parentNode.replaceChild(wrap, node);
+    // keep words together so lines never break in the middle of a word while flipping
+    let group = null;
     for (let i = 0; i < n; i++) {
-      const s = document.createElement("span");
-      s.style.display = "inline-block";
-      s.style.whiteSpace = "pre";
-      s.textContent = old[i] === undefined ? "" : old[i];
-      wrap.appendChild(s);
-      s.animate([{ transform: "perspective(500px) rotateX(0deg)" }, { transform: "perspective(500px) rotateX(90deg)" }],
-        { duration: 180, delay: delay + i * 28, easing: "ease-in", fill: "both" }).onfinish = () => {
-        s.textContent = next[i] === undefined ? "" : next[i];
-        s.animate([{ transform: "perspective(500px) rotateX(-90deg)" }, { transform: "perspective(500px) rotateX(0deg)" }],
-          { duration: 220, easing: "ease-out", fill: "both" });
+      const ch = old[i] === undefined ? "" : old[i];
+      if (!group || /\s/.test(ch) !== group.space) {
+        group = document.createElement("span");
+        group.space = /\s/.test(ch);
+        group.style.whiteSpace = group.space ? "pre-wrap" : "nowrap";
+        wrap.appendChild(group);
+      }
+      const c = document.createElement("span");
+      c.style.display = "inline-block";
+      c.style.whiteSpace = "pre";
+      c.textContent = ch;
+      group.appendChild(c);
+      if (ch === " " && next[i] === " ") continue;
+      const to = next[i] === undefined ? "" : next[i];
+      c.animate([{ transform: "perspective(400px) rotateX(0deg)" }, { transform: "perspective(400px) rotateX(-90deg)" }],
+        { duration: 160, delay: delay + i * step, easing: "ease-in", fill: "forwards" }).onfinish = () => {
+        c.textContent = to;
+        c.animate([{ transform: "perspective(400px) rotateX(90deg)" }, { transform: "perspective(400px) rotateX(0deg)" }],
+          { duration: 200, easing: "ease-out", fill: "forwards" });
       };
     }
-  }
-
-  // Long text: scramble left to right into the new text.
-  function scrambleLong(node, text, delay) {
-    const target = Array.from(text);
-    const pool = target.filter((c) => c.trim());
-    if (!pool.length) { node.nodeValue = text; return; }
-    const start = performance.now() + delay;
-    const dur = 650;
-    const step = (now) => {
-      if (now < start) { requestAnimationFrame(step); return; }
-      const p = Math.min((now - start) / dur, 1);
-      const cut = Math.floor(p * target.length);
-      let out = "";
-      for (let i = 0; i < target.length; i++) out += i < cut || !target[i].trim() ? target[i] : pool[Math.floor(Math.random() * pool.length)];
-      node.nodeValue = out;
-      if (p < 1) requestAnimationFrame(step); else node.nodeValue = text;
-    };
-    requestAnimationFrame(step);
+    // back to a plain text node once the wave is done
+    setTimeout(() => { if (wrap.parentNode) wrap.parentNode.replaceChild(document.createTextNode(text), wrap); }, delay + n * step + 420);
+    return delay + n * step + 420;
   }
 
   async function switchTo(href) {
@@ -697,6 +692,7 @@
     const byId = new Map();
     doc.querySelectorAll("[data-i18n]").forEach((n) => byId.set(n.getAttribute("data-i18n"), n));
     let count = 0;
+    let end = 0;
     for (const el of Array.from(document.querySelectorAll("[data-i18n]"))) {
       if (count > 70) break;
       const other = byId.get(el.getAttribute("data-i18n"));
@@ -707,12 +703,10 @@
       from.forEach((node, k) => {
         const text = to[k].nodeValue;
         if (text === node.nodeValue) return;
-        const delay = count++ * 30;
-        if (Array.from(text).length <= FLIP_MAX && node.nodeValue.length <= FLIP_MAX * 2) flipShort(node, text, delay);
-        else scrambleLong(node, text, delay);
+        end = Math.max(end, flipText(node, text, Math.min(count++ * 40, 500)));
       });
     }
-    return Math.min(count * 30, 900) + 900;
+    return end + 150;
   }
 
   links.forEach((a) => a.addEventListener("click", (e) => {
