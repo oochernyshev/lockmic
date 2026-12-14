@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LockMic — macOS के लिए पूरे सिस्टम का माइक्रोफ़ोन म्यूट</title>
+  <meta name="description"
+    content="LockMic पूरे सिस्टम में माइक्रोफ़ोन म्यूट करने वाला मुफ़्त macOS मेनू बार ऐप है। आपके माइक और जो आप सुनते हैं, उसकी वैकल्पिक लोकल रिकॉर्डिंग — फ़ाइलें आपके Mac पर ही रहती हैं। Zoom, Teams, Meet और हर ऐप में काम करता है।" />
+  <meta name="keywords"
+    content="LockMic, macOS mic mute, system-wide microphone mute, menu bar mute, local recording, Zoom mute, Teams mute, Meet mute, Core Audio, push to talk, Homebrew, WIXEE.AI" />
+  <meta name="author" content="WIXEE.AI" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="application-name" content="LockMic" />
+  <link rel="canonical" href="https://lockmic.com/hi" />
+  <!-- i18n:alternates -->
+  <link rel="alternate" hreflang="en" href="https://lockmic.com/" />
+  <link rel="alternate" hreflang="cs" href="https://lockmic.com/cs" />
+  <link rel="alternate" hreflang="da" href="https://lockmic.com/da" />
+  <link rel="alternate" hreflang="de" href="https://lockmic.com/de" />
+  <link rel="alternate" hreflang="el" href="https://lockmic.com/el" />
+  <link rel="alternate" hreflang="es" href="https://lockmic.com/es" />
+  <link rel="alternate" hreflang="fi" href="https://lockmic.com/fi" />
+  <link rel="alternate" hreflang="fr" href="https://lockmic.com/fr" />
+  <link rel="alternate" hreflang="hu" href="https://lockmic.com/hu" />
+  <link rel="alternate" hreflang="it" href="https://lockmic.com/it" />
+  <link rel="alternate" hreflang="ja" href="https://lockmic.com/ja" />
+  <link rel="alternate" hreflang="ko" href="https://lockmic.com/ko" />
+  <link rel="alternate" hreflang="nb" href="https://lockmic.com/nb" />
+  <link rel="alternate" hreflang="nl" href="https://lockmic.com/nl" />
+  <link rel="alternate" hreflang="pl" href="https://lockmic.com/pl" />
+  <link rel="alternate" hreflang="pt" href="https://lockmic.com/pt" />
+  <link rel="alternate" hreflang="pt-BR" href="https://lockmic.com/pt-br" />
+  <link rel="alternate" hreflang="ro" href="https://lockmic.com/ro" />
+  <link rel="alternate" hreflang="ru" href="https://lockmic.com/ru" />
+  <link rel="alternate" hreflang="sr" href="https://lockmic.com/sr" />
+  <link rel="alternate" hreflang="sv" href="https://lockmic.com/sv" />
+  <link rel="alternate" hreflang="tr" href="https://lockmic.com/tr" />
+  <link rel="alternate" hreflang="uk" href="https://lockmic.com/uk" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://lockmic.com/zh-hans" />
+  <link rel="alternate" hreflang="hi" href="https://lockmic.com/hi" />
+  <link rel="alternate" hreflang="th" href="https://lockmic.com/th" />
+  <link rel="alternate" hreflang="id" href="https://lockmic.com/id" />
+  <link rel="alternate" hreflang="ar" href="https://lockmic.com/ar" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://lockmic.com/zh-hant" />
+  <link rel="alternate" hreflang="x-default" href="https://lockmic.com/" />
+  <!-- /i18n:alternates -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="hi_IN" />
+  <meta property="og:site_name" content="LockMic" />
+  <meta property="og:url" content="https://lockmic.com/hi" />
+  <meta property="og:title" content="LockMic — macOS के लिए पूरे सिस्टम का माइक म्यूट" />
+  <meta property="og:description"
+    content="मेनू बार से सिस्टम स्तर पर अपना माइक म्यूट करें। वैकल्पिक लोकल रिकॉर्डिंग आपके Mac पर ही रहती है। हॉटकी, HUD, सभी इनपुट म्यूट। WIXEE.AI की ओर से मुफ़्त और ओपन सोर्स।" />
+  <meta property="og:image" content="https://lockmic.com/assets/og-v2.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LockMic — macOS के लिए पूरे सिस्टम का माइक्रोफ़ोन म्यूट" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LockMic — macOS के लिए पूरे सिस्टम का माइक म्यूट" />
+  <meta name="twitter:description"
+    content="मेनू बार का म्यूट, जो हर जगह काम करता है। वैकल्पिक लोकल रिकॉर्डिंग आपके Mac पर ही रहती है। WIXEE.AI की ओर से MIT ओपन सोर्स।" />
+  <meta name="twitter:image" content="https://lockmic.com/assets/og-v2.png" />
+  <meta name="twitter:image:alt" content="LockMic — macOS के लिए पूरे सिस्टम का माइक्रोफ़ोन म्यूट" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://lockmic.com/assets/favicon-32-v2.png" />
+  <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
+  <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
+    window.__lmWipe = function () {
+      var d = document.createElement("div");
+      d.setAttribute("aria-hidden", "true");
+      var bg = "#07080d";
+      d.style.cssText = "position:fixed;left:0;right:0;top:0;height:300vh;z-index:2147483000;pointer-events:none;will-change:transform;" +
+        "background:linear-gradient(180deg,rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 25%," + bg + " 30%," + bg + " 70%,rgba(120,130,255,.22) 75%,rgba(7,8,13,0) 100%)";
+      d.style.transform = "translateY(-300vh)";
+      (document.body || document.documentElement).appendChild(d);
+      return d;
+    };
+    try {
+      if (sessionStorage.getItem("lockmic-lang-wipe")) {
+        sessionStorage.removeItem("lockmic-lang-wipe");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
+          var cover = window.__lmWipe();
+          cover.style.transform = "translateY(-100vh)";
+          var started = false;
+          var out = function () {
+            if (started) return;
+            started = true;
+            cover.animate([{ transform: "translateY(-100vh)" }, { transform: "translateY(100vh)" }],
+              { duration: 650, easing: "cubic-bezier(.2,0,.3,1)", fill: "forwards" }).onfinish = function () { cover.remove(); };
+          };
+          window.addEventListener("load", function () { setTimeout(out, 60); });
+          setTimeout(out, 1500);
+        }
+      }
+    } catch (e) { /* ignore */ }
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n13" />
+  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
+
+  <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("set", { platform: "web", product: "lockmic_website" });
+    gtag("config", "G-0ZRQC93T49", {
+      anonymize_ip: true,
+      send_page_view: true
+    });
+  </script>
+
+  <!-- Structured data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LockMic",
+    "alternateName": "LockMic for macOS",
+    "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
+    "url": "https://lockmic.com/",
+    "image": "https://lockmic.com/assets/og-v2.png",
+    "screenshot": "https://lockmic.com/assets/og-v2.png",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Audio",
+    "operatingSystem": "macOS 14 or later, including macOS 27",
+    "softwareVersion": "2.0.3",
+    "downloadUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
+    "installUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
+    "softwareHelp": "https://github.com/oochernyshev/lockmic",
+    "releaseNotes": "https://github.com/oochernyshev/lockmic/releases/tag/v2.0.3",
+    "license": "https://github.com/oochernyshev/lockmic/blob/main/LICENSE",
+    "codeRepository": "https://github.com/oochernyshev/lockmic",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    },
+    "featureList": [
+      "System-wide microphone mute via Core Audio",
+      "Mute all input devices or default input only",
+      "Re-applies mute when devices change or apps try to unmute",
+      "Menu bar control",
+      "Global hotkeys including push-to-talk and push-to-mute",
+      "On-screen and floating HUD",
+      "Record microphone and system playback to a dated mix stored only on your Mac",
+      "29 languages",
+      "Mac App Store, Homebrew, and DMG install"
+    ],
+    "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
+  }
+  </script>
+
+  <!-- Structured data: WebSite + WebPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "LockMic",
+    "url": "https://lockmic.com/",
+    "description": "Official site for LockMic — system-wide microphone mute for macOS.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "LockMic — System-wide microphone mute for macOS",
+    "url": "https://lockmic.com/",
+    "description": "Download LockMic, a free open-source macOS app for system-wide mic mute from the menu bar.",
+    "isPartOf": { "@type": "WebSite", "url": "https://lockmic.com/" },
+    "about": { "@type": "SoftwareApplication", "name": "LockMic" },
+    "inLanguage": "en"
+  }
+  </script>
+
+  <!-- Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "WIXEE.AI",
+    "url": "https://wixee.ai",
+    "email": "info@wixee.ai",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "email": "info@wixee.ai",
+        "contactType": "sales",
+        "description": "Partnerships, distribution, OEM, and press for LockMic"
+      }
+    ],
+    "sameAs": [
+      "https://github.com/oochernyshev/lockmic"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-i18n="page.1">मुख्य सामग्री पर जाएँ</a>
+
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/hi" aria-label="LockMic होम" data-i18n-attrs="aria-label:nav.10">
+        <img src="/assets/logo-v2.png" width="36" height="36" alt="LockMic लोगो" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
+        <span class="brand-name">LockMic</span>
+      </a>
+      <nav class="nav-links" aria-label="मुख्य" data-i18n-attrs="aria-label:nav.12">
+        <a href="#features" data-i18n="nav.1">फ़ीचर</a>
+        <a href="#how" data-i18n="nav.2">यह कैसे काम करता है</a>
+        <a href="#rate" data-i18n="nav.3">समीक्षाएँ</a>
+        <a href="#download" data-i18n="nav.4">डाउनलोड</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer"
+          target="_blank">GitHub</a>
+        <a class="btn btn-primary" href="#download" data-i18n="nav.5">LockMic पाएँ</a>
+      </div>
+      <!-- i18n:langmenu -->
+      <details class="lang-menu" id="langMenu">
+        <summary aria-label="हिन्दी"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>HI</span></summary>
+        <div class="lang-menu-panel">
+          <a href="/">English</a>
+          <a href="/cs" hreflang="cs" lang="cs">Čeština</a>
+          <a href="/da" hreflang="da" lang="da">Dansk</a>
+          <a href="/de" hreflang="de" lang="de">Deutsch</a>
+          <a href="/el" hreflang="el" lang="el">Ελληνικά</a>
+          <a href="/es" hreflang="es" lang="es">Español</a>
+          <a href="/fi" hreflang="fi" lang="fi">Suomi</a>
+          <a href="/fr" hreflang="fr" lang="fr">Français</a>
+          <a href="/hu" hreflang="hu" lang="hu">Magyar</a>
+          <a href="/it" hreflang="it" lang="it">Italiano</a>
+          <a href="/ja" hreflang="ja" lang="ja">日本語</a>
+          <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+          <a href="/nb" hreflang="nb" lang="nb">Norsk bokmål</a>
+          <a href="/nl" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="/pl" hreflang="pl" lang="pl">Polski</a>
+          <a href="/pt" hreflang="pt" lang="pt">Português (Portugal)</a>
+          <a href="/pt-br" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+          <a href="/ro" hreflang="ro" lang="ro">Română</a>
+          <a href="/ru" hreflang="ru" lang="ru">Русский</a>
+          <a href="/sr" hreflang="sr" lang="sr">Srpski</a>
+          <a href="/sv" hreflang="sv" lang="sv">Svenska</a>
+          <a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
+          <a href="/uk" hreflang="uk" lang="uk">Українська</a>
+          <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="/hi" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a>
+          <a href="/th" hreflang="th" lang="th">ไทย</a>
+          <a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a>
+          <a href="/ar" hreflang="ar" lang="ar">العربية</a>
+          <a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </div>
+      </details>
+      <!-- /i18n:langmenu -->
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer"
+        aria-label="मेनू खोलें" data-i18n-attrs="aria-label:nav.13">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-drawer" id="navDrawer" hidden>
+      <a href="#features" data-i18n="nav.6">फ़ीचर</a>
+      <a href="#how" data-i18n="nav.7">यह कैसे काम करता है</a>
+      <a href="#rate" data-i18n="nav.8">समीक्षाएँ</a>
+      <a href="#download" data-i18n="nav.9">डाउनलोड</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero copy -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="eyebrow reveal">
+          <span class="pill" data-i18n="top.1">macOS 14–27</span>
+          <a class="pill" href="#v2" data-i18n="top.2">नया · LockMic 2.0 · दो-तरफ़ा सिंक</a>
+          <span class="pill pill-soft" data-i18n="top.3">MIT · ओपन सोर्स</span>
+          <a class="pill pill-soft" href="https://wixee.ai" rel="noopener noreferrer" target="_blank" data-i18n="top.4">WIXEE.AI की ओर से</a>
+        </p>
+        <h1 class="hero-title reveal" data-i18n="top.5">हर ऐप में<br /> <span class="gradient-text">अपना माइक म्यूट करें।</span></h1>
+        <p class="hero-lead reveal" data-i18n="top.6"><strong>LockMic</strong> एक मुफ़्त macOS मेनू बार ऐप है, जो <strong>पूरे सिस्टम में माइक्रोफ़ोन म्यूट</strong> करता है। यह ऐप के अंदर के म्यूट बटन की जगह Core Audio का इस्तेमाल करता है, इसलिए Zoom, Teams, Meet, FaceTime, ब्राउज़र और हर दूसरा ऐप म्यूट माइक देखता है। ग्लोबल हॉटकी, स्क्रीन पर HUD और वैकल्पिक फ़्लोटिंग इंडिकेटर साथ में मिलते हैं। <strong>2.0 में नया:</strong> दो-तरफ़ा म्यूट सिंक — LockMic में म्यूट करें तो Meet, Teams और Zoom तुरंत साथ चलते हैं; कॉल में म्यूट करें तो LockMic आपके साथ चलता है।</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary btn-lg app-store-link"
+            href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="top.7">Mac App Store से पाएँ</a>
+          <a class="btn btn-secondary btn-lg" href="#features" data-i18n="top.8">फ़ीचर देखें</a>
+        </div>
+        <p class="hero-meta reveal">
+          <span data-i18n="top.9">⌘⇧M से टॉगल करें</span>
+          <span class="dot"></span>
+          <span data-i18n="top.10">सभी इनपुट म्यूट करें</span>
+          <span class="dot"></span>
+          <span data-i18n="top.11">कॉल का दो-तरफ़ा सिंक</span>
+          <span class="dot"></span>
+          <span data-i18n="top.13">कैलेंडर अलर्ट</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">29 भाषाएँ</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Scroll-scrubbed product film: progress = scroll through this tall track -->
+    <section class="scroll-film" id="scrollFilm" aria-label="माइक को म्यूट होते देखने के लिए स्क्रॉल करें" data-i18n-attrs="aria-label:scrollfilm.6">
+      <div class="scroll-film-track" id="scrollFilmTrack">
+        <div class="scroll-film-sticky">
+          <div class="hero-ambient" aria-hidden="true">
+            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+              <source src="/assets/hero-mic.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="scroll-film-inner">
+            <div class="hero-stage">
+              <div class="stage-glow" aria-hidden="true"></div>
+              <div class="hero-media" id="heroMedia">
+                <video class="hero-video" id="heroVideo" poster="/assets/hero-mic-poster.jpg" width="1280" height="720"
+                  muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
+                  aria-label="Scroll-driven product film: microphone goes from live to muted as you scroll">
+                  <source src="/assets/hero-mic.mp4" type="video/mp4" />
+                </video>
+
+                <!-- Hint lives on the film so it stays visible on mobile sticky/fullscreen -->
+                <div class="scroll-film-top" aria-hidden="true">
+                  <span class="scroll-film-hint" id="scrollFilmHint" data-i18n="scrollfilm.1">माइक लॉक करने के लिए स्क्रॉल करें</span>
+                </div>
+
+                <div class="scroll-film-chrome" aria-hidden="true">
+                  <div class="scroll-film-state" id="scrollFilmState">
+                    <span class="scroll-film-dot" id="scrollFilmDot"></span>
+                    <span id="scrollFilmStateLabel" data-i18n="scrollfilm.2">लाइव</span>
+                  </div>
+                  <div class="scroll-film-bar">
+                    <div class="scroll-film-bar-fill" id="scrollFilmBar"></div>
+                  </div>
+                </div>
+
+                <!-- Compact interactive demo -->
+                <div class="hero-demo">
+                  <button type="button" class="mb-mic hero-demo-menubar" id="hudDemoMenubar"
+                    title="LockMic — म्यूट टॉगल करने के लिए क्लिक करें" aria-label="मेनू बार म्यूट बटन का डेमो: अनम्यूट" data-i18n-attrs="aria-label:scrollfilm.7,title:scrollfilm.8">
+                    <svg class="mb-mic-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Z" stroke="currentColor"
+                        stroke-width="1.8" />
+                      <path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" />
+                      <path class="mb-mic-slash" d="M5 5l14 14" stroke="#f97316" stroke-width="2"
+                        stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="hud-card hero-demo-hud" id="hudDemo" aria-pressed="false"
+                    aria-label="फ़्लोटिंग HUD का डेमो: अनम्यूट। म्यूट करने के लिए क्लिक करें।" data-i18n-attrs="aria-label:scrollfilm.9">
+                    <span class="hud-icon" id="hudDemoIcon" aria-hidden="true"></span>
+                    <span class="hud-label" id="hudDemoLabel" data-i18n="scrollfilm.3">अनम्यूट</span>
+                    <span class="hud-hint" data-i18n="scrollfilm.4">टॉगल करने के लिए क्लिक करें</span>
+                  </button>
+                </div>
+              </div>
+              <p class="hud-demo-caption" id="scrollFilmCaption" data-i18n="scrollfilm.5">स्क्रॉल करें या HUD पर टैप करें · लाइव → म्यूट</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social proof strip -->
+    <section class="strip" aria-label="मुख्य बातें" data-i18n-attrs="aria-label:main.13">
+      <div class="strip-inner">
+        <div class="strip-item reveal"><strong data-i18n="main.1">सिस्टम स्तर पर</strong><span data-i18n="main.2">Core Audio, ऐप के बटन नहीं</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.3">दो-तरफ़ा सिंक</strong><span data-i18n="main.4">Zoom · Teams · Meet आपके म्यूट के साथ चलते हैं</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.5">सिर्फ़ लोकल</strong><span data-i18n="main.6">रिकॉर्डिंग आपके Mac पर ही रहती हैं</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.7">हमेशा मुफ़्त</strong><span data-i18n="main.8">MIT ओपन सोर्स</span></div>
+      </div>
+    </section>
+
+    <!-- 2.0 announcement -->
+    <section class="section v2" id="v2" aria-labelledby="v2-heading">
+      <div class="v2-glow" aria-hidden="true"></div>
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="pill" data-i18n="v2.1">पेश है LockMic 2.0</span></p>
+        <h2 id="v2-heading" data-i18n="v2.2">एक म्यूट। <span class="gradient-text">हर जगह। पूरे तालमेल के साथ।</span></h2>
+        <p class="section-lead" data-i18n="v2.3">LockMic के इतिहास का सबसे महत्वाकांक्षी रिलीज़ आ गया है। आपका मेनू बार और आपकी कॉल अब दो अलग दुनिया नहीं हैं — वे एक ही सहज, <strong>दो-तरफ़ा</strong> म्यूट हैं। इसे कहीं भी छुएँ, और सब कुछ पलक झपकते जवाब देता है।</p>
+      </div>
+      <figure class="v2-shot reveal">
+        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+          alt="LockMic प्राथमिकताएँ, सिंक टैब: सुगम्यता की अनुमति मिली हुई है, वेब कॉल, Teams ऐप और Zoom ऐप के स्विच, और हर एक की लाइव स्थिति"  data-i18n-attrs="alt:v2.14"/>
+        <figcaption data-i18n="v2.4">प्राथमिकताएँ → सिंक: हर इंटीग्रेशन के लिए एक स्विच, हर कॉल की लाइव स्थिति।</figcaption>
+      </figure>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.5">दो-तरफ़ा, रीयल टाइम में <span class="feature-new">2.0 में नया</span></h3>
+          <p data-i18n="v2.6">LockMic में म्यूट करें — और Google Meet, Microsoft Teams और Zoom एक सेकंड से भी कम में आपके साथ म्यूट हो जाते हैं। कॉल के अंदर म्यूट करें — और LockMic तुरंत साथ चलता है: सिस्टम म्यूट, वॉल्यूम, HUD और मेनू बार आइकॉन, सब एक साथ।</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.7">Meet, Teams &amp; Zoom — ऐप और ब्राउज़र</h3>
+          <p data-i18n="v2.8">Teams और Zoom के डेस्कटॉप ऐप, साथ ही Safari और Chrome में तीनों। एक साथ कई कॉल खुली हों, तब भी हर चालू कॉल तालमेल में रहती है।</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.9">कौन-सा म्यूट दबाना है, यह सोचने की ज़रूरत नहीं</h3>
+          <p data-i18n="v2.10">जहाँ आपका हाथ हो, वहीं का म्यूट बटन इस्तेमाल करें — कॉल में, Teams या Zoom ऐप में, ब्राउज़र टैब में या LockMic में। सब कुछ तालमेल में रहता है, इसलिए आपको हमेशा पता रहता है कि आप सच में म्यूट हैं।</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.11">डिज़ाइन से ही निजी</h3>
+          <p data-i18n="v2.12">यह macOS की सुगम्यता के ज़रिए काम करता है: LockMic सिर्फ़ हर कॉल का म्यूट बटन ढूँढता है और इसके अलावा कुछ भी न पढ़ता है, न सहेजता है। तीन अलग स्विच, डिफ़ॉल्ट रूप से चालू और जब चाहें बंद। सिंक पहली बार शुरू होने पर macOS सुगम्यता की अनुमति सिर्फ़ एक बार माँगता है।</p>
+        </article>
+      </div>
+      <p class="v2-cta reveal"><a class="btn btn-primary btn-lg" href="#download" data-i18n="v2.13">LockMic 2.0 पाएँ</a></p>
+    </section>
+
+    <!-- What is -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="about.1">LockMic क्या है?</p>
+        <h2 id="about-heading" data-i18n="about.2">macOS के लिए पूरे सिस्टम का माइक म्यूट।</h2>
+        <p class="section-lead" data-i18n="about.3">LockMic मेनू बार में चलता है और Core Audio के ज़रिए आपके माइक्रोफ़ोन हार्डवेयर (या सभी इनपुट) को म्यूट करता है। Zoom या Meet के म्यूट से अलग, जो सिर्फ़ उसी ऐप पर असर डालता है, LockMic आपके Mac की हर चीज़ के लिए कैप्चर रोक देता है। जब आपको एक भरोसेमंद म्यूट चाहिए, तब कॉल, स्ट्रीमिंग और निजता के लिए आदर्श।</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="features.1">फ़ीचर</p>
+        <h2 data-i18n="features.2">उन कॉल के लिए बना, जो आप छोड़ नहीं सकते।</h2>
+        <p class="section-lead" data-i18n="features.3">सही ऐप में सही म्यूट बटन ढूँढे बिना माइक को काबू में रखने के लिए ज़रूरी सब कुछ।</p>
+      </div>
+      <div class="feature-grid">
+        <!-- Icons: 24×24 monoline set, stroke 2, round caps — SF Symbols weight -->
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <circle cx="12" cy="12" r="3.2" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.4">लोकल रिकॉर्डिंग</h3>
+          <p data-i18n="features.5">चाहें तो अपना डिफ़ॉल्ट माइक और जो आप सुनते हैं, उसे रिकॉर्ड करें। LockMic आपके Mac पर तारीख़ वाला मिक्स लिखता है — कुछ भी अपलोड नहीं होता, और रिकॉर्डिंग के दौरान भी म्यूट काम करता है। यह 30 सेकंड, 1 या 2 मिनट की शांति के बाद अपने आप रुक सकती है।</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M19 11a7 7 0 0 1-14 0M12 18v3M9 21h6" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path class="feature-icon-accent" d="m4 4 16 16" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.6">सभी इनपुट म्यूट करें</h3>
+          <p data-i18n="features.7">डिफ़ॉल्ट रूप से LockMic हर नियंत्रित किए जा सकने वाले इनपुट डिवाइस को म्यूट करता है — तब बहुत काम का, जब Zoom और Meet इस पर एकमत न हों कि “वही” माइक कौन-सा है। चुनें कि म्यूट कैसे हो: सिस्टम म्यूट, इनपुट वॉल्यूम 0 पर (ताकि ऐप्स कभी “सिस्टम द्वारा म्यूट” की चेतावनी न दिखाएँ), या दोनों।</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.8">ग्लोबल हॉटकी</h3>
+          <p data-i18n="features.9">⌘⇧M (और वैकल्पिक ⌘F5) से टॉगल करें। सिर्फ़ म्यूट, सिर्फ़ अनम्यूट, पुश-टू-टॉक, पुश-टू-म्यूट और पुश-टू-फ़्लिप जोड़ें। टकराव की चेतावनियाँ भी शामिल।</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="3" width="16" height="18" rx="4" stroke="currentColor" stroke-width="2" />
+              <path d="M12 7a2 2 0 0 0-2 2v3a2 2 0 0 0 4 0V9a2 2 0 0 0-2-2Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9 13a3 3 0 0 0 6 0M12 16v1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.10">स्क्रीन पर HUD</h3>
+          <p data-i18n="features.11">म्यूट/अनम्यूट पर छोटा नोटिफ़िकेशन। हर डिस्प्ले पर वैकल्पिक फ़्लोटिंग इंडिकेटर — हिलाने के लिए खींचें, टॉगल के लिए क्लिक करें, छिपाने के लिए राइट-क्लिक करें।</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="6" rx="2" stroke="currentColor" stroke-width="2" />
+              <circle cx="7" cy="7" r="1" fill="currentColor" />
+              <circle cx="10.5" cy="7" r="1" fill="currentColor" opacity="0.5" />
+              <path d="M16 5.6a1.2 1.2 0 0 1 1.2 1.2v0.8a1.2 1.2 0 0 1-2.4 0v-0.8A1.2 1.2 0 0 1 16 5.6Z"
+                stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <path d="M14.6 8.2a2.2 2.2 0 0 0 2.8 0" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" />
+              <path d="M6 14h12M6 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.12">मेनू बार से नियंत्रण</h3>
+          <p data-i18n="features.13">टॉगल करने के लिए आइकॉन पर क्लिक करें। स्थिति, म्यूट का दायरा, हर डिस्प्ले का फ़्लोटिंग HUD और प्राथमिकताओं के लिए राइट-क्लिक करें। आइकन की शैली चुनें: लाल/हरा, एकरंगी, लाल बॉक्स, या ON / OFF टेक्स्ट।</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M3 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M16 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 14a9 9 0 0 1 18 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.14">म्यूट बना रहता है</h3>
+          <p data-i18n="features.15">बाद में जोड़े गए नए माइक और हेडसेट भी म्यूट हो जाते हैं। अगर कॉल सिंक के बिना कोई ऐप इनपुट अनम्यूट करने की कोशिश करे, तो LockMic म्यूट दोबारा लागू कर देता है। Meet, Teams और Zoom में आप तय करते हैं कि कौन चलाएगा: कॉल में या LockMic में म्यूट करें, दूसरा साथ चलता है।</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="feature-icon-accent" d="M12 13v3l2 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.18">कैलेंडर अलर्ट</h3>
+          <p data-i18n="features.19">आपकी मीटिंग से पहले वैकल्पिक काउंटडाउन। कैलेंडर इवेंट से दो मिनट पहले एक तैरता कार्ड दिखता है, जिसमें लाइव काउंटडाउन, स्नूज़ और ऐसी अलर्ट ध्वनि होती है जो शुरुआत नज़दीक आने पर अनसुनी करना और मुश्किल हो जाता है। LockMic आपके Mac के कैलेंडर से इवेंट के शीर्षक और समय पढ़ता है। कुछ भी अपलोड नहीं होता।</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.16">29 भाषाएँ</h3>
+          <p data-i18n="features.17">आपके macOS की भाषा अपने आप अपनाता है — अंग्रेज़ी, जर्मन, फ़्रेंच, स्पैनिश, जापानी, चीनी, कोरियाई और भी बहुत कुछ।</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" id="how">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="how.1">यह कैसे काम करता है</p>
+        <h2 data-i18n="how.2">तीन चरण। कोई झंझट नहीं।</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">01</span>
+          <div>
+            <h3 data-i18n="how.3">इंस्टॉल करें</h3>
+            <p data-i18n="how.4">Homebrew cask, या DMG से Applications में खींचें। macOS 14 या उसके बाद का संस्करण, macOS 27 के साथ पूरी तरह संगत।</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">02</span>
+          <div>
+            <h3 data-i18n="how.5">एक बार सहमति दें</h3>
+            <p data-i18n="how.6">आपकी सहमति तक उपयोग संबंधी विश्लेषण बंद रहता है। माइक नियंत्रण और रिकॉर्डिंग इस्तेमाल करने के लिए सहमति ज़रूरी है।</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">03</span>
+          <div>
+            <h3 data-i18n="how.7">कहीं भी म्यूट करें</h3>
+            <p data-i18n="how.8">मेनू बार, ⌘⇧M या फ़्लोटिंग HUD। हर कॉल ऐप में आपका माइक आपके नियंत्रण में रहता है।</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Hotkeys -->
+    <section class="section" id="hotkeys">
+      <div class="hotkeys-layout">
+        <div class="section-head left reveal">
+          <p class="eyebrow" data-i18n="hotkeys.1">कीबोर्ड</p>
+          <h2 data-i18n="hotkeys.2">ऐसे शॉर्टकट, जो रास्ते में न आएँ।</h2>
+          <p class="section-lead" data-i18n="hotkeys.3">डिफ़ॉल्ट मान प्राथमिकताएँ → कीबोर्ड में बदले जा सकते हैं। क्षणिक शॉर्टकट छोड़ने पर पिछली स्थिति लौटा देते हैं।</p>
+        </div>
+        <div class="keys-panel reveal">
+          <div class="key-row"><span data-i18n="hotkeys.4">म्यूट टॉगल करें</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.5">यह भी टॉगल करता है</span><kbd>⌘</kbd><kbd>F5</kbd></div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.6">पुश-टू-टॉक</span><kbd>⇧</kbd><kbd data-i18n="hotkeys.7">स्पेस</kbd><em data-i18n="hotkeys.8">डिफ़ॉल्ट रूप से बंद</em>
+          </div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.9">पुश-टू-म्यूट</span><kbd>⇧</kbd><kbd>⌥</kbd><kbd data-i18n="hotkeys.10">स्पेस</kbd><em data-i18n="hotkeys.11">डिफ़ॉल्ट रूप से बंद</em></div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.12">पुश-टू-फ़्लिप</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">स्पेस</kbd><em data-i18n="hotkeys.14">डिफ़ॉल्ट रूप से बंद</em>
+          </div>
+        </div>
+          <div class="key-row"><span data-i18n="hotkeys.15">रिकॉर्डिंग शुरू करें</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.16">रिकॉर्डिंग रोकें</span><kbd>⌥</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.17">मीटिंग कार्ड बंद करें</span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section section-download" id="download">
+      <div class="download-card reveal">
+        <img src="/assets/icon-512-v2.png" width="88" height="88" alt="LockMic ऐप आइकॉन" class="download-icon"  data-i18n-attrs="alt:download.12"/>
+        <h2 data-i18n="download.1">LockMic डाउनलोड करें</h2>
+        <p data-i18n="download.2">Mac App Store पर मुफ़्त।</p>
+        <div class="download-actions">
+          <a class="btn btn-primary btn-lg app-store-link" id="downloadAppStore"
+            href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="download.3">Mac App Store से पाएँ</a>
+        </div>
+        <p class="download-note" data-i18n="download.4">एक क्लिक करें, इंस्टॉल करें और खोलें। अपडेट अपने आप होते हैं।</p>
+        <p class="download-req" data-i18n="download.5">macOS 27 के साथ पूरी तरह संगत। macOS 14 या उसके बाद का संस्करण ज़रूरी।</p>
+
+        <details class="alternative-installs">
+          <summary data-i18n="download.6">इंस्टॉल करने के दूसरे तरीके</summary>
+          <div class="alternative-installs-body">
+            <a class="btn btn-secondary" id="downloadDmg"
+              href="https://github.com/oochernyshev/lockmic/releases/download/v2.0.3/LockMic-2.0.3.dmg"
+              download="LockMic-2.0.3.dmg" data-i18n="download.7">DMG डाउनलोड करें</a>
+            <a class="source-link" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer"
+              target="_blank" data-i18n="download.8">GitHub पर सोर्स देखें</a>
+            <div class="code-block" role="region" aria-label="Homebrew विकल्प" data-i18n-attrs="aria-label:download.13">
+              <div class="code-header">
+                <span>Homebrew</span>
+                <button type="button" class="copy-btn"
+                  data-copy="brew tap oochernyshev/lockmic https://github.com/oochernyshev/lockmic && brew trust --cask oochernyshev/lockmic/lockmic && brew update && { brew reinstall --cask --yes lockmic || brew install --cask lockmic; } && open /Applications/LockMic.app"
+                  aria-label="Homebrew कमांड कॉपी करें" data-i18n-attrs="aria-label:download.14" data-i18n="download.9">कॉपी करें</button>
+              </div>
+              <pre><code>brew tap oochernyshev/lockmic https://github.com/oochernyshev/lockmic
+brew trust --cask oochernyshev/lockmic/lockmic
+brew update
+brew reinstall --cask --yes lockmic || brew install --cask lockmic
+open /Applications/LockMic.app</code></pre>
+              <p class="code-note" data-i18n="download.10">अनइंस्टॉल करने के लिए: <code>brew uninstall --cask lockmic</code>।</p>
+            </div>
+            <p class="alternative-note" data-i18n="download.11">DMG से इंस्टॉल करने के लिए डाउनलोड खोलें और LockMic को Applications में खींचें।</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 data-i18n="faq.1">झटपट जवाब</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.2">LockMic क्या है?</summary>
+          <p data-i18n="faq.3">LockMic एक मुफ़्त, ओपन-सोर्स macOS मेनू बार ऐप है, जो Core Audio से सिस्टम स्तर पर आपका माइक्रोफ़ोन म्यूट करता है। यह Zoom, Microsoft Teams, Google Meet, FaceTime, ब्राउज़र और हर दूसरे ऐप में काम करता है — सिर्फ़ किसी एक ऐप के म्यूट बटन के भरोसे नहीं।</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.4">यह Zoom के म्यूट बटन से कैसे अलग है?</summary>
+          <p data-i18n="faq.5">ऐप का म्यूट सिर्फ़ उसी ऐप को शांत करता है। LockMic Core Audio में इनपुट डिवाइस को म्यूट करता है, इसलिए हर ऐप म्यूट माइक देखता है — उन ऐप में भी, जिनमें म्यूट का अच्छा नियंत्रण नहीं है।</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.6">क्या यह वर्चुअल माइक के साथ काम करता है?</summary>
+          <p data-i18n="faq.7">वर्चुअल माइक्रोफ़ोन सूची में दिखते हैं, लेकिन LockMic उन्हें म्यूट नहीं करता, इसलिए वर्चुअल मिक्सर और केबल पहले की तरह काम करते रहते हैं।</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.8">कौन-सा डेटा भेजा जाता है?</summary>
+          <p data-i18n="faq.9">LockMic उपयोग संबंधी विश्लेषण आपकी सहमति के बाद ही भेजता है। इवेंट में ऐप और macOS के संस्करण, इंस्टॉलेशन पहचानकर्ता, और म्यूट करने या रिकॉर्डिंग शुरू करने जैसी क्रियाएँ शामिल हो सकती हैं। LockMic माइक्रोफ़ोन का ऑडियो या रिकॉर्डिंग फ़ाइलें नहीं भेजता। माइक नियंत्रण और रिकॉर्डिंग इस्तेमाल करने के लिए सहमति ज़रूरी है। आप LockMic की सेटिंग में शेयरिंग बंद कर सकते हैं, जिससे ये फ़ीचर भी बंद हो जाते हैं। यह वेबसाइट पेज व्यू और डाउनलोड क्लिक के लिए Google Analytics का इस्तेमाल करती है।</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.10">कॉल सिंक कैसे काम करता है?</summary>
+          <p data-i18n="faq.11">LockMic macOS की सुगम्यता से आपकी कॉल में म्यूट बटन ढूँढता है और LockMic में म्यूट करने पर उसे दबाता है — और यह भी भाँप लेता है कि आपने कॉल में म्यूट किया है। यह Teams और Zoom ऐप के साथ, और Safari व Chrome में Meet, Teams और Zoom के साथ काम करता है। हर इंटीग्रेशन का अपना स्विच प्राथमिकताएँ → सिंक में है। macOS सुगम्यता की अनुमति सिर्फ़ एक बार माँगता है।</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.12">क्या मुझे ब्राउज़र एक्सटेंशन चाहिए?</summary>
+          <p data-i18n="faq.13">नहीं। कॉल सिंक को Safari या Chrome में किसी एक्सटेंशन, प्लगइन या ऐड-ऑन की ज़रूरत नहीं — सिर्फ़ LockMic के लिए सुगम्यता की अनुमति चाहिए।</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.14">क्या LockMic ऑडियो रिकॉर्ड कर सकता है?</summary>
+          <p data-i18n="faq.15">हाँ — वैकल्पिक रूप से, 1.4 से। मेनू बार में <strong>रिकॉर्डिंग शुरू करें</strong> आपका डिफ़ॉल्ट माइक्रोफ़ोन और सिस्टम प्लेबैक कैप्चर करता है, फिर आपके Mac पर तारीख़ वाला मिक्स लिखता है (डिफ़ॉल्ट रूप से <code>Movies/LockMic</code> में)। रिकॉर्डिंग आपकी डिस्क पर ही रहती हैं। LockMic उन्हें अपलोड नहीं करता। macOS पहले माइक्रोफ़ोन और सिस्टम ऑडियो की अनुमति माँगता है।</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.16">क्या यह मुफ़्त है?</summary>
+          <p data-i18n="faq.17">हाँ। LockMic, WIXEE.AI का MIT-लाइसेंस वाला ओपन सोर्स ऐप है। आगे चलकर वैकल्पिक सशुल्क Pro मॉड्यूल आ सकते हैं; मूल हिस्सा खुला ही रहेगा।</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.18">मैं LockMic कैसे इंस्टॉल करूँ?</summary>
+          <p data-i18n="faq.19">LockMic को <a href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank">Mac App Store</a> से पाएँ, <strong>पाएँ</strong> पर क्लिक करें, फिर <strong>इंस्टॉल करें</strong> पर। Homebrew और DMG से इंस्टॉल भी <a href="#download">डाउनलोड</a> में उपलब्ध हैं। macOS 14 या उसके बाद का संस्करण ज़रूरी, macOS 27 के साथ पूरी तरह संगत।</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.20">मैं नवीनतम संस्करण पर अपडेट कैसे करूँ?</summary>
+          <p data-i18n="faq.21"><strong>Mac App Store:</strong> अपडेट अपने आप होते हैं, या App Store खोलकर अपडेट चुनें। <strong>Homebrew:</strong> इंस्टॉल वाले ही कमांड चलाएँ (<a href="#download">डाउनलोड</a> देखें)। <strong>DMG:</strong> नवीनतम DMG डाउनलोड करें, Applications में ऐप बदलें और उसे खोलें।</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.22">मैंने LockMic.app डिलीट कर दिया। इसे दोबारा कैसे इंस्टॉल करूँ?</summary>
+          <p data-i18n="faq.23"><strong>Mac App Store:</strong> LockMic का स्टोर पेज खोलें और क्लाउड डाउनलोड बटन पर क्लिक करें। <strong>Homebrew:</strong> <a href="#download">डाउनलोड</a> के कमांड फिर से चलाएँ — <code>reinstall</code> ऐप को वापस ले आता है। पूरी तरह अनइंस्टॉल करने के लिए: <code>brew uninstall --cask lockmic</code>। DMG वाले DMG दोबारा डाउनलोड करके LockMic को वापस Applications में खींच सकते हैं।</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.24">साझेदारी, वितरण या प्रेस?</summary>
+          <p data-i18n="faq.25">WIXEE.AI से <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a> पर संपर्क करें — वितरण, OEM, प्रायोजन या मीडिया के लिए। विषय में LockMic लिखें, ताकि हम इसे जल्दी सही जगह पहुँचा सकें।</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Community feedback -->
+    <section class="section" id="rate" aria-labelledby="rate-heading">
+      <div class="rate-card reveal">
+        <p class="eyebrow" data-i18n="rate.1">समुदाय</p>
+        <h2 id="rate-heading" data-i18n="rate.2">अपना अनुभव साझा करें</h2>
+        <p class="section-lead rate-lead" data-i18n="rate.3">आपकी प्रतिक्रिया LockMic को बेहतर बनाने में मदद करती है।</p>
+        <div class="rate-actions">
+          <div class="review-source">
+            <h3 data-i18n="rate.4">Mac App Store</h3>
+            <p id="appStoreRating" aria-live="polite" data-i18n="rate.5">अमेरिकी रेटिंग लोड हो रही हैं…</p>
+            <a class="btn btn-primary" href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="rate.6">समीक्षा पढ़ें या लिखें</a>
+          </div>
+          <div class="review-source">
+            <h3>GitHub</h3>
+            <p class="github-star-display" aria-live="polite"><span class="github-star-icon" aria-hidden="true">★</span><span><strong id="githubStars">—</strong><span class="github-star-caption" id="githubStarsLabel" data-i18n="rate.7">GitHub स्टार लोड हो रहे हैं</span></span></p>
+            <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank" data-i18n="rate.8">GitHub पर देखें</a>
+          </div>
+          <div class="review-source">
+            <h3>Product Hunt</h3>
+            <p data-i18n="rate.9">समुदाय की प्रतिक्रियाएँ देखें</p>
+            <a class="btn btn-ghost" href="https://www.producthunt.com/products/lockmic" rel="noopener noreferrer" target="_blank" data-i18n="rate.10">Product Hunt पर देखें</a>
+          </div>
+        </div>
+        <div class="press-mentions" aria-label="LockMic around the web">
+          <div class="press-masthead"><span>Community edition</span><p class="press-heading">The LockMic Review</p><span>From the web</span></div>
+          <p class="press-deck">From reviews and app directories</p>
+          <div class="press-columns">
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Après plusieurs essais, il me semble bien que LockMic est un bon choix.”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/flash-du-samedi-8-aout-2026/" rel="noopener noreferrer" target="_blank">Read the review in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">OpenMacApps</span>
+            <p>“Menu bar tool that mutes all microphones with a global hotkey, push-to-talk shortcuts and an on-screen indicator.”</p>
+            <cite><a href="https://openmacapps.com/apps/lockmic/" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac App Index</span>
+            <p>“macOS menu bar app for muting microphone inputs across the system using Core Audio.”</p>
+            <cite><a href="https://macappindex.com/apps/lockmic" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Gérez au mieux les microphones sur votre Mac”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/trouvailles-en-vrac/" rel="noopener noreferrer" target="_blank">Read the article in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac Utils · France</span>
+            <p lang="fr">“Contrôle global du microphone via la barre de menu”</p>
+            <cite><a href="https://mac-utils.com/lockmic-q/" rel="noopener noreferrer" target="_blank">Read the listing in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">AlternativeTo</span>
+            <p>Explore LockMic and related applications.</p>
+            <cite><a href="https://alternativeto.net/software/lockmic/about/" rel="noopener noreferrer" target="_blank">View the listing ↗</a></cite>
+          </blockquote>
+          </div>
+          <p class="press-developer">From the developer: <a href="https://dev.to/oleg_chernyshev_6c214cc1d/muting-the-mic-for-every-app-on-macos-with-core-audio-570k" rel="noopener noreferrer" target="_blank">DEV Community article</a> · <a href="https://www.reddit.com/r/appledevelopers/comments/1vtdl46/macos_still_has_no_global_mic_mute_i_built_one_at/" rel="noopener noreferrer" target="_blank">Reddit discussion</a></p>
+        </div>
+        <div class="press-badges" aria-label="Featured on">
+          <a class="press-badge" href="https://macappindex.com/apps/lockmic?ref=badge" target="_blank"
+            rel="noopener noreferrer" title="LockMic on Mac App Index">
+            <img src="https://macappindex.com/apps/lockmic/badge.svg?theme=light&amp;height=56"
+              alt="LockMic on Mac App Index" width="224" height="56" />
+          </a>
+          <a class="press-badge press-badge-launchstag" href="https://launchstag.com/p/lockmic" target="_blank"
+            rel="noopener">
+            <img src="https://launchstag.com/badge-light.svg" alt="Featured on Launchstag" width="198" height="62" />
+          </a>
+          <a class="press-badge" href="https://macbase.app/apps/lockmic?ref=badge" target="_blank" rel="noopener">
+            <img src="https://macbase.app/badge/featured-on-macbase-dark.svg"
+              alt="LockMic is featured on MacBase" width="240" height="72" />
+          </a>
+          <a class="press-badge press-badge-useful"
+            href="https://theusefulmedia.com/apps/app/lockmic/?utm_source=badge&utm_content=lockmic" target="_blank"
+            rel="noopener">
+            <img src="https://theusefulmedia.com/apps/api/badge/lockmic.svg" alt="Listed on The Useful Apps" width="210" height="56" />
+          </a>
+          <a class="press-badge press-badge-macapp-directory"
+            href="https://macapp.directory/apps/lockmic?ref=badge" target="_blank" rel="noopener">
+            <img src="https://macapp.directory/badge/listed-light.svg" alt="Listed on macapp.directory" width="208" height="54" />
+          </a>
+        </div>
+        <p class="rate-note" data-i18n="rate.11">कोई सुझाव या समस्या है? <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer" target="_blank">GitHub पर प्रतिक्रिया भेजें</a></p>
+      </div>
+    </section>
+
+    <!-- CTA footer band -->
+    <section class="cta-band">
+      <div class="cta-inner reveal">
+        <h2 data-i18n="main.9">माइक आपके नियंत्रण में रहे।</h2>
+        <p data-i18n="main.10">मेनू बार में एक आइकॉन। हर ऐप। हमेशा मुफ़्त।</p>
+        <a class="btn btn-primary btn-lg app-store-link"
+          href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="main.11">Mac App Store से पाएँ</a>
+        <p class="cta-partners" data-i18n="main.12">साझेदारी &amp; प्रेस — <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-v2.png" width="28" height="28" alt="LockMic लोगो"  data-i18n-attrs="alt:footer.9"/>
+        <div>
+          <strong>LockMic</strong>
+          <p data-i18n="footer.1">macOS के लिए पूरे सिस्टम का माइक म्यूट</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/hi" data-i18n="footer.2">होम</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.3">प्रतिक्रिया</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=bug.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.4">बग की रिपोर्ट करें</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feature.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.5">फ़ीचर का अनुरोध करें</a>
+        <a href="mailto:info@wixee.ai?subject=LockMic%20partnership" data-i18n="footer.6">साझेदारी</a>
+        <a href="/privacy.html" data-i18n="footer.7">गोपनीयता</a>
+        <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="https://wixee.ai" rel="noopener noreferrer" target="_blank">WIXEE.AI</a>
+        <a href="https://github.com/oochernyshev/lockmic/blob/main/LICENSE" rel="noopener noreferrer"
+          target="_blank">MIT License</a>
+      </div>
+      <p class="footer-copy" data-i18n="footer.8">© 2026 WIXEE.AI · LockMic, MIT लाइसेंस के तहत ओपन सोर्स है। · <a href="https://lockmic.com/">lockmic.com</a> · साझेदारी: <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a></p>
+      <!-- i18n:switcher -->
+      <nav class="lang-switcher" aria-label="Language">
+        <a href="/">English</a>
+        <a href="/cs" hreflang="cs" lang="cs">Čeština</a>
+        <a href="/da" hreflang="da" lang="da">Dansk</a>
+        <a href="/de" hreflang="de" lang="de">Deutsch</a>
+        <a href="/el" hreflang="el" lang="el">Ελληνικά</a>
+        <a href="/es" hreflang="es" lang="es">Español</a>
+        <a href="/fi" hreflang="fi" lang="fi">Suomi</a>
+        <a href="/fr" hreflang="fr" lang="fr">Français</a>
+        <a href="/hu" hreflang="hu" lang="hu">Magyar</a>
+        <a href="/it" hreflang="it" lang="it">Italiano</a>
+        <a href="/ja" hreflang="ja" lang="ja">日本語</a>
+        <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+        <a href="/nb" hreflang="nb" lang="nb">Norsk bokmål</a>
+        <a href="/nl" hreflang="nl" lang="nl">Nederlands</a>
+        <a href="/pl" hreflang="pl" lang="pl">Polski</a>
+        <a href="/pt" hreflang="pt" lang="pt">Português (Portugal)</a>
+        <a href="/pt-br" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        <a href="/ro" hreflang="ro" lang="ro">Română</a>
+        <a href="/ru" hreflang="ru" lang="ru">Русский</a>
+        <a href="/sr" hreflang="sr" lang="sr">Srpski</a>
+        <a href="/sv" hreflang="sv" lang="sv">Svenska</a>
+        <a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
+        <a href="/uk" hreflang="uk" lang="uk">Українська</a>
+        <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+        <a href="/hi" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a>
+        <a href="/th" hreflang="th" lang="th">ไทย</a>
+        <a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a>
+        <a href="/ar" hreflang="ar" lang="ar">العربية</a>
+        <a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      </nav>
+      <!-- /i18n:switcher -->
+    </div>
+  </footer>
+
+  <script>window.LOCKMIC_I18N = {"js.menu.close": "मेनू बंद करें", "js.film.locking": "लॉक हो रहा है…", "js.film.live.caption": "माइक चालू · सिस्टम आपको सुन रहा है", "js.film.locking.caption": "Core Audio म्यूट लग रहा है", "js.film.muted": "म्यूट", "js.film.muted.caption": "सिस्टम म्यूट लॉक हो गया", "js.film.hint.mid": "स्क्रॉल करते रहें…", "js.film.hint.end": "पूरे सिस्टम में म्यूट", "js.hud.aria.muted": "फ़्लोटिंग HUD का डेमो: म्यूट। अनम्यूट करने के लिए क्लिक करें।", "js.menubar.aria.muted": "मेनू बार म्यूट बटन का डेमो: म्यूट", "js.copy.done": "कॉपी हो गया", "js.copy.failed": "विफल", "js.rating.one": "{avg} / 5 · {count} अमेरिकी रेटिंग", "js.rating.other": "{avg} / 5 · {count} अमेरिकी रेटिंग", "js.rating.none": "अभी कोई अमेरिकी रेटिंग नहीं", "js.rating.unavailable": "रेटिंग उपलब्ध नहीं", "js.stars.one": "GitHub स्टार", "js.stars.other": "GitHub स्टार", "js.stars.unavailable": "स्टार की संख्या उपलब्ध नहीं", "js.menu.open": "मेनू खोलें", "js.film.live": "लाइव", "js.film.hint.start": "माइक लॉक करने के लिए स्क्रॉल करें", "js.hud.muted": "म्यूट", "js.hud.unmuted": "अनम्यूट", "js.hud.aria.unmuted": "फ़्लोटिंग HUD का डेमो: अनम्यूट। म्यूट करने के लिए क्लिक करें।", "js.menubar.aria.unmuted": "मेनू बार म्यूट बटन का डेमो: अनम्यूट", "js.copy.label": "कॉपी करें"};</script>
+  <script src="/main.js?v=2.0.3-i18n13" defer></script>
+</body>
+
+</html>

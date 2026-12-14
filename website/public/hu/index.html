@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LockMic – Rendszerszintű mikrofonnémítás macOS-re</title>
+  <meta name="description"
+    content="A LockMic egy ingyenes macOS menüsor-alkalmazás a mikrofon rendszerszintű némítására. Opcionális helyi felvétel a mikrofonról és arról, amit hallasz – a fájlok a Macen maradnak. Működik a Zoomban, a Teamsben, a Meetben és minden alkalmazásban." />
+  <meta name="keywords"
+    content="LockMic, macOS mic mute, system-wide microphone mute, menu bar mute, local recording, Zoom mute, Teams mute, Meet mute, Core Audio, push to talk, Homebrew, WIXEE.AI" />
+  <meta name="author" content="WIXEE.AI" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="application-name" content="LockMic" />
+  <link rel="canonical" href="https://lockmic.com/hu" />
+  <!-- i18n:alternates -->
+  <link rel="alternate" hreflang="en" href="https://lockmic.com/" />
+  <link rel="alternate" hreflang="cs" href="https://lockmic.com/cs" />
+  <link rel="alternate" hreflang="da" href="https://lockmic.com/da" />
+  <link rel="alternate" hreflang="de" href="https://lockmic.com/de" />
+  <link rel="alternate" hreflang="el" href="https://lockmic.com/el" />
+  <link rel="alternate" hreflang="es" href="https://lockmic.com/es" />
+  <link rel="alternate" hreflang="fi" href="https://lockmic.com/fi" />
+  <link rel="alternate" hreflang="fr" href="https://lockmic.com/fr" />
+  <link rel="alternate" hreflang="hu" href="https://lockmic.com/hu" />
+  <link rel="alternate" hreflang="it" href="https://lockmic.com/it" />
+  <link rel="alternate" hreflang="ja" href="https://lockmic.com/ja" />
+  <link rel="alternate" hreflang="ko" href="https://lockmic.com/ko" />
+  <link rel="alternate" hreflang="nb" href="https://lockmic.com/nb" />
+  <link rel="alternate" hreflang="nl" href="https://lockmic.com/nl" />
+  <link rel="alternate" hreflang="pl" href="https://lockmic.com/pl" />
+  <link rel="alternate" hreflang="pt" href="https://lockmic.com/pt" />
+  <link rel="alternate" hreflang="pt-BR" href="https://lockmic.com/pt-br" />
+  <link rel="alternate" hreflang="ro" href="https://lockmic.com/ro" />
+  <link rel="alternate" hreflang="ru" href="https://lockmic.com/ru" />
+  <link rel="alternate" hreflang="sr" href="https://lockmic.com/sr" />
+  <link rel="alternate" hreflang="sv" href="https://lockmic.com/sv" />
+  <link rel="alternate" hreflang="tr" href="https://lockmic.com/tr" />
+  <link rel="alternate" hreflang="uk" href="https://lockmic.com/uk" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://lockmic.com/zh-hans" />
+  <link rel="alternate" hreflang="hi" href="https://lockmic.com/hi" />
+  <link rel="alternate" hreflang="th" href="https://lockmic.com/th" />
+  <link rel="alternate" hreflang="id" href="https://lockmic.com/id" />
+  <link rel="alternate" hreflang="ar" href="https://lockmic.com/ar" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://lockmic.com/zh-hant" />
+  <link rel="alternate" hreflang="x-default" href="https://lockmic.com/" />
+  <!-- /i18n:alternates -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="hu_HU" />
+  <meta property="og:site_name" content="LockMic" />
+  <meta property="og:url" content="https://lockmic.com/hu" />
+  <meta property="og:title" content="LockMic – Rendszerszintű mikrofonnémítás macOS-re" />
+  <meta property="og:description"
+    content="Némítsd a mikrofont rendszerszinten a menüsorból. Az opcionális helyi felvétel a Macen marad. Gyorsbillentyűk, HUD, minden bemenet némítása. Ingyenes és nyílt forráskódú, a WIXEE.AI-tól." />
+  <meta property="og:image" content="https://lockmic.com/assets/og-v2.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LockMic – rendszerszintű mikrofonnémítás macOS-re" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LockMic – Rendszerszintű mikrofonnémítás macOS-re" />
+  <meta name="twitter:description"
+    content="Menüsorból némítás, amely mindenhol működik. Az opcionális helyi felvétel a Macen marad. MIT nyílt forráskód a WIXEE.AI-tól." />
+  <meta name="twitter:image" content="https://lockmic.com/assets/og-v2.png" />
+  <meta name="twitter:image:alt" content="LockMic – rendszerszintű mikrofonnémítás macOS-re" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://lockmic.com/assets/favicon-32-v2.png" />
+  <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
+  <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
+    window.__lmWipe = function () {
+      var d = document.createElement("div");
+      d.setAttribute("aria-hidden", "true");
+      var bg = "#07080d";
+      d.style.cssText = "position:fixed;left:0;right:0;top:0;height:300vh;z-index:2147483000;pointer-events:none;will-change:transform;" +
+        "background:linear-gradient(180deg,rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 25%," + bg + " 30%," + bg + " 70%,rgba(120,130,255,.22) 75%,rgba(7,8,13,0) 100%)";
+      d.style.transform = "translateY(-300vh)";
+      (document.body || document.documentElement).appendChild(d);
+      return d;
+    };
+    try {
+      if (sessionStorage.getItem("lockmic-lang-wipe")) {
+        sessionStorage.removeItem("lockmic-lang-wipe");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
+          var cover = window.__lmWipe();
+          cover.style.transform = "translateY(-100vh)";
+          var started = false;
+          var out = function () {
+            if (started) return;
+            started = true;
+            cover.animate([{ transform: "translateY(-100vh)" }, { transform: "translateY(100vh)" }],
+              { duration: 650, easing: "cubic-bezier(.2,0,.3,1)", fill: "forwards" }).onfinish = function () { cover.remove(); };
+          };
+          window.addEventListener("load", function () { setTimeout(out, 60); });
+          setTimeout(out, 1500);
+        }
+      }
+    } catch (e) { /* ignore */ }
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n13" />
+  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
+
+  <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("set", { platform: "web", product: "lockmic_website" });
+    gtag("config", "G-0ZRQC93T49", {
+      anonymize_ip: true,
+      send_page_view: true
+    });
+  </script>
+
+  <!-- Structured data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LockMic",
+    "alternateName": "LockMic for macOS",
+    "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
+    "url": "https://lockmic.com/",
+    "image": "https://lockmic.com/assets/og-v2.png",
+    "screenshot": "https://lockmic.com/assets/og-v2.png",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Audio",
+    "operatingSystem": "macOS 14 or later, including macOS 27",
+    "softwareVersion": "2.0.3",
+    "downloadUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
+    "installUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
+    "softwareHelp": "https://github.com/oochernyshev/lockmic",
+    "releaseNotes": "https://github.com/oochernyshev/lockmic/releases/tag/v2.0.3",
+    "license": "https://github.com/oochernyshev/lockmic/blob/main/LICENSE",
+    "codeRepository": "https://github.com/oochernyshev/lockmic",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    },
+    "featureList": [
+      "System-wide microphone mute via Core Audio",
+      "Mute all input devices or default input only",
+      "Re-applies mute when devices change or apps try to unmute",
+      "Menu bar control",
+      "Global hotkeys including push-to-talk and push-to-mute",
+      "On-screen and floating HUD",
+      "Record microphone and system playback to a dated mix stored only on your Mac",
+      "29 languages",
+      "Mac App Store, Homebrew, and DMG install"
+    ],
+    "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
+  }
+  </script>
+
+  <!-- Structured data: WebSite + WebPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "LockMic",
+    "url": "https://lockmic.com/",
+    "description": "Official site for LockMic — system-wide microphone mute for macOS.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "LockMic — System-wide microphone mute for macOS",
+    "url": "https://lockmic.com/",
+    "description": "Download LockMic, a free open-source macOS app for system-wide mic mute from the menu bar.",
+    "isPartOf": { "@type": "WebSite", "url": "https://lockmic.com/" },
+    "about": { "@type": "SoftwareApplication", "name": "LockMic" },
+    "inLanguage": "en"
+  }
+  </script>
+
+  <!-- Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "WIXEE.AI",
+    "url": "https://wixee.ai",
+    "email": "info@wixee.ai",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "email": "info@wixee.ai",
+        "contactType": "sales",
+        "description": "Partnerships, distribution, OEM, and press for LockMic"
+      }
+    ],
+    "sameAs": [
+      "https://github.com/oochernyshev/lockmic"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-i18n="page.1">Ugrás a tartalomra</a>
+
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/hu" aria-label="A LockMic főoldala" data-i18n-attrs="aria-label:nav.10">
+        <img src="/assets/logo-v2.png" width="36" height="36" alt="LockMic logó" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
+        <span class="brand-name">LockMic</span>
+      </a>
+      <nav class="nav-links" aria-label="Főmenü" data-i18n-attrs="aria-label:nav.12">
+        <a href="#features" data-i18n="nav.1">Funkciók</a>
+        <a href="#how" data-i18n="nav.2">Hogyan működik</a>
+        <a href="#rate" data-i18n="nav.3">Vélemények</a>
+        <a href="#download" data-i18n="nav.4">Letöltés</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer"
+          target="_blank">GitHub</a>
+        <a class="btn btn-primary" href="#download" data-i18n="nav.5">LockMic letöltése</a>
+      </div>
+      <!-- i18n:langmenu -->
+      <details class="lang-menu" id="langMenu">
+        <summary aria-label="Magyar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>HU</span></summary>
+        <div class="lang-menu-panel">
+          <a href="/">English</a>
+          <a href="/cs" hreflang="cs" lang="cs">Čeština</a>
+          <a href="/da" hreflang="da" lang="da">Dansk</a>
+          <a href="/de" hreflang="de" lang="de">Deutsch</a>
+          <a href="/el" hreflang="el" lang="el">Ελληνικά</a>
+          <a href="/es" hreflang="es" lang="es">Español</a>
+          <a href="/fi" hreflang="fi" lang="fi">Suomi</a>
+          <a href="/fr" hreflang="fr" lang="fr">Français</a>
+          <a href="/hu" hreflang="hu" lang="hu" aria-current="true">Magyar</a>
+          <a href="/it" hreflang="it" lang="it">Italiano</a>
+          <a href="/ja" hreflang="ja" lang="ja">日本語</a>
+          <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+          <a href="/nb" hreflang="nb" lang="nb">Norsk bokmål</a>
+          <a href="/nl" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="/pl" hreflang="pl" lang="pl">Polski</a>
+          <a href="/pt" hreflang="pt" lang="pt">Português (Portugal)</a>
+          <a href="/pt-br" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+          <a href="/ro" hreflang="ro" lang="ro">Română</a>
+          <a href="/ru" hreflang="ru" lang="ru">Русский</a>
+          <a href="/sr" hreflang="sr" lang="sr">Srpski</a>
+          <a href="/sv" hreflang="sv" lang="sv">Svenska</a>
+          <a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
+          <a href="/uk" hreflang="uk" lang="uk">Українська</a>
+          <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="/hi" hreflang="hi" lang="hi">हिन्दी</a>
+          <a href="/th" hreflang="th" lang="th">ไทย</a>
+          <a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a>
+          <a href="/ar" hreflang="ar" lang="ar">العربية</a>
+          <a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </div>
+      </details>
+      <!-- /i18n:langmenu -->
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer"
+        aria-label="Menü megnyitása" data-i18n-attrs="aria-label:nav.13">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-drawer" id="navDrawer" hidden>
+      <a href="#features" data-i18n="nav.6">Funkciók</a>
+      <a href="#how" data-i18n="nav.7">Hogyan működik</a>
+      <a href="#rate" data-i18n="nav.8">Vélemények</a>
+      <a href="#download" data-i18n="nav.9">Letöltés</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero copy -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="eyebrow reveal">
+          <span class="pill" data-i18n="top.1">macOS 14–27</span>
+          <a class="pill" href="#v2" data-i18n="top.2">Újdonság · LockMic 2.0 · Kétirányú szinkronizálás</a>
+          <span class="pill pill-soft" data-i18n="top.3">MIT · Nyílt forráskódú</span>
+          <a class="pill pill-soft" href="https://wixee.ai" rel="noopener noreferrer" target="_blank" data-i18n="top.4">a WIXEE.AI-tól</a>
+        </p>
+        <h1 class="hero-title reveal" data-i18n="top.5">Némítsd a mikrofont<br /> <span class="gradient-text">minden alkalmazásban.</span></h1>
+        <p class="hero-lead reveal" data-i18n="top.6">A <strong>LockMic</strong> egy ingyenes macOS menüsor-alkalmazás, amely <strong>rendszerszinten némítja a mikrofont</strong>. A Core Audiót használja – nem az alkalmazások saját némítógombjait –, így a Zoom, a Teams, a Meet, a FaceTime, a böngészők és minden más alkalmazás elnémított mikrofont lát. Globális gyorsbillentyűk, képernyőn megjelenő HUD és opcionális lebegő jelző is jár hozzá. <strong>Újdonság a 2.0-ban:</strong> kétirányú némításszinkronizálás – némíts a LockMicben, és a Meet, a Teams és a Zoom azonnal követi; némíts a hívásban, és a LockMic követ téged.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary btn-lg app-store-link"
+            href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="top.7">Töltsd le a Mac App Store-ból</a>
+          <a class="btn btn-secondary btn-lg" href="#features" data-i18n="top.8">Funkciók megtekintése</a>
+        </div>
+        <p class="hero-meta reveal">
+          <span data-i18n="top.9">⌘⇧M váltás</span>
+          <span class="dot"></span>
+          <span data-i18n="top.10">Minden bemenet némítása</span>
+          <span class="dot"></span>
+          <span data-i18n="top.11">Kétirányú hívásszinkronizálás</span>
+          <span class="dot"></span>
+          <span data-i18n="top.13">Naptáremlékeztetők</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">29 nyelv</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Scroll-scrubbed product film: progress = scroll through this tall track -->
+    <section class="scroll-film" id="scrollFilm" aria-label="Görgess, és nézd, ahogy a mikrofon elnémul" data-i18n-attrs="aria-label:scrollfilm.6">
+      <div class="scroll-film-track" id="scrollFilmTrack">
+        <div class="scroll-film-sticky">
+          <div class="hero-ambient" aria-hidden="true">
+            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+              <source src="/assets/hero-mic.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="scroll-film-inner">
+            <div class="hero-stage">
+              <div class="stage-glow" aria-hidden="true"></div>
+              <div class="hero-media" id="heroMedia">
+                <video class="hero-video" id="heroVideo" poster="/assets/hero-mic-poster.jpg" width="1280" height="720"
+                  muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
+                  aria-label="Scroll-driven product film: microphone goes from live to muted as you scroll">
+                  <source src="/assets/hero-mic.mp4" type="video/mp4" />
+                </video>
+
+                <!-- Hint lives on the film so it stays visible on mobile sticky/fullscreen -->
+                <div class="scroll-film-top" aria-hidden="true">
+                  <span class="scroll-film-hint" id="scrollFilmHint" data-i18n="scrollfilm.1">Görgess a mikrofon lezárásához</span>
+                </div>
+
+                <div class="scroll-film-chrome" aria-hidden="true">
+                  <div class="scroll-film-state" id="scrollFilmState">
+                    <span class="scroll-film-dot" id="scrollFilmDot"></span>
+                    <span id="scrollFilmStateLabel" data-i18n="scrollfilm.2">Élő</span>
+                  </div>
+                  <div class="scroll-film-bar">
+                    <div class="scroll-film-bar-fill" id="scrollFilmBar"></div>
+                  </div>
+                </div>
+
+                <!-- Compact interactive demo -->
+                <div class="hero-demo">
+                  <button type="button" class="mb-mic hero-demo-menubar" id="hudDemoMenubar"
+                    title="LockMic – kattints a némítás váltásához" aria-label="A menüsor némítógombjának bemutatója: nincs elnémítva" data-i18n-attrs="aria-label:scrollfilm.7,title:scrollfilm.8">
+                    <svg class="mb-mic-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Z" stroke="currentColor"
+                        stroke-width="1.8" />
+                      <path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" />
+                      <path class="mb-mic-slash" d="M5 5l14 14" stroke="#f97316" stroke-width="2"
+                        stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="hud-card hero-demo-hud" id="hudDemo" aria-pressed="false"
+                    aria-label="A lebegő HUD bemutatója: nincs elnémítva. Kattints a némításhoz." data-i18n-attrs="aria-label:scrollfilm.9">
+                    <span class="hud-icon" id="hudDemoIcon" aria-hidden="true"></span>
+                    <span class="hud-label" id="hudDemoLabel" data-i18n="scrollfilm.3">Nincs elnémítva</span>
+                    <span class="hud-hint" data-i18n="scrollfilm.4">Kattints a váltáshoz</span>
+                  </button>
+                </div>
+              </div>
+              <p class="hud-demo-caption" id="scrollFilmCaption" data-i18n="scrollfilm.5">Görgess vagy koppints a HUD-ra · élő → elnémítva</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social proof strip -->
+    <section class="strip" aria-label="Kiemelések" data-i18n-attrs="aria-label:main.13">
+      <div class="strip-inner">
+        <div class="strip-item reveal"><strong data-i18n="main.1">Rendszerszinten</strong><span data-i18n="main.2">Core Audio, nem alkalmazásgombok</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.3">Kétirányú szinkronizálás</strong><span data-i18n="main.4">A Zoom · Teams · Meet követi a némításod</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.5">Csak helyben</strong><span data-i18n="main.6">A felvételek a Macen maradnak</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.7">Örökké ingyenes</strong><span data-i18n="main.8">MIT nyílt forráskód</span></div>
+      </div>
+    </section>
+
+    <!-- 2.0 announcement -->
+    <section class="section v2" id="v2" aria-labelledby="v2-heading">
+      <div class="v2-glow" aria-hidden="true"></div>
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="pill" data-i18n="v2.1">Itt a LockMic 2.0</span></p>
+        <h2 id="v2-heading" data-i18n="v2.2">Egyetlen némítás. <span class="gradient-text">Mindenhol. Tökéletes összhangban.</span></h2>
+        <p class="section-lead" data-i18n="v2.3">Megérkezett a LockMic történetének legambiciózusabb kiadása. A menüsorod és a hívásod már nem két külön világ – egyetlen zökkenőmentes, <strong>kétirányú</strong> némítás. Érints meg bárhol, és minden egy szívdobbanás alatt válaszol.</p>
+      </div>
+      <figure class="v2-shot reveal">
+        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+          alt="A LockMic beállításai, Szinkron lap: a Kisegítő lehetőségek hozzáférése megadva, kapcsolók a webes hívásokhoz, a Teams alkalmazáshoz és a Zoom alkalmazáshoz, mindegyikhez élő állapottal"  data-i18n-attrs="alt:v2.14"/>
+        <figcaption data-i18n="v2.4">Beállítások → Szinkron: integrációnként egy kapcsoló, minden híváshoz élő állapot.</figcaption>
+      </figure>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.5">Kétirányú, valós időben <span class="feature-new">Újdonság a 2.0-ban</span></h3>
+          <p data-i18n="v2.6">Némíts a LockMicben – és a Google Meet, a Microsoft Teams és a Zoom egy másodpercen belül veled együtt némul. Némíts a hívásban – és a LockMic azonnal követ: a rendszernémítás, a hangerő, a HUD és a menüsor ikonja mind összhangban marad.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.7">Meet, Teams &amp; Zoom – alkalmazások és böngészők</h3>
+          <p data-i18n="v2.8">A Teams és a Zoom asztali alkalmazásai, valamint mindhárom a Safariban és a Chrome-ban. Minden aktív hívás szinkronban marad, még ha több is nyitva van egyszerre.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.9">Nem kell azon gondolkodnod, melyik némítógombot nyomd meg</h3>
+          <p data-i18n="v2.10">Használd a némítógombot ott, ahol éppen a kezed van – a hívásban, a Teams vagy a Zoom alkalmazásban, egy böngészőlapon vagy a LockMicben. Minden szinkronban marad, így mindig tudod, hogy tényleg némítva vagy.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.11">Tervezésből adódóan privát</h3>
+          <p data-i18n="v2.12">A macOS Kisegítő lehetőségein keresztül működik: a LockMic csak az egyes hívások némítógombját keresi, és soha nem olvas vagy tárol semmi mást. Három független kapcsoló, alapból bekapcsolva, és bármikor kikapcsolható. A macOS egyszer kéri a Kisegítő lehetőségek engedélyét, amikor a szinkronizálás először elindul.</p>
+        </article>
+      </div>
+      <p class="v2-cta reveal"><a class="btn btn-primary btn-lg" href="#download" data-i18n="v2.13">A LockMic 2.0 letöltése</a></p>
+    </section>
+
+    <!-- What is -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="about.1">Mi az a LockMic?</p>
+        <h2 id="about-heading" data-i18n="about.2">Rendszerszintű mikrofonnémítás macOS-re.</h2>
+        <p class="section-lead" data-i18n="about.3">A LockMic a menüsorban fut, és a Core Audión keresztül némítja a mikrofon hardverét (vagy az összes bemenetet). A Zoom vagy a Meet némításával ellentétben – amely csak az adott alkalmazást érinti – a LockMic a Mac minden alkalmazása elől blokkolja a hangrögzítést. Hívásokhoz, streameléshez és adatvédelemhez ideális, ha egyetlen megbízható némításra van szükséged.</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="features.1">Funkciók</p>
+        <h2 data-i18n="features.2">Olyan hívásokhoz, amelyeket nem hagyhatsz ki.</h2>
+        <p class="section-lead" data-i18n="features.3">Minden, amire szükséged van a mikrofon vezérléséhez anélkül, hogy a megfelelő némítógombot keresned kellene a megfelelő alkalmazásban.</p>
+      </div>
+      <div class="feature-grid">
+        <!-- Icons: 24×24 monoline set, stroke 2, round caps — SF Symbols weight -->
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <circle cx="12" cy="12" r="3.2" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.4">Helyi felvétel</h3>
+          <p data-i18n="features.5">Igény szerint rögzítheted az alapértelmezett mikrofont és azt, amit hallasz. A LockMic dátummal ellátott keveréket ír a Macedre – semmi nem kerül feltöltésre, és a némítás felvétel közben is működik. 30 másodperc, 1 vagy 2 perc csend után magától is leállhat.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M19 11a7 7 0 0 1-14 0M12 18v3M9 21h6" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path class="feature-icon-accent" d="m4 4 16 16" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.6">Minden bemenet némítása</h3>
+          <p data-i18n="features.7">Alapértelmezés szerint a LockMic minden vezérelhető bemeneti eszközt némít – ideális, ha a Zoom és a Meet nem ért egyet abban, melyik „a” mikrofon. Válaszd ki, hogyan némítson: rendszernémítás, a bemeneti hangerő 0-ra állítása (így az alkalmazások soha nem mutatják a „a rendszer némította” figyelmeztetést), vagy mindkettő.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.8">Globális gyorsbillentyűk</h3>
+          <p data-i18n="features.9">Válts a ⌘⇧M-mel (és opcionálisan a ⌘F5-tel). Adj hozzá csak némítást, csak némítás feloldást, push-to-talk, push-to-mute és push-to-flip funkciót. Ütközésre figyelmeztetéssel.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="3" width="16" height="18" rx="4" stroke="currentColor" stroke-width="2" />
+              <path d="M12 7a2 2 0 0 0-2 2v3a2 2 0 0 0 4 0V9a2 2 0 0 0-2-2Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9 13a3 3 0 0 0 6 0M12 16v1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.10">Képernyőn megjelenő HUD</h3>
+          <p data-i18n="features.11">Rövid értesítés némításkor és feloldáskor. Opcionális lebegő jelző minden kijelzőn – húzással mozgathatod, kattintással válthatsz, jobb kattintással elrejtheted.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="6" rx="2" stroke="currentColor" stroke-width="2" />
+              <circle cx="7" cy="7" r="1" fill="currentColor" />
+              <circle cx="10.5" cy="7" r="1" fill="currentColor" opacity="0.5" />
+              <path d="M16 5.6a1.2 1.2 0 0 1 1.2 1.2v0.8a1.2 1.2 0 0 1-2.4 0v-0.8A1.2 1.2 0 0 1 16 5.6Z"
+                stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <path d="M14.6 8.2a2.2 2.2 0 0 0 2.8 0" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" />
+              <path d="M6 14h12M6 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.12">Vezérlés a menüsorból</h3>
+          <p data-i18n="features.13">Kattints az ikonra a váltáshoz. Jobb kattintással megjelenik az állapot, a némítás hatóköre, a kijelzőnkénti lebegő HUD és a Beállítások. Válaszd ki az ikon stílusát: piros/zöld, egyszínű, piros doboz vagy ON / OFF szöveg.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M3 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M16 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 14a9 9 0 0 1 18 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.14">Elnémítva marad</h3>
+          <p data-i18n="features.15">A később csatlakoztatott új mikrofonok és fejhallgatók is némítva lesznek. Ha egy hívásszinkron nélküli alkalmazás megpróbálja feloldani a bemenet némítását, a LockMic újra alkalmazza a némítást. A Meet, a Teams és a Zoom esetében te döntöd el, ki irányít: némíts a hívásban vagy a LockMicben, és a másik követi.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="feature-icon-accent" d="M12 13v3l2 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.18">Naptáremlékeztetők</h3>
+          <p data-i18n="features.19">Opcionális visszaszámlálás a megbeszélések előtt. Két perccel egy naptáresemény előtt lebegő kártya jelenik meg élő visszaszámlálással, késleltetéssel és egy figyelmeztető hanggal, amelyet a kezdés közeledtével egyre nehezebb figyelmen kívül hagyni. A LockMic a Mac naptárjaiból olvassa ki az események címét és idejét. Semmi nem kerül feltöltésre.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.16">29 nyelv</h3>
+          <p data-i18n="features.17">Automatikusan követi a macOS nyelvét – angol, német, francia, spanyol, japán, kínai, koreai és még sok más.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" id="how">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="how.1">Hogyan működik</p>
+        <h2 data-i18n="how.2">Három lépés. Semmi súrlódás.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">01</span>
+          <div>
+            <h3 data-i18n="how.3">Telepítés</h3>
+            <p data-i18n="how.4">Homebrew cask, vagy húzd át a DMG-ből az Alkalmazások mappába. macOS 14 vagy újabb, teljesen kompatibilis a macOS 27-tel.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">02</span>
+          <div>
+            <h3 data-i18n="how.5">Egyszeri beleegyezés</h3>
+            <p data-i18n="how.6">A használati analitika kikapcsolva marad, amíg bele nem egyezel. A mikrofonvezérlők és a felvétel használatához a beleegyezés szükséges.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">03</span>
+          <div>
+            <h3 data-i18n="how.7">Némíts bárhol</h3>
+            <p data-i18n="how.8">Menüsor, ⌘⇧M vagy a lebegő HUD. A mikrofonod minden hívásalkalmazásban a kezed alatt marad.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Hotkeys -->
+    <section class="section" id="hotkeys">
+      <div class="hotkeys-layout">
+        <div class="section-head left reveal">
+          <p class="eyebrow" data-i18n="hotkeys.1">Billentyűzet</p>
+          <h2 data-i18n="hotkeys.2">Gyorsbillentyűk, amelyek nem zavarnak.</h2>
+          <p class="section-lead" data-i18n="hotkeys.3">Az alapértékeket a Beállítások → Billentyűzet menüben módosíthatod. A pillanatnyi gyorsbillentyűk elengedéskor visszaállítják az állapotot.</p>
+        </div>
+        <div class="keys-panel reveal">
+          <div class="key-row"><span data-i18n="hotkeys.4">Némítás váltása</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.5">Szintén vált</span><kbd>⌘</kbd><kbd>F5</kbd></div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.6">Push-to-talk</span><kbd>⇧</kbd><kbd data-i18n="hotkeys.7">Szóköz</kbd><em data-i18n="hotkeys.8">alapból kikapcsolva</em>
+          </div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.9">Push-to-mute</span><kbd>⇧</kbd><kbd>⌥</kbd><kbd data-i18n="hotkeys.10">Szóköz</kbd><em data-i18n="hotkeys.11">alapból kikapcsolva</em></div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.12">Push-to-flip</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">Szóköz</kbd><em data-i18n="hotkeys.14">alapból kikapcsolva</em>
+          </div>
+        </div>
+          <div class="key-row"><span data-i18n="hotkeys.15">Felvétel indítása</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.16">Felvétel leállítása</span><kbd>⌥</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.17">Megbeszéléskártya bezárása</span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section section-download" id="download">
+      <div class="download-card reveal">
+        <img src="/assets/icon-512-v2.png" width="88" height="88" alt="A LockMic alkalmazás ikonja" class="download-icon"  data-i18n-attrs="alt:download.12"/>
+        <h2 data-i18n="download.1">A LockMic letöltése</h2>
+        <p data-i18n="download.2">Ingyenes a Mac App Store-ban.</p>
+        <div class="download-actions">
+          <a class="btn btn-primary btn-lg app-store-link" id="downloadAppStore"
+            href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="download.3">Töltsd le a Mac App Store-ból</a>
+        </div>
+        <p class="download-note" data-i18n="download.4">Egy kattintás, telepítés és megnyitás. A frissítések automatikusan érkeznek.</p>
+        <p class="download-req" data-i18n="download.5">Teljesen kompatibilis a macOS 27-tel. macOS 14 vagy újabb szükséges.</p>
+
+        <details class="alternative-installs">
+          <summary data-i18n="download.6">További telepítési lehetőségek</summary>
+          <div class="alternative-installs-body">
+            <a class="btn btn-secondary" id="downloadDmg"
+              href="https://github.com/oochernyshev/lockmic/releases/download/v2.0.3/LockMic-2.0.3.dmg"
+              download="LockMic-2.0.3.dmg" data-i18n="download.7">DMG letöltése</a>
+            <a class="source-link" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer"
+              target="_blank" data-i18n="download.8">Forráskód megtekintése a GitHubon</a>
+            <div class="code-block" role="region" aria-label="Homebrew alternatíva" data-i18n-attrs="aria-label:download.13">
+              <div class="code-header">
+                <span>Homebrew</span>
+                <button type="button" class="copy-btn"
+                  data-copy="brew tap oochernyshev/lockmic https://github.com/oochernyshev/lockmic && brew trust --cask oochernyshev/lockmic/lockmic && brew update && { brew reinstall --cask --yes lockmic || brew install --cask lockmic; } && open /Applications/LockMic.app"
+                  aria-label="Homebrew-parancs másolása" data-i18n-attrs="aria-label:download.14" data-i18n="download.9">Másolás</button>
+              </div>
+              <pre><code>brew tap oochernyshev/lockmic https://github.com/oochernyshev/lockmic
+brew trust --cask oochernyshev/lockmic/lockmic
+brew update
+brew reinstall --cask --yes lockmic || brew install --cask lockmic
+open /Applications/LockMic.app</code></pre>
+              <p class="code-note" data-i18n="download.10">Eltávolításhoz: <code>brew uninstall --cask lockmic</code>.</p>
+            </div>
+            <p class="alternative-note" data-i18n="download.11">DMG-s telepítéshez nyisd meg a letöltést, és húzd a LockMicet az Alkalmazások mappába.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 data-i18n="faq.1">Gyors válaszok</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.2">Mi az a LockMic?</summary>
+          <p data-i18n="faq.3">A LockMic egy ingyenes, nyílt forráskódú macOS menüsor-alkalmazás, amely a Core Audión keresztül rendszerszinten némítja a mikrofont. Működik a Zoomban, a Microsoft Teamsben, a Google Meetben, a FaceTime-ban, a böngészőkben és minden más alkalmazásban – nem csak egy alkalmazás némítógombjával.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.4">Miben különbözik a Zoom némítógombjától?</summary>
+          <p data-i18n="faq.5">Az alkalmazásnémítás csak az adott alkalmazást hallgattatja el. A LockMic a Core Audióban némítja a bemeneti eszközt, így minden alkalmazás elnémított mikrofont lát – azok is, amelyeknek nincs jó némításvezérlésük.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.6">Működik virtuális mikrofonokkal?</summary>
+          <p data-i18n="faq.7">A virtuális mikrofonok megjelennek a listában, de a LockMic nem némítja őket, így a virtuális keverők és kábelek a megszokott módon működnek tovább.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.8">Milyen adatok kerülnek elküldésre?</summary>
+          <p data-i18n="faq.9">A LockMic csak a beleegyezésed után küld használati analitikát. Az események tartalmazhatják az alkalmazás és a macOS verzióját, egy telepítési azonosítót, valamint olyan műveleteket, mint a némítás vagy a felvétel indítása. A LockMic nem küld mikrofonhangot vagy felvételfájlokat. A mikrofonvezérlők és a felvétel használatához a beleegyezés szükséges. A megosztást a LockMic beállításaiban kapcsolhatod ki, ami ezeket a funkciókat is letiltja. Ez a weboldal a Google Analyticset használja az oldalmegtekintések és a letöltési kattintások mérésére.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.10">Hogyan működik a hívásszinkronizálás?</summary>
+          <p data-i18n="faq.11">A LockMic a macOS Kisegítő lehetőségeit használja, hogy megtalálja a hívásod némítógombját, és megnyomja, amikor a LockMicben némítasz – valamint hogy észrevegye, ha a hívásban némítasz. Működik a Teams és a Zoom alkalmazásokkal, valamint a Meettel, a Teamsszel és a Zoommal a Safariban és a Chrome-ban. Minden integrációnak saját kapcsolója van a Beállítások → Szinkron menüben. A macOS egyszer kéri a Kisegítő lehetőségek engedélyét.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.12">Kell böngészőbővítmény?</summary>
+          <p data-i18n="faq.13">Nem. A hívásszinkronizáláshoz nem kell bővítmény, beépülő modul vagy kiegészítő a Safariban vagy a Chrome-ban – csak a Kisegítő lehetőségek engedélye a LockMic számára.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.14">Fel tud venni hangot a LockMic?</summary>
+          <p data-i18n="faq.15">Igen – opcionálisan, az 1.4-es verziótól. A menüsorban a <strong>Felvétel indítása</strong> rögzíti az alapértelmezett mikrofont és a rendszer lejátszását, majd dátummal ellátott keveréket ír a Macedre (alapból a <code>Movies/LockMic</code> mappába). A felvételek a lemezeden maradnak. A LockMic nem tölti fel őket. A macOS először a mikrofonhoz és a rendszerhanghoz kér hozzáférést.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.16">Ingyenes?</summary>
+          <p data-i18n="faq.17">Igen. A LockMic MIT licencű nyílt forráskódú alkalmazás a WIXEE.AI-tól. Később megjelenhetnek opcionális, fizetős Pro modulok; a mag nyitott marad.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.18">Hogyan telepítem a LockMicet?</summary>
+          <p data-i18n="faq.19">Töltsd le a LockMicet a <a href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank">Mac App Store</a>-ból, kattints a <strong>Megszerzés</strong>, majd a <strong>Telepítés</strong> gombra. A Homebrew és a DMG szerinti telepítés is elérhető a <a href="#download">Letöltés</a> részben. macOS 14 vagy újabb szükséges, teljesen kompatibilis a macOS 27-tel.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.20">Hogyan frissítek a legújabb verzióra?</summary>
+          <p data-i18n="faq.21"><strong>Mac App Store:</strong> a frissítések automatikusak, vagy nyisd meg az App Store-t, és válaszd a Frissítések lehetőséget. <strong>Homebrew:</strong> futtasd ugyanazokat a parancsokat, mint telepítéskor (lásd <a href="#download">Letöltés</a>). <strong>DMG:</strong> töltsd le a legújabb DMG-t, cseréld le az alkalmazást az Alkalmazások mappában, majd nyisd meg.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.22">Töröltem a LockMic.app-ot. Hogyan telepítem újra?</summary>
+          <p data-i18n="faq.23"><strong>Mac App Store:</strong> nyisd meg a LockMic oldalát, és kattints a felhőből letöltés gombra. <strong>Homebrew:</strong> futtasd újra a <a href="#download">Letöltés</a> részben lévő parancsokat – a <code>reinstall</code> visszaállítja az alkalmazást. Teljes eltávolításhoz: <code>brew uninstall --cask lockmic</code>. DMG esetén töltsd le újra a fájlt, és húzd vissza a LockMicet az Alkalmazások mappába.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.24">Partnerség, terjesztés vagy sajtó?</summary>
+          <p data-i18n="faq.25">Keresd a WIXEE.AI-t a <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a> címen – terjesztés, OEM, szponzoráció vagy média ügyében. Említsd a LockMicet a tárgyban, hogy gyorsan továbbíthassuk.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Community feedback -->
+    <section class="section" id="rate" aria-labelledby="rate-heading">
+      <div class="rate-card reveal">
+        <p class="eyebrow" data-i18n="rate.1">Közösség</p>
+        <h2 id="rate-heading" data-i18n="rate.2">Oszd meg a tapasztalataidat</h2>
+        <p class="section-lead rate-lead" data-i18n="rate.3">A visszajelzésed segít jobbá tenni a LockMicet.</p>
+        <div class="rate-actions">
+          <div class="review-source">
+            <h3 data-i18n="rate.4">Mac App Store</h3>
+            <p id="appStoreRating" aria-live="polite" data-i18n="rate.5">Amerikai értékelések betöltése…</p>
+            <a class="btn btn-primary" href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="rate.6">Vélemény olvasása vagy írása</a>
+          </div>
+          <div class="review-source">
+            <h3>GitHub</h3>
+            <p class="github-star-display" aria-live="polite"><span class="github-star-icon" aria-hidden="true">★</span><span><strong id="githubStars">—</strong><span class="github-star-caption" id="githubStarsLabel" data-i18n="rate.7">GitHub-csillagok betöltése</span></span></p>
+            <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank" data-i18n="rate.8">Megtekintés a GitHubon</a>
+          </div>
+          <div class="review-source">
+            <h3>Product Hunt</h3>
+            <p data-i18n="rate.9">Közösségi visszajelzések megtekintése</p>
+            <a class="btn btn-ghost" href="https://www.producthunt.com/products/lockmic" rel="noopener noreferrer" target="_blank" data-i18n="rate.10">Megtekintés a Product Hunton</a>
+          </div>
+        </div>
+        <div class="press-mentions" aria-label="LockMic around the web">
+          <div class="press-masthead"><span>Community edition</span><p class="press-heading">The LockMic Review</p><span>From the web</span></div>
+          <p class="press-deck">From reviews and app directories</p>
+          <div class="press-columns">
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Après plusieurs essais, il me semble bien que LockMic est un bon choix.”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/flash-du-samedi-8-aout-2026/" rel="noopener noreferrer" target="_blank">Read the review in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">OpenMacApps</span>
+            <p>“Menu bar tool that mutes all microphones with a global hotkey, push-to-talk shortcuts and an on-screen indicator.”</p>
+            <cite><a href="https://openmacapps.com/apps/lockmic/" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac App Index</span>
+            <p>“macOS menu bar app for muting microphone inputs across the system using Core Audio.”</p>
+            <cite><a href="https://macappindex.com/apps/lockmic" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Gérez au mieux les microphones sur votre Mac”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/trouvailles-en-vrac/" rel="noopener noreferrer" target="_blank">Read the article in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac Utils · France</span>
+            <p lang="fr">“Contrôle global du microphone via la barre de menu”</p>
+            <cite><a href="https://mac-utils.com/lockmic-q/" rel="noopener noreferrer" target="_blank">Read the listing in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">AlternativeTo</span>
+            <p>Explore LockMic and related applications.</p>
+            <cite><a href="https://alternativeto.net/software/lockmic/about/" rel="noopener noreferrer" target="_blank">View the listing ↗</a></cite>
+          </blockquote>
+          </div>
+          <p class="press-developer">From the developer: <a href="https://dev.to/oleg_chernyshev_6c214cc1d/muting-the-mic-for-every-app-on-macos-with-core-audio-570k" rel="noopener noreferrer" target="_blank">DEV Community article</a> · <a href="https://www.reddit.com/r/appledevelopers/comments/1vtdl46/macos_still_has_no_global_mic_mute_i_built_one_at/" rel="noopener noreferrer" target="_blank">Reddit discussion</a></p>
+        </div>
+        <div class="press-badges" aria-label="Featured on">
+          <a class="press-badge" href="https://macappindex.com/apps/lockmic?ref=badge" target="_blank"
+            rel="noopener noreferrer" title="LockMic on Mac App Index">
+            <img src="https://macappindex.com/apps/lockmic/badge.svg?theme=light&amp;height=56"
+              alt="LockMic on Mac App Index" width="224" height="56" />
+          </a>
+          <a class="press-badge press-badge-launchstag" href="https://launchstag.com/p/lockmic" target="_blank"
+            rel="noopener">
+            <img src="https://launchstag.com/badge-light.svg" alt="Featured on Launchstag" width="198" height="62" />
+          </a>
+          <a class="press-badge" href="https://macbase.app/apps/lockmic?ref=badge" target="_blank" rel="noopener">
+            <img src="https://macbase.app/badge/featured-on-macbase-dark.svg"
+              alt="LockMic is featured on MacBase" width="240" height="72" />
+          </a>
+          <a class="press-badge press-badge-useful"
+            href="https://theusefulmedia.com/apps/app/lockmic/?utm_source=badge&utm_content=lockmic" target="_blank"
+            rel="noopener">
+            <img src="https://theusefulmedia.com/apps/api/badge/lockmic.svg" alt="Listed on The Useful Apps" width="210" height="56" />
+          </a>
+          <a class="press-badge press-badge-macapp-directory"
+            href="https://macapp.directory/apps/lockmic?ref=badge" target="_blank" rel="noopener">
+            <img src="https://macapp.directory/badge/listed-light.svg" alt="Listed on macapp.directory" width="208" height="54" />
+          </a>
+        </div>
+        <p class="rate-note" data-i18n="rate.11">Van javaslatod vagy problémád? <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer" target="_blank">Küldj visszajelzést a GitHubon</a></p>
+      </div>
+    </section>
+
+    <!-- CTA footer band -->
+    <section class="cta-band">
+      <div class="cta-inner reveal">
+        <h2 data-i18n="main.9">Tartsd kézben a mikrofont.</h2>
+        <p data-i18n="main.10">Egyetlen menüsor-ikon. Minden alkalmazás. Örökké ingyenes.</p>
+        <a class="btn btn-primary btn-lg app-store-link"
+          href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="main.11">Töltsd le a Mac App Store-ból</a>
+        <p class="cta-partners" data-i18n="main.12">Partnerség &amp; sajtó – <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-v2.png" width="28" height="28" alt="LockMic logó"  data-i18n-attrs="alt:footer.9"/>
+        <div>
+          <strong>LockMic</strong>
+          <p data-i18n="footer.1">Rendszerszintű mikrofonnémítás macOS-re</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/hu" data-i18n="footer.2">Főoldal</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.3">Visszajelzés</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=bug.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.4">Hiba bejelentése</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feature.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.5">Funkció kérése</a>
+        <a href="mailto:info@wixee.ai?subject=LockMic%20partnership" data-i18n="footer.6">Partnerség</a>
+        <a href="/privacy.html" data-i18n="footer.7">Adatvédelem</a>
+        <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="https://wixee.ai" rel="noopener noreferrer" target="_blank">WIXEE.AI</a>
+        <a href="https://github.com/oochernyshev/lockmic/blob/main/LICENSE" rel="noopener noreferrer"
+          target="_blank">MIT License</a>
+      </div>
+      <p class="footer-copy" data-i18n="footer.8">© 2026 WIXEE.AI · A LockMic nyílt forráskódú, MIT licenc alatt. · <a href="https://lockmic.com/">lockmic.com</a> · Partnerség: <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a></p>
+      <!-- i18n:switcher -->
+      <nav class="lang-switcher" aria-label="Language">
+        <a href="/">English</a>
+        <a href="/cs" hreflang="cs" lang="cs">Čeština</a>
+        <a href="/da" hreflang="da" lang="da">Dansk</a>
+        <a href="/de" hreflang="de" lang="de">Deutsch</a>
+        <a href="/el" hreflang="el" lang="el">Ελληνικά</a>
+        <a href="/es" hreflang="es" lang="es">Español</a>
+        <a href="/fi" hreflang="fi" lang="fi">Suomi</a>
+        <a href="/fr" hreflang="fr" lang="fr">Français</a>
+        <a href="/hu" hreflang="hu" lang="hu" aria-current="true">Magyar</a>
+        <a href="/it" hreflang="it" lang="it">Italiano</a>
+        <a href="/ja" hreflang="ja" lang="ja">日本語</a>
+        <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+        <a href="/nb" hreflang="nb" lang="nb">Norsk bokmål</a>
+        <a href="/nl" hreflang="nl" lang="nl">Nederlands</a>
+        <a href="/pl" hreflang="pl" lang="pl">Polski</a>
+        <a href="/pt" hreflang="pt" lang="pt">Português (Portugal)</a>
+        <a href="/pt-br" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        <a href="/ro" hreflang="ro" lang="ro">Română</a>
+        <a href="/ru" hreflang="ru" lang="ru">Русский</a>
+        <a href="/sr" hreflang="sr" lang="sr">Srpski</a>
+        <a href="/sv" hreflang="sv" lang="sv">Svenska</a>
+        <a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
+        <a href="/uk" hreflang="uk" lang="uk">Українська</a>
+        <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+        <a href="/hi" hreflang="hi" lang="hi">हिन्दी</a>
+        <a href="/th" hreflang="th" lang="th">ไทย</a>
+        <a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a>
+        <a href="/ar" hreflang="ar" lang="ar">العربية</a>
+        <a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      </nav>
+      <!-- /i18n:switcher -->
+    </div>
+  </footer>
+
+  <script>window.LOCKMIC_I18N = {"js.menu.close": "Menü bezárása", "js.film.locking": "Zárolás…", "js.film.live.caption": "Mikrofon nyitva · a rendszer hall téged", "js.film.locking.caption": "A Core Audio-némítás bekapcsol", "js.film.muted": "Elnémítva", "js.film.muted.caption": "A rendszernémítás zárolva", "js.film.hint.mid": "Görgess tovább…", "js.film.hint.end": "Rendszerszinten elnémítva", "js.hud.aria.muted": "A lebegő HUD bemutatója: elnémítva. Kattints a némítás feloldásához.", "js.menubar.aria.muted": "A menüsor némítógombjának bemutatója: elnémítva", "js.copy.done": "Másolva", "js.copy.failed": "Sikertelen", "js.rating.one": "{avg} / 5 · {count} amerikai értékelés", "js.rating.other": "{avg} / 5 · {count} amerikai értékelés", "js.rating.none": "Még nincs amerikai értékelés", "js.rating.unavailable": "Az értékelések nem érhetők el", "js.stars.one": "GitHub-csillag", "js.stars.other": "GitHub-csillag", "js.stars.unavailable": "A csillagok száma nem érhető el", "js.menu.open": "Menü megnyitása", "js.film.live": "Élő", "js.film.hint.start": "Görgess a mikrofon lezárásához", "js.hud.muted": "Elnémítva", "js.hud.unmuted": "Nincs elnémítva", "js.hud.aria.unmuted": "A lebegő HUD bemutatója: nincs elnémítva. Kattints a némításhoz.", "js.menubar.aria.unmuted": "A menüsor némítógombjának bemutatója: nincs elnémítva", "js.copy.label": "Másolás"};</script>
+  <script src="/main.js?v=2.0.3-i18n13" defer></script>
+</body>
+
+</html>

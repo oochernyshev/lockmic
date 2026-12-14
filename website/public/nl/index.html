@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LockMic — Systeembrede microfoondemping voor macOS</title>
+  <meta name="description"
+    content="LockMic is een gratis macOS-menubalk-app voor systeembrede microfoondemping. Optioneel lokaal opnemen van je microfoon en wat je hoort — bestanden blijven op je Mac. Werkt in Zoom, Teams, Meet en elke app." />
+  <meta name="keywords"
+    content="LockMic, macOS mic mute, system-wide microphone mute, menu bar mute, local recording, Zoom mute, Teams mute, Meet mute, Core Audio, push to talk, Homebrew, WIXEE.AI" />
+  <meta name="author" content="WIXEE.AI" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="application-name" content="LockMic" />
+  <link rel="canonical" href="https://lockmic.com/nl" />
+  <!-- i18n:alternates -->
+  <link rel="alternate" hreflang="en" href="https://lockmic.com/" />
+  <link rel="alternate" hreflang="cs" href="https://lockmic.com/cs" />
+  <link rel="alternate" hreflang="da" href="https://lockmic.com/da" />
+  <link rel="alternate" hreflang="de" href="https://lockmic.com/de" />
+  <link rel="alternate" hreflang="el" href="https://lockmic.com/el" />
+  <link rel="alternate" hreflang="es" href="https://lockmic.com/es" />
+  <link rel="alternate" hreflang="fi" href="https://lockmic.com/fi" />
+  <link rel="alternate" hreflang="fr" href="https://lockmic.com/fr" />
+  <link rel="alternate" hreflang="hu" href="https://lockmic.com/hu" />
+  <link rel="alternate" hreflang="it" href="https://lockmic.com/it" />
+  <link rel="alternate" hreflang="ja" href="https://lockmic.com/ja" />
+  <link rel="alternate" hreflang="ko" href="https://lockmic.com/ko" />
+  <link rel="alternate" hreflang="nb" href="https://lockmic.com/nb" />
+  <link rel="alternate" hreflang="nl" href="https://lockmic.com/nl" />
+  <link rel="alternate" hreflang="pl" href="https://lockmic.com/pl" />
+  <link rel="alternate" hreflang="pt" href="https://lockmic.com/pt" />
+  <link rel="alternate" hreflang="pt-BR" href="https://lockmic.com/pt-br" />
+  <link rel="alternate" hreflang="ro" href="https://lockmic.com/ro" />
+  <link rel="alternate" hreflang="ru" href="https://lockmic.com/ru" />
+  <link rel="alternate" hreflang="sr" href="https://lockmic.com/sr" />
+  <link rel="alternate" hreflang="sv" href="https://lockmic.com/sv" />
+  <link rel="alternate" hreflang="tr" href="https://lockmic.com/tr" />
+  <link rel="alternate" hreflang="uk" href="https://lockmic.com/uk" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://lockmic.com/zh-hans" />
+  <link rel="alternate" hreflang="hi" href="https://lockmic.com/hi" />
+  <link rel="alternate" hreflang="th" href="https://lockmic.com/th" />
+  <link rel="alternate" hreflang="id" href="https://lockmic.com/id" />
+  <link rel="alternate" hreflang="ar" href="https://lockmic.com/ar" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://lockmic.com/zh-hant" />
+  <link rel="alternate" hreflang="x-default" href="https://lockmic.com/" />
+  <!-- /i18n:alternates -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:site_name" content="LockMic" />
+  <meta property="og:url" content="https://lockmic.com/nl" />
+  <meta property="og:title" content="LockMic — Systeembrede microfoondemping voor macOS" />
+  <meta property="og:description"
+    content="Demp je microfoon op systeemniveau vanuit de menubalk. Optioneel lokaal opnemen blijft op je Mac. Sneltoetsen, HUD, alle ingangen dempen. Gratis en open source van WIXEE.AI." />
+  <meta property="og:image" content="https://lockmic.com/assets/og-v2.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LockMic — systeembrede microfoondemping voor macOS" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LockMic — Systeembrede microfoondemping voor macOS" />
+  <meta name="twitter:description"
+    content="Dempen vanuit de menubalk dat overal werkt. Optioneel lokaal opnemen blijft op je Mac. MIT open source van WIXEE.AI." />
+  <meta name="twitter:image" content="https://lockmic.com/assets/og-v2.png" />
+  <meta name="twitter:image:alt" content="LockMic — systeembrede microfoondemping voor macOS" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://lockmic.com/assets/favicon-32-v2.png" />
+  <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
+  <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
+    window.__lmWipe = function () {
+      var d = document.createElement("div");
+      d.setAttribute("aria-hidden", "true");
+      var bg = "#07080d";
+      d.style.cssText = "position:fixed;left:0;right:0;top:0;height:300vh;z-index:2147483000;pointer-events:none;will-change:transform;" +
+        "background:linear-gradient(180deg,rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 25%," + bg + " 30%," + bg + " 70%,rgba(120,130,255,.22) 75%,rgba(7,8,13,0) 100%)";
+      d.style.transform = "translateY(-300vh)";
+      (document.body || document.documentElement).appendChild(d);
+      return d;
+    };
+    try {
+      if (sessionStorage.getItem("lockmic-lang-wipe")) {
+        sessionStorage.removeItem("lockmic-lang-wipe");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
+          var cover = window.__lmWipe();
+          cover.style.transform = "translateY(-100vh)";
+          var started = false;
+          var out = function () {
+            if (started) return;
+            started = true;
+            cover.animate([{ transform: "translateY(-100vh)" }, { transform: "translateY(100vh)" }],
+              { duration: 650, easing: "cubic-bezier(.2,0,.3,1)", fill: "forwards" }).onfinish = function () { cover.remove(); };
+          };
+          window.addEventListener("load", function () { setTimeout(out, 60); });
+          setTimeout(out, 1500);
+        }
+      }
+    } catch (e) { /* ignore */ }
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n13" />
+  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
+
+  <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("set", { platform: "web", product: "lockmic_website" });
+    gtag("config", "G-0ZRQC93T49", {
+      anonymize_ip: true,
+      send_page_view: true
+    });
+  </script>
+
+  <!-- Structured data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LockMic",
+    "alternateName": "LockMic for macOS",
+    "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
+    "url": "https://lockmic.com/",
+    "image": "https://lockmic.com/assets/og-v2.png",
+    "screenshot": "https://lockmic.com/assets/og-v2.png",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Audio",
+    "operatingSystem": "macOS 14 or later, including macOS 27",
+    "softwareVersion": "2.0.3",
+    "downloadUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
+    "installUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
+    "softwareHelp": "https://github.com/oochernyshev/lockmic",
+    "releaseNotes": "https://github.com/oochernyshev/lockmic/releases/tag/v2.0.3",
+    "license": "https://github.com/oochernyshev/lockmic/blob/main/LICENSE",
+    "codeRepository": "https://github.com/oochernyshev/lockmic",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    },
+    "featureList": [
+      "System-wide microphone mute via Core Audio",
+      "Mute all input devices or default input only",
+      "Re-applies mute when devices change or apps try to unmute",
+      "Menu bar control",
+      "Global hotkeys including push-to-talk and push-to-mute",
+      "On-screen and floating HUD",
+      "Record microphone and system playback to a dated mix stored only on your Mac",
+      "29 languages",
+      "Mac App Store, Homebrew, and DMG install"
+    ],
+    "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
+  }
+  </script>
+
+  <!-- Structured data: WebSite + WebPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "LockMic",
+    "url": "https://lockmic.com/",
+    "description": "Official site for LockMic — system-wide microphone mute for macOS.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "LockMic — System-wide microphone mute for macOS",
+    "url": "https://lockmic.com/",
+    "description": "Download LockMic, a free open-source macOS app for system-wide mic mute from the menu bar.",
+    "isPartOf": { "@type": "WebSite", "url": "https://lockmic.com/" },
+    "about": { "@type": "SoftwareApplication", "name": "LockMic" },
+    "inLanguage": "en"
+  }
+  </script>
+
+  <!-- Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "WIXEE.AI",
+    "url": "https://wixee.ai",
+    "email": "info@wixee.ai",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "email": "info@wixee.ai",
+        "contactType": "sales",
+        "description": "Partnerships, distribution, OEM, and press for LockMic"
+      }
+    ],
+    "sameAs": [
+      "https://github.com/oochernyshev/lockmic"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-i18n="page.1">Ga naar de inhoud</a>
+
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/nl" aria-label="LockMic-startpagina" data-i18n-attrs="aria-label:nav.10">
+        <img src="/assets/logo-v2.png" width="36" height="36" alt="LockMic-logo" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
+        <span class="brand-name">LockMic</span>
+      </a>
+      <nav class="nav-links" aria-label="Hoofdmenu" data-i18n-attrs="aria-label:nav.12">
+        <a href="#features" data-i18n="nav.1">Functies</a>
+        <a href="#how" data-i18n="nav.2">Hoe het werkt</a>
+        <a href="#rate" data-i18n="nav.3">Beoordelingen</a>
+        <a href="#download" data-i18n="nav.4">Downloaden</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer"
+          target="_blank">GitHub</a>
+        <a class="btn btn-primary" href="#download" data-i18n="nav.5">LockMic downloaden</a>
+      </div>
+      <!-- i18n:langmenu -->
+      <details class="lang-menu" id="langMenu">
+        <summary aria-label="Nederlands"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>NL</span></summary>
+        <div class="lang-menu-panel">
+          <a href="/">English</a>
+          <a href="/cs" hreflang="cs" lang="cs">Čeština</a>
+          <a href="/da" hreflang="da" lang="da">Dansk</a>
+          <a href="/de" hreflang="de" lang="de">Deutsch</a>
+          <a href="/el" hreflang="el" lang="el">Ελληνικά</a>
+          <a href="/es" hreflang="es" lang="es">Español</a>
+          <a href="/fi" hreflang="fi" lang="fi">Suomi</a>
+          <a href="/fr" hreflang="fr" lang="fr">Français</a>
+          <a href="/hu" hreflang="hu" lang="hu">Magyar</a>
+          <a href="/it" hreflang="it" lang="it">Italiano</a>
+          <a href="/ja" hreflang="ja" lang="ja">日本語</a>
+          <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+          <a href="/nb" hreflang="nb" lang="nb">Norsk bokmål</a>
+          <a href="/nl" hreflang="nl" lang="nl" aria-current="true">Nederlands</a>
+          <a href="/pl" hreflang="pl" lang="pl">Polski</a>
+          <a href="/pt" hreflang="pt" lang="pt">Português (Portugal)</a>
+          <a href="/pt-br" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+          <a href="/ro" hreflang="ro" lang="ro">Română</a>
+          <a href="/ru" hreflang="ru" lang="ru">Русский</a>
+          <a href="/sr" hreflang="sr" lang="sr">Srpski</a>
+          <a href="/sv" hreflang="sv" lang="sv">Svenska</a>
+          <a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
+          <a href="/uk" hreflang="uk" lang="uk">Українська</a>
+          <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="/hi" hreflang="hi" lang="hi">हिन्दी</a>
+          <a href="/th" hreflang="th" lang="th">ไทย</a>
+          <a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a>
+          <a href="/ar" hreflang="ar" lang="ar">العربية</a>
+          <a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </div>
+      </details>
+      <!-- /i18n:langmenu -->
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer"
+        aria-label="Menu openen" data-i18n-attrs="aria-label:nav.13">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-drawer" id="navDrawer" hidden>
+      <a href="#features" data-i18n="nav.6">Functies</a>
+      <a href="#how" data-i18n="nav.7">Hoe het werkt</a>
+      <a href="#rate" data-i18n="nav.8">Beoordelingen</a>
+      <a href="#download" data-i18n="nav.9">Downloaden</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero copy -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="eyebrow reveal">
+          <span class="pill" data-i18n="top.1">macOS 14–27</span>
+          <a class="pill" href="#v2" data-i18n="top.2">Nieuw · LockMic 2.0 · Synchronisatie in twee richtingen</a>
+          <span class="pill pill-soft" data-i18n="top.3">MIT · Open source</span>
+          <a class="pill pill-soft" href="https://wixee.ai" rel="noopener noreferrer" target="_blank" data-i18n="top.4">door WIXEE.AI</a>
+        </p>
+        <h1 class="hero-title reveal" data-i18n="top.5">Demp je microfoon<br /> <span class="gradient-text">in elke app.</span></h1>
+        <p class="hero-lead reveal" data-i18n="top.6"><strong>LockMic</strong> is een gratis macOS-menubalk-app voor <strong>systeembrede microfoondemping</strong>. Het gebruikt Core Audio — niet de dempknoppen in apps — zodat Zoom, Teams, Meet, FaceTime, browsers en elke andere app een gedempte microfoon zien. Inclusief globale sneltoetsen, HUD op het scherm en optionele zwevende indicator. <strong>Nieuw in 2.0:</strong> synchronisatie van dempen in twee richtingen — demp in LockMic en Meet, Teams en Zoom volgen direct; demp in het gesprek en LockMic volgt jou.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary btn-lg app-store-link"
+            href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="top.7">Download in de Mac App Store</a>
+          <a class="btn btn-secondary btn-lg" href="#features" data-i18n="top.8">Bekijk functies</a>
+        </div>
+        <p class="hero-meta reveal">
+          <span data-i18n="top.9">⌘⇧M om te schakelen</span>
+          <span class="dot"></span>
+          <span data-i18n="top.10">Alle ingangen dempen</span>
+          <span class="dot"></span>
+          <span data-i18n="top.11">Gesprekssync in twee richtingen</span>
+          <span class="dot"></span>
+          <span data-i18n="top.13">Agenda-meldingen</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">29 talen</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Scroll-scrubbed product film: progress = scroll through this tall track -->
+    <section class="scroll-film" id="scrollFilm" aria-label="Scroll om te zien hoe de microfoon wordt gedempt" data-i18n-attrs="aria-label:scrollfilm.6">
+      <div class="scroll-film-track" id="scrollFilmTrack">
+        <div class="scroll-film-sticky">
+          <div class="hero-ambient" aria-hidden="true">
+            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+              <source src="/assets/hero-mic.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="scroll-film-inner">
+            <div class="hero-stage">
+              <div class="stage-glow" aria-hidden="true"></div>
+              <div class="hero-media" id="heroMedia">
+                <video class="hero-video" id="heroVideo" poster="/assets/hero-mic-poster.jpg" width="1280" height="720"
+                  muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
+                  aria-label="Scroll-driven product film: microphone goes from live to muted as you scroll">
+                  <source src="/assets/hero-mic.mp4" type="video/mp4" />
+                </video>
+
+                <!-- Hint lives on the film so it stays visible on mobile sticky/fullscreen -->
+                <div class="scroll-film-top" aria-hidden="true">
+                  <span class="scroll-film-hint" id="scrollFilmHint" data-i18n="scrollfilm.1">Scroll om de microfoon te vergrendelen</span>
+                </div>
+
+                <div class="scroll-film-chrome" aria-hidden="true">
+                  <div class="scroll-film-state" id="scrollFilmState">
+                    <span class="scroll-film-dot" id="scrollFilmDot"></span>
+                    <span id="scrollFilmStateLabel" data-i18n="scrollfilm.2">Live</span>
+                  </div>
+                  <div class="scroll-film-bar">
+                    <div class="scroll-film-bar-fill" id="scrollFilmBar"></div>
+                  </div>
+                </div>
+
+                <!-- Compact interactive demo -->
+                <div class="hero-demo">
+                  <button type="button" class="mb-mic hero-demo-menubar" id="hudDemoMenubar"
+                    title="LockMic — klik om te dempen of weer in te schakelen" aria-label="Demo van de dempknop in de menubalk: niet gedempt" data-i18n-attrs="aria-label:scrollfilm.7,title:scrollfilm.8">
+                    <svg class="mb-mic-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Z" stroke="currentColor"
+                        stroke-width="1.8" />
+                      <path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" />
+                      <path class="mb-mic-slash" d="M5 5l14 14" stroke="#f97316" stroke-width="2"
+                        stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="hud-card hero-demo-hud" id="hudDemo" aria-pressed="false"
+                    aria-label="Demo van de zwevende HUD: niet gedempt. Klik om te dempen." data-i18n-attrs="aria-label:scrollfilm.9">
+                    <span class="hud-icon" id="hudDemoIcon" aria-hidden="true"></span>
+                    <span class="hud-label" id="hudDemoLabel" data-i18n="scrollfilm.3">Niet gedempt</span>
+                    <span class="hud-hint" data-i18n="scrollfilm.4">Klik om te schakelen</span>
+                  </button>
+                </div>
+              </div>
+              <p class="hud-demo-caption" id="scrollFilmCaption" data-i18n="scrollfilm.5">Scroll of tik op de HUD · live → gedempt</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social proof strip -->
+    <section class="strip" aria-label="Hoogtepunten" data-i18n-attrs="aria-label:main.13">
+      <div class="strip-inner">
+        <div class="strip-item reveal"><strong data-i18n="main.1">Op systeemniveau</strong><span data-i18n="main.2">Core Audio, geen app-knoppen</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.3">Sync in twee richtingen</strong><span data-i18n="main.4">Zoom · Teams · Meet volgen jouw demping</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.5">Alleen lokaal</strong><span data-i18n="main.6">Opnamen blijven op je Mac</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.7">Altijd gratis</strong><span data-i18n="main.8">MIT open source</span></div>
+      </div>
+    </section>
+
+    <!-- 2.0 announcement -->
+    <section class="section v2" id="v2" aria-labelledby="v2-heading">
+      <div class="v2-glow" aria-hidden="true"></div>
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="pill" data-i18n="v2.1">Maak kennis met LockMic 2.0</span></p>
+        <h2 id="v2-heading" data-i18n="v2.2">Eén demping. <span class="gradient-text">Overal. In perfecte harmonie.</span></h2>
+        <p class="section-lead" data-i18n="v2.3">De meest ambitieuze release uit de geschiedenis van LockMic is er. Je menubalk en je gesprek zijn geen twee aparte werelden meer — ze vormen één naadloze, <strong>bidirectionele</strong> demping. Raak hem overal aan en alles reageert in een oogwenk.</p>
+      </div>
+      <figure class="v2-shot reveal">
+        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+          alt="LockMic-voorkeuren, tabblad Sync: toegang via Toegankelijkheid verleend, schakelaars voor webgesprekken, de Teams-app en de Zoom-app, met live status voor elk"  data-i18n-attrs="alt:v2.14"/>
+        <figcaption data-i18n="v2.4">Voorkeuren → Sync: één schakelaar per integratie, live status voor elk gesprek.</figcaption>
+      </figure>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.5">In twee richtingen, in realtime <span class="feature-new">Nieuw in 2.0</span></h3>
+          <p data-i18n="v2.6">Demp in LockMic — en Google Meet, Microsoft Teams en Zoom dempen binnen een seconde mee. Demp in het gesprek — en LockMic volgt direct: systeemdemping, volume, HUD en menubalkicoon blijven gelijk.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.7">Meet, Teams &amp; Zoom — apps en browsers</h3>
+          <p data-i18n="v2.8">De desktop-apps van Teams en Zoom, plus alle drie in Safari en Chrome. Elk actief gesprek blijft gelijkgeschakeld, ook als er meerdere tegelijk openstaan.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.9">Nooit meer nadenken over welke dempknop je moet indrukken</h3>
+          <p data-i18n="v2.10">Gebruik de dempknop waar je hand ook is — in het gesprek, in de Teams- of Zoom-app, in een browsertabblad of in LockMic. Alles blijft gelijk, dus je weet altijd dat je echt gedempt bent.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.11">Privé door ontwerp</h3>
+          <p data-i18n="v2.12">Het werkt via Toegankelijkheid in macOS: LockMic zoekt alleen de dempknop van elk gesprek en leest of bewaart verder niets. Drie onafhankelijke schakelaars, standaard aan en uit wanneer je wilt. macOS vraagt één keer om toestemming voor Toegankelijkheid, de eerste keer dat de sync start.</p>
+        </article>
+      </div>
+      <p class="v2-cta reveal"><a class="btn btn-primary btn-lg" href="#download" data-i18n="v2.13">LockMic 2.0 downloaden</a></p>
+    </section>
+
+    <!-- What is -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="about.1">Wat is LockMic?</p>
+        <h2 id="about-heading" data-i18n="about.2">Een systeembrede microfoondemping voor macOS.</h2>
+        <p class="section-lead" data-i18n="about.3">LockMic draait in de menubalk en dempt je microfoonhardware (of alle ingangen) via Core Audio. Anders dan het dempen in Zoom of Meet — dat alleen die app raakt — blokkeert LockMic de opname voor alles op je Mac. Ideaal voor gesprekken, streaming en privacy wanneer je één betrouwbare demping nodig hebt.</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="features.1">Functies</p>
+        <h2 data-i18n="features.2">Gebouwd voor gesprekken die je niet mag missen.</h2>
+        <p class="section-lead" data-i18n="features.3">Alles wat je nodig hebt om de microfoon te bedienen zonder in de verkeerde app naar de juiste dempknop te zoeken.</p>
+      </div>
+      <div class="feature-grid">
+        <!-- Icons: 24×24 monoline set, stroke 2, round caps — SF Symbols weight -->
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <circle cx="12" cy="12" r="3.2" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.4">Lokaal opnemen</h3>
+          <p data-i18n="features.5">Neem optioneel je standaardmicrofoon en wat je hoort op. LockMic schrijft een gedateerde mix op je Mac — er wordt niets geüpload en dempen blijft werken tijdens het opnemen. De opname kan vanzelf stoppen na 30 seconden, 1 of 2 minuten stilte.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M19 11a7 7 0 0 1-14 0M12 18v3M9 21h6" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path class="feature-icon-accent" d="m4 4 16 16" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.6">Alle ingangen dempen</h3>
+          <p data-i18n="features.7">Standaard dempt LockMic elk bedienbaar invoerapparaat — ideaal wanneer Zoom en Meet het oneens zijn over welke microfoon “de” microfoon is. Kies hoe er gedempt wordt: systeemdemping, ingangsvolume op 0 (zodat apps nooit de waarschuwing ‘gedempt door het systeem’ tonen), of beide.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.8">Globale sneltoetsen</h3>
+          <p data-i18n="features.9">Schakel met ⌘⇧M (en optioneel ⌘F5). Voeg alleen dempen, alleen dempen opheffen, push-to-talk, push-to-mute en push-to-flip toe. Met waarschuwingen bij conflicten.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="3" width="16" height="18" rx="4" stroke="currentColor" stroke-width="2" />
+              <path d="M12 7a2 2 0 0 0-2 2v3a2 2 0 0 0 4 0V9a2 2 0 0 0-2-2Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9 13a3 3 0 0 0 6 0M12 16v1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.10">HUD op het scherm</h3>
+          <p data-i18n="features.11">Korte melding bij dempen en dempen opheffen. Optionele zwevende indicator op elk scherm — sleep om te verplaatsen, klik om te schakelen, klik met rechts om te verbergen.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="6" rx="2" stroke="currentColor" stroke-width="2" />
+              <circle cx="7" cy="7" r="1" fill="currentColor" />
+              <circle cx="10.5" cy="7" r="1" fill="currentColor" opacity="0.5" />
+              <path d="M16 5.6a1.2 1.2 0 0 1 1.2 1.2v0.8a1.2 1.2 0 0 1-2.4 0v-0.8A1.2 1.2 0 0 1 16 5.6Z"
+                stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <path d="M14.6 8.2a2.2 2.2 0 0 0 2.8 0" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" />
+              <path d="M6 14h12M6 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.12">Bediening via de menubalk</h3>
+          <p data-i18n="features.13">Klik op het symbool om te schakelen. Klik met rechts voor status, dempbereik, zwevende HUD per scherm en Voorkeuren. Kies de stijl van het symbool: rood/groen, monochroom, rood vak of ON / OFF-tekst.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M3 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M16 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 14a9 9 0 0 1 18 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.14">Blijft gedempt</h3>
+          <p data-i18n="features.15">Nieuwe microfoons en headsets die je later aansluit worden ook gedempt. Probeert een app zonder gesprekssync de ingang weer in te schakelen, dan past LockMic de demping opnieuw toe. Bij Meet, Teams en Zoom bepaal jij wie de leiding heeft: demp in het gesprek of in LockMic, en de ander volgt.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="feature-icon-accent" d="M12 13v3l2 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.18">Agenda-meldingen</h3>
+          <p data-i18n="features.19">Optionele aftelling vóór je vergaderingen. Twee minuten voor een agenda-afspraak verschijnt er een zwevende kaart met live aftelling, snooze en een waarschuwingsgeluid dat steeds moeilijker te missen is naarmate de start nadert. LockMic leest titels en tijden van afspraken uit de agenda’s op je Mac. Er wordt niets geüpload.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.16">29 talen</h3>
+          <p data-i18n="features.17">Volgt automatisch je macOS-taal — Engels, Duits, Frans, Spaans, Japans, Chinees, Koreaans en nog veel meer.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" id="how">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="how.1">Hoe het werkt</p>
+        <h2 data-i18n="how.2">Drie stappen. Geen gedoe.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">01</span>
+          <div>
+            <h3 data-i18n="how.3">Installeren</h3>
+            <p data-i18n="how.4">Homebrew-cask of sleep uit de dmg naar Programma’s. macOS 14 of nieuwer, volledig compatibel met macOS 27.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">02</span>
+          <div>
+            <h3 data-i18n="how.5">Eén keer akkoord</h3>
+            <p data-i18n="how.6">Gebruiksanalyses staan uit totdat je akkoord gaat. Akkoord gaan is nodig om de microfoonbediening en opnemen te gebruiken.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">03</span>
+          <div>
+            <h3 data-i18n="how.7">Overal dempen</h3>
+            <p data-i18n="how.8">Menubalk, ⌘⇧M of de zwevende HUD. Je microfoon blijft onder controle in elke gespreks-app.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Hotkeys -->
+    <section class="section" id="hotkeys">
+      <div class="hotkeys-layout">
+        <div class="section-head left reveal">
+          <p class="eyebrow" data-i18n="hotkeys.1">Toetsenbord</p>
+          <h2 data-i18n="hotkeys.2">Sneltoetsen die niet in de weg zitten.</h2>
+          <p class="section-lead" data-i18n="hotkeys.3">Standaardwaarden die je kunt wijzigen in Voorkeuren → Toetsenbord. Tijdelijke sneltoetsen herstellen de status zodra je loslaat.</p>
+        </div>
+        <div class="keys-panel reveal">
+          <div class="key-row"><span data-i18n="hotkeys.4">Dempen aan/uit</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.5">Ook aan/uit</span><kbd>⌘</kbd><kbd>F5</kbd></div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.6">Push-to-talk</span><kbd>⇧</kbd><kbd data-i18n="hotkeys.7">Spatiebalk</kbd><em data-i18n="hotkeys.8">standaard uit</em>
+          </div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.9">Push-to-mute</span><kbd>⇧</kbd><kbd>⌥</kbd><kbd data-i18n="hotkeys.10">Spatiebalk</kbd><em data-i18n="hotkeys.11">standaard uit</em></div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.12">Push-to-flip</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">Spatiebalk</kbd><em data-i18n="hotkeys.14">standaard uit</em>
+          </div>
+        </div>
+          <div class="key-row"><span data-i18n="hotkeys.15">Opname starten</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.16">Opname stoppen</span><kbd>⌥</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.17">Vergaderkaart sluiten</span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section section-download" id="download">
+      <div class="download-card reveal">
+        <img src="/assets/icon-512-v2.png" width="88" height="88" alt="LockMic-appicoon" class="download-icon"  data-i18n-attrs="alt:download.12"/>
+        <h2 data-i18n="download.1">LockMic downloaden</h2>
+        <p data-i18n="download.2">Gratis in de Mac App Store.</p>
+        <div class="download-actions">
+          <a class="btn btn-primary btn-lg app-store-link" id="downloadAppStore"
+            href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="download.3">Download in de Mac App Store</a>
+        </div>
+        <p class="download-note" data-i18n="download.4">Eén klik, installeren en openen. Updates gaan automatisch.</p>
+        <p class="download-req" data-i18n="download.5">Volledig compatibel met macOS 27. Vereist macOS 14 of nieuwer.</p>
+
+        <details class="alternative-installs">
+          <summary data-i18n="download.6">Andere installatieopties</summary>
+          <div class="alternative-installs-body">
+            <a class="btn btn-secondary" id="downloadDmg"
+              href="https://github.com/oochernyshev/lockmic/releases/download/v2.0.3/LockMic-2.0.3.dmg"
+              download="LockMic-2.0.3.dmg" data-i18n="download.7">Dmg downloaden</a>
+            <a class="source-link" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer"
+              target="_blank" data-i18n="download.8">Bekijk de broncode op GitHub</a>
+            <div class="code-block" role="region" aria-label="Alternatief met Homebrew" data-i18n-attrs="aria-label:download.13">
+              <div class="code-header">
+                <span>Homebrew</span>
+                <button type="button" class="copy-btn"
+                  data-copy="brew tap oochernyshev/lockmic https://github.com/oochernyshev/lockmic && brew trust --cask oochernyshev/lockmic/lockmic && brew update && { brew reinstall --cask --yes lockmic || brew install --cask lockmic; } && open /Applications/LockMic.app"
+                  aria-label="Homebrew-opdracht kopiëren" data-i18n-attrs="aria-label:download.14" data-i18n="download.9">Kopiëren</button>
+              </div>
+              <pre><code>brew tap oochernyshev/lockmic https://github.com/oochernyshev/lockmic
+brew trust --cask oochernyshev/lockmic/lockmic
+brew update
+brew reinstall --cask --yes lockmic || brew install --cask lockmic
+open /Applications/LockMic.app</code></pre>
+              <p class="code-note" data-i18n="download.10">Verwijderen: <code>brew uninstall --cask lockmic</code>.</p>
+            </div>
+            <p class="alternative-note" data-i18n="download.11">Voor een dmg-installatie open je de download en sleep je LockMic naar Programma’s.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 data-i18n="faq.1">Snelle antwoorden</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.2">Wat is LockMic?</summary>
+          <p data-i18n="faq.3">LockMic is een gratis, open-source macOS-menubalk-app die je microfoon op systeemniveau dempt via Core Audio. Het werkt in Zoom, Microsoft Teams, Google Meet, FaceTime, browsers en elke andere app — niet alleen via de dempknop van één app.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.4">Wat is het verschil met de dempknop van Zoom?</summary>
+          <p data-i18n="faq.5">App-demping maakt alleen die app stil. LockMic dempt het invoerapparaat in Core Audio, zodat elke app een gedempte microfoon ziet — ook apps zonder goede dempknop.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.6">Werkt het met virtuele microfoons?</summary>
+          <p data-i18n="faq.7">Virtuele microfoons verschijnen in de lijst, maar LockMic dempt ze niet, zodat virtuele mixers en kabels blijven werken zoals verwacht.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.8">Welke gegevens worden verzonden?</summary>
+          <p data-i18n="faq.9">LockMic verzendt pas gebruiksanalyses nadat je akkoord bent gegaan. Gebeurtenissen kunnen de app- en macOS-versies bevatten, een installatie-ID en acties zoals dempen of een opname starten. LockMic verzendt geen microfoonaudio en geen opnamebestanden. Akkoord gaan is nodig om de microfoonbediening en opnemen te gebruiken. Je kunt delen uitzetten in de instellingen van LockMic, waardoor die functies ook worden uitgeschakeld. Deze website gebruikt Google Analytics voor paginaweergaven en downloadklikken.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.10">Hoe werkt gesprekssync?</summary>
+          <p data-i18n="faq.11">LockMic gebruikt Toegankelijkheid in macOS om de dempknop in je gesprek te vinden en in te drukken wanneer je in LockMic dempt — en om te merken wanneer je in het gesprek dempt. Het werkt met de Teams- en Zoom-apps en met Meet, Teams en Zoom in Safari en Chrome. Elke integratie heeft een eigen schakelaar in Voorkeuren → Sync. macOS vraagt één keer om toestemming voor Toegankelijkheid.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.12">Heb ik een browserextensie nodig?</summary>
+          <p data-i18n="faq.13">Nee. Gesprekssync heeft in Safari of Chrome geen extensie, plug-in of add-on nodig — alleen de toestemming voor Toegankelijkheid voor LockMic.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.14">Kan LockMic audio opnemen?</summary>
+          <p data-i18n="faq.15">Ja — optioneel, vanaf 1.4. <strong>Opname starten</strong> in de menubalk legt je standaardmicrofoon en de systeemweergave vast en schrijft een gedateerde mix op je Mac (standaard in <code>Movies/LockMic</code>). Opnamen blijven op je schijf. LockMic uploadt ze niet. macOS vraagt eerst om toegang tot microfoon en systeemaudio.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.16">Is het gratis?</summary>
+          <p data-i18n="faq.17">Ja. LockMic is open source onder de MIT-licentie, van WIXEE.AI. Later kunnen er optionele betaalde Pro-modules komen; de kern blijft open.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.18">Hoe installeer ik LockMic?</summary>
+          <p data-i18n="faq.19">Haal LockMic uit de <a href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank">Mac App Store</a>, klik op <strong>Download</strong> en daarna op <strong>Installeer</strong>. Installeren via Homebrew en dmg kan ook, zie <a href="#download">Downloaden</a>. Vereist macOS 14 of nieuwer, volledig compatibel met macOS 27.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.20">Hoe update ik naar de nieuwste versie?</summary>
+          <p data-i18n="faq.21"><strong>Mac App Store:</strong> updates gaan automatisch, of open de App Store en kies Updates. <strong>Homebrew:</strong> voer dezelfde opdrachten uit als bij het installeren (zie <a href="#download">Downloaden</a>). <strong>Dmg:</strong> download de nieuwste dmg, vervang de app in Programma’s en open hem.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.22">Ik heb LockMic.app verwijderd. Hoe installeer ik hem opnieuw?</summary>
+          <p data-i18n="faq.23"><strong>Mac App Store:</strong> open de pagina van LockMic en klik op de iCloud-downloadknop. <strong>Homebrew:</strong> voer de opdrachten onder <a href="#download">Downloaden</a> opnieuw uit — <code>reinstall</code> zet de app terug. Volledig verwijderen: <code>brew uninstall --cask lockmic</code>. Met de dmg download je het bestand opnieuw en sleep je LockMic terug naar Programma’s.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.24">Partnerschappen, distributie of pers?</summary>
+          <p data-i18n="faq.25">Bereik WIXEE.AI via <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a> — voor distributie, OEM, sponsoring of media. Vermeld LockMic in het onderwerp zodat we je bericht snel kunnen doorsturen.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Community feedback -->
+    <section class="section" id="rate" aria-labelledby="rate-heading">
+      <div class="rate-card reveal">
+        <p class="eyebrow" data-i18n="rate.1">Community</p>
+        <h2 id="rate-heading" data-i18n="rate.2">Deel je ervaring</h2>
+        <p class="section-lead rate-lead" data-i18n="rate.3">Jouw feedback helpt LockMic beter te maken.</p>
+        <div class="rate-actions">
+          <div class="review-source">
+            <h3 data-i18n="rate.4">Mac App Store</h3>
+            <p id="appStoreRating" aria-live="polite" data-i18n="rate.5">Amerikaanse beoordelingen laden…</p>
+            <a class="btn btn-primary" href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="rate.6">Een review lezen of schrijven</a>
+          </div>
+          <div class="review-source">
+            <h3>GitHub</h3>
+            <p class="github-star-display" aria-live="polite"><span class="github-star-icon" aria-hidden="true">★</span><span><strong id="githubStars">—</strong><span class="github-star-caption" id="githubStarsLabel" data-i18n="rate.7">GitHub-sterren laden</span></span></p>
+            <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank" data-i18n="rate.8">Bekijk op GitHub</a>
+          </div>
+          <div class="review-source">
+            <h3>Product Hunt</h3>
+            <p data-i18n="rate.9">Bekijk feedback van de community</p>
+            <a class="btn btn-ghost" href="https://www.producthunt.com/products/lockmic" rel="noopener noreferrer" target="_blank" data-i18n="rate.10">Bekijk op Product Hunt</a>
+          </div>
+        </div>
+        <div class="press-mentions" aria-label="LockMic around the web">
+          <div class="press-masthead"><span>Community edition</span><p class="press-heading">The LockMic Review</p><span>From the web</span></div>
+          <p class="press-deck">From reviews and app directories</p>
+          <div class="press-columns">
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Après plusieurs essais, il me semble bien que LockMic est un bon choix.”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/flash-du-samedi-8-aout-2026/" rel="noopener noreferrer" target="_blank">Read the review in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">OpenMacApps</span>
+            <p>“Menu bar tool that mutes all microphones with a global hotkey, push-to-talk shortcuts and an on-screen indicator.”</p>
+            <cite><a href="https://openmacapps.com/apps/lockmic/" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac App Index</span>
+            <p>“macOS menu bar app for muting microphone inputs across the system using Core Audio.”</p>
+            <cite><a href="https://macappindex.com/apps/lockmic" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Gérez au mieux les microphones sur votre Mac”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/trouvailles-en-vrac/" rel="noopener noreferrer" target="_blank">Read the article in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac Utils · France</span>
+            <p lang="fr">“Contrôle global du microphone via la barre de menu”</p>
+            <cite><a href="https://mac-utils.com/lockmic-q/" rel="noopener noreferrer" target="_blank">Read the listing in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">AlternativeTo</span>
+            <p>Explore LockMic and related applications.</p>
+            <cite><a href="https://alternativeto.net/software/lockmic/about/" rel="noopener noreferrer" target="_blank">View the listing ↗</a></cite>
+          </blockquote>
+          </div>
+          <p class="press-developer">From the developer: <a href="https://dev.to/oleg_chernyshev_6c214cc1d/muting-the-mic-for-every-app-on-macos-with-core-audio-570k" rel="noopener noreferrer" target="_blank">DEV Community article</a> · <a href="https://www.reddit.com/r/appledevelopers/comments/1vtdl46/macos_still_has_no_global_mic_mute_i_built_one_at/" rel="noopener noreferrer" target="_blank">Reddit discussion</a></p>
+        </div>
+        <div class="press-badges" aria-label="Featured on">
+          <a class="press-badge" href="https://macappindex.com/apps/lockmic?ref=badge" target="_blank"
+            rel="noopener noreferrer" title="LockMic on Mac App Index">
+            <img src="https://macappindex.com/apps/lockmic/badge.svg?theme=light&amp;height=56"
+              alt="LockMic on Mac App Index" width="224" height="56" />
+          </a>
+          <a class="press-badge press-badge-launchstag" href="https://launchstag.com/p/lockmic" target="_blank"
+            rel="noopener">
+            <img src="https://launchstag.com/badge-light.svg" alt="Featured on Launchstag" width="198" height="62" />
+          </a>
+          <a class="press-badge" href="https://macbase.app/apps/lockmic?ref=badge" target="_blank" rel="noopener">
+            <img src="https://macbase.app/badge/featured-on-macbase-dark.svg"
+              alt="LockMic is featured on MacBase" width="240" height="72" />
+          </a>
+          <a class="press-badge press-badge-useful"
+            href="https://theusefulmedia.com/apps/app/lockmic/?utm_source=badge&utm_content=lockmic" target="_blank"
+            rel="noopener">
+            <img src="https://theusefulmedia.com/apps/api/badge/lockmic.svg" alt="Listed on The Useful Apps" width="210" height="56" />
+          </a>
+          <a class="press-badge press-badge-macapp-directory"
+            href="https://macapp.directory/apps/lockmic?ref=badge" target="_blank" rel="noopener">
+            <img src="https://macapp.directory/badge/listed-light.svg" alt="Listed on macapp.directory" width="208" height="54" />
+          </a>
+        </div>
+        <p class="rate-note" data-i18n="rate.11">Heb je een suggestie of een probleem? <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer" target="_blank">Stuur feedback via GitHub</a></p>
+      </div>
+    </section>
+
+    <!-- CTA footer band -->
+    <section class="cta-band">
+      <div class="cta-inner reveal">
+        <h2 data-i18n="main.9">Houd de microfoon onder controle.</h2>
+        <p data-i18n="main.10">Eén menubalksymbool. Elke app. Altijd gratis.</p>
+        <a class="btn btn-primary btn-lg app-store-link"
+          href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="main.11">Download in de Mac App Store</a>
+        <p class="cta-partners" data-i18n="main.12">Partnerschappen &amp; pers — <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-v2.png" width="28" height="28" alt="LockMic-logo"  data-i18n-attrs="alt:footer.9"/>
+        <div>
+          <strong>LockMic</strong>
+          <p data-i18n="footer.1">Systeembrede microfoondemping voor macOS</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/nl" data-i18n="footer.2">Home</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.3">Feedback</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=bug.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.4">Een bug melden</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feature.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.5">Een functie aanvragen</a>
+        <a href="mailto:info@wixee.ai?subject=LockMic%20partnership" data-i18n="footer.6">Partnerschappen</a>
+        <a href="/privacy.html" data-i18n="footer.7">Privacy</a>
+        <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="https://wixee.ai" rel="noopener noreferrer" target="_blank">WIXEE.AI</a>
+        <a href="https://github.com/oochernyshev/lockmic/blob/main/LICENSE" rel="noopener noreferrer"
+          target="_blank">MIT License</a>
+      </div>
+      <p class="footer-copy" data-i18n="footer.8">© 2026 WIXEE.AI · LockMic is open source onder de MIT-licentie. · <a href="https://lockmic.com/">lockmic.com</a> · Partnerschappen: <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a></p>
+      <!-- i18n:switcher -->
+      <nav class="lang-switcher" aria-label="Language">
+        <a href="/">English</a>
+        <a href="/cs" hreflang="cs" lang="cs">Čeština</a>
+        <a href="/da" hreflang="da" lang="da">Dansk</a>
+        <a href="/de" hreflang="de" lang="de">Deutsch</a>
+        <a href="/el" hreflang="el" lang="el">Ελληνικά</a>
+        <a href="/es" hreflang="es" lang="es">Español</a>
+        <a href="/fi" hreflang="fi" lang="fi">Suomi</a>
+        <a href="/fr" hreflang="fr" lang="fr">Français</a>
+        <a href="/hu" hreflang="hu" lang="hu">Magyar</a>
+        <a href="/it" hreflang="it" lang="it">Italiano</a>
+        <a href="/ja" hreflang="ja" lang="ja">日本語</a>
+        <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+        <a href="/nb" hreflang="nb" lang="nb">Norsk bokmål</a>
+        <a href="/nl" hreflang="nl" lang="nl" aria-current="true">Nederlands</a>
+        <a href="/pl" hreflang="pl" lang="pl">Polski</a>
+        <a href="/pt" hreflang="pt" lang="pt">Português (Portugal)</a>
+        <a href="/pt-br" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        <a href="/ro" hreflang="ro" lang="ro">Română</a>
+        <a href="/ru" hreflang="ru" lang="ru">Русский</a>
+        <a href="/sr" hreflang="sr" lang="sr">Srpski</a>
+        <a href="/sv" hreflang="sv" lang="sv">Svenska</a>
+        <a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
+        <a href="/uk" hreflang="uk" lang="uk">Українська</a>
+        <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+        <a href="/hi" hreflang="hi" lang="hi">हिन्दी</a>
+        <a href="/th" hreflang="th" lang="th">ไทย</a>
+        <a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a>
+        <a href="/ar" hreflang="ar" lang="ar">العربية</a>
+        <a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      </nav>
+      <!-- /i18n:switcher -->
+    </div>
+  </footer>
+
+  <script>window.LOCKMIC_I18N = {"js.menu.close": "Menu sluiten", "js.film.locking": "Vergrendelen…", "js.film.live.caption": "Microfoon open · het systeem hoort je", "js.film.locking.caption": "Core Audio-demping wordt geactiveerd", "js.film.muted": "Gedempt", "js.film.muted.caption": "Systeembrede demping vergrendeld", "js.film.hint.mid": "Blijf scrollen…", "js.film.hint.end": "Systeembreed gedempt", "js.hud.aria.muted": "Demo van de zwevende HUD: gedempt. Klik om dempen op te heffen.", "js.menubar.aria.muted": "Demo van de dempknop in de menubalk: gedempt", "js.copy.done": "Gekopieerd", "js.copy.failed": "Mislukt", "js.rating.one": "{avg} / 5 · {count} Amerikaanse beoordeling", "js.rating.other": "{avg} / 5 · {count} Amerikaanse beoordelingen", "js.rating.none": "Nog geen Amerikaanse beoordelingen", "js.rating.unavailable": "Beoordelingen niet beschikbaar", "js.stars.one": "GitHub-ster", "js.stars.other": "GitHub-sterren", "js.stars.unavailable": "Aantal sterren niet beschikbaar", "js.menu.open": "Menu openen", "js.film.live": "Live", "js.film.hint.start": "Scroll om de microfoon te vergrendelen", "js.hud.muted": "Gedempt", "js.hud.unmuted": "Niet gedempt", "js.hud.aria.unmuted": "Demo van de zwevende HUD: niet gedempt. Klik om te dempen.", "js.menubar.aria.unmuted": "Demo van de dempknop in de menubalk: niet gedempt", "js.copy.label": "Kopiëren"};</script>
+  <script src="/main.js?v=2.0.3-i18n13" defer></script>
+</body>
+
+</html>

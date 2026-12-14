@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LockMic – Koko järjestelmän mikrofonin mykistys macOS:lle</title>
+  <meta name="description"
+    content="LockMic on ilmainen macOS-valikkopalkin sovellus, joka mykistää mikrofonin koko järjestelmässä. Valinnainen paikallinen tallennus mikrofonistasi ja siitä, mitä kuulet – tiedostot pysyvät Macillasi. Toimii Zoomissa, Teamsissa, Meetissä ja kaikissa sovelluksissa." />
+  <meta name="keywords"
+    content="LockMic, macOS mic mute, system-wide microphone mute, menu bar mute, local recording, Zoom mute, Teams mute, Meet mute, Core Audio, push to talk, Homebrew, WIXEE.AI" />
+  <meta name="author" content="WIXEE.AI" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="application-name" content="LockMic" />
+  <link rel="canonical" href="https://lockmic.com/fi" />
+  <!-- i18n:alternates -->
+  <link rel="alternate" hreflang="en" href="https://lockmic.com/" />
+  <link rel="alternate" hreflang="cs" href="https://lockmic.com/cs" />
+  <link rel="alternate" hreflang="da" href="https://lockmic.com/da" />
+  <link rel="alternate" hreflang="de" href="https://lockmic.com/de" />
+  <link rel="alternate" hreflang="el" href="https://lockmic.com/el" />
+  <link rel="alternate" hreflang="es" href="https://lockmic.com/es" />
+  <link rel="alternate" hreflang="fi" href="https://lockmic.com/fi" />
+  <link rel="alternate" hreflang="fr" href="https://lockmic.com/fr" />
+  <link rel="alternate" hreflang="hu" href="https://lockmic.com/hu" />
+  <link rel="alternate" hreflang="it" href="https://lockmic.com/it" />
+  <link rel="alternate" hreflang="ja" href="https://lockmic.com/ja" />
+  <link rel="alternate" hreflang="ko" href="https://lockmic.com/ko" />
+  <link rel="alternate" hreflang="nb" href="https://lockmic.com/nb" />
+  <link rel="alternate" hreflang="nl" href="https://lockmic.com/nl" />
+  <link rel="alternate" hreflang="pl" href="https://lockmic.com/pl" />
+  <link rel="alternate" hreflang="pt" href="https://lockmic.com/pt" />
+  <link rel="alternate" hreflang="pt-BR" href="https://lockmic.com/pt-br" />
+  <link rel="alternate" hreflang="ro" href="https://lockmic.com/ro" />
+  <link rel="alternate" hreflang="ru" href="https://lockmic.com/ru" />
+  <link rel="alternate" hreflang="sr" href="https://lockmic.com/sr" />
+  <link rel="alternate" hreflang="sv" href="https://lockmic.com/sv" />
+  <link rel="alternate" hreflang="tr" href="https://lockmic.com/tr" />
+  <link rel="alternate" hreflang="uk" href="https://lockmic.com/uk" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://lockmic.com/zh-hans" />
+  <link rel="alternate" hreflang="hi" href="https://lockmic.com/hi" />
+  <link rel="alternate" hreflang="th" href="https://lockmic.com/th" />
+  <link rel="alternate" hreflang="id" href="https://lockmic.com/id" />
+  <link rel="alternate" hreflang="ar" href="https://lockmic.com/ar" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://lockmic.com/zh-hant" />
+  <link rel="alternate" hreflang="x-default" href="https://lockmic.com/" />
+  <!-- /i18n:alternates -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fi_FI" />
+  <meta property="og:site_name" content="LockMic" />
+  <meta property="og:url" content="https://lockmic.com/fi" />
+  <meta property="og:title" content="LockMic – Koko järjestelmän mikrofonin mykistys macOS:lle" />
+  <meta property="og:description"
+    content="Mykistä mikrofoni järjestelmätasolla valikkopalkista. Valinnainen paikallinen tallennus pysyy Macillasi. Pikanäppäimet, HUD, kaikkien tulojen mykistys. Ilmainen ja avoimen lähdekoodin, tekijä WIXEE.AI." />
+  <meta property="og:image" content="https://lockmic.com/assets/og-v2.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LockMic – koko järjestelmän mikrofonin mykistys macOS:lle" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LockMic – Koko järjestelmän mikrofonin mykistys macOS:lle" />
+  <meta name="twitter:description"
+    content="Valikkopalkin mykistys, joka toimii kaikkialla. Valinnainen paikallinen tallennus pysyy Macillasi. MIT-avoin lähdekoodi, tekijä WIXEE.AI." />
+  <meta name="twitter:image" content="https://lockmic.com/assets/og-v2.png" />
+  <meta name="twitter:image:alt" content="LockMic – koko järjestelmän mikrofonin mykistys macOS:lle" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://lockmic.com/assets/favicon-32-v2.png" />
+  <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
+  <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
+    window.__lmWipe = function () {
+      var d = document.createElement("div");
+      d.setAttribute("aria-hidden", "true");
+      var bg = "#07080d";
+      d.style.cssText = "position:fixed;left:0;right:0;top:0;height:300vh;z-index:2147483000;pointer-events:none;will-change:transform;" +
+        "background:linear-gradient(180deg,rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 25%," + bg + " 30%," + bg + " 70%,rgba(120,130,255,.22) 75%,rgba(7,8,13,0) 100%)";
+      d.style.transform = "translateY(-300vh)";
+      (document.body || document.documentElement).appendChild(d);
+      return d;
+    };
+    try {
+      if (sessionStorage.getItem("lockmic-lang-wipe")) {
+        sessionStorage.removeItem("lockmic-lang-wipe");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
+          var cover = window.__lmWipe();
+          cover.style.transform = "translateY(-100vh)";
+          var started = false;
+          var out = function () {
+            if (started) return;
+            started = true;
+            cover.animate([{ transform: "translateY(-100vh)" }, { transform: "translateY(100vh)" }],
+              { duration: 650, easing: "cubic-bezier(.2,0,.3,1)", fill: "forwards" }).onfinish = function () { cover.remove(); };
+          };
+          window.addEventListener("load", function () { setTimeout(out, 60); });
+          setTimeout(out, 1500);
+        }
+      }
+    } catch (e) { /* ignore */ }
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n13" />
+  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
+
+  <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("set", { platform: "web", product: "lockmic_website" });
+    gtag("config", "G-0ZRQC93T49", {
+      anonymize_ip: true,
+      send_page_view: true
+    });
+  </script>
+
+  <!-- Structured data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LockMic",
+    "alternateName": "LockMic for macOS",
+    "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
+    "url": "https://lockmic.com/",
+    "image": "https://lockmic.com/assets/og-v2.png",
+    "screenshot": "https://lockmic.com/assets/og-v2.png",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Audio",
+    "operatingSystem": "macOS 14 or later, including macOS 27",
+    "softwareVersion": "2.0.3",
+    "downloadUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
+    "installUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
+    "softwareHelp": "https://github.com/oochernyshev/lockmic",
+    "releaseNotes": "https://github.com/oochernyshev/lockmic/releases/tag/v2.0.3",
+    "license": "https://github.com/oochernyshev/lockmic/blob/main/LICENSE",
+    "codeRepository": "https://github.com/oochernyshev/lockmic",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    },
+    "featureList": [
+      "System-wide microphone mute via Core Audio",
+      "Mute all input devices or default input only",
+      "Re-applies mute when devices change or apps try to unmute",
+      "Menu bar control",
+      "Global hotkeys including push-to-talk and push-to-mute",
+      "On-screen and floating HUD",
+      "Record microphone and system playback to a dated mix stored only on your Mac",
+      "29 languages",
+      "Mac App Store, Homebrew, and DMG install"
+    ],
+    "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
+  }
+  </script>
+
+  <!-- Structured data: WebSite + WebPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "LockMic",
+    "url": "https://lockmic.com/",
+    "description": "Official site for LockMic — system-wide microphone mute for macOS.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "WIXEE.AI",
+      "url": "https://wixee.ai"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "LockMic — System-wide microphone mute for macOS",
+    "url": "https://lockmic.com/",
+    "description": "Download LockMic, a free open-source macOS app for system-wide mic mute from the menu bar.",
+    "isPartOf": { "@type": "WebSite", "url": "https://lockmic.com/" },
+    "about": { "@type": "SoftwareApplication", "name": "LockMic" },
+    "inLanguage": "en"
+  }
+  </script>
+
+  <!-- Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "WIXEE.AI",
+    "url": "https://wixee.ai",
+    "email": "info@wixee.ai",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "email": "info@wixee.ai",
+        "contactType": "sales",
+        "description": "Partnerships, distribution, OEM, and press for LockMic"
+      }
+    ],
+    "sameAs": [
+      "https://github.com/oochernyshev/lockmic"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-i18n="page.1">Siirry sisältöön</a>
+
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/fi" aria-label="LockMicin etusivu" data-i18n-attrs="aria-label:nav.10">
+        <img src="/assets/logo-v2.png" width="36" height="36" alt="LockMic-logo" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
+        <span class="brand-name">LockMic</span>
+      </a>
+      <nav class="nav-links" aria-label="Päävalikko" data-i18n-attrs="aria-label:nav.12">
+        <a href="#features" data-i18n="nav.1">Ominaisuudet</a>
+        <a href="#how" data-i18n="nav.2">Näin se toimii</a>
+        <a href="#rate" data-i18n="nav.3">Arvostelut</a>
+        <a href="#download" data-i18n="nav.4">Lataa</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer"
+          target="_blank">GitHub</a>
+        <a class="btn btn-primary" href="#download" data-i18n="nav.5">Hanki LockMic</a>
+      </div>
+      <!-- i18n:langmenu -->
+      <details class="lang-menu" id="langMenu">
+        <summary aria-label="Suomi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>FI</span></summary>
+        <div class="lang-menu-panel">
+          <a href="/">English</a>
+          <a href="/cs" hreflang="cs" lang="cs">Čeština</a>
+          <a href="/da" hreflang="da" lang="da">Dansk</a>
+          <a href="/de" hreflang="de" lang="de">Deutsch</a>
+          <a href="/el" hreflang="el" lang="el">Ελληνικά</a>
+          <a href="/es" hreflang="es" lang="es">Español</a>
+          <a href="/fi" hreflang="fi" lang="fi" aria-current="true">Suomi</a>
+          <a href="/fr" hreflang="fr" lang="fr">Français</a>
+          <a href="/hu" hreflang="hu" lang="hu">Magyar</a>
+          <a href="/it" hreflang="it" lang="it">Italiano</a>
+          <a href="/ja" hreflang="ja" lang="ja">日本語</a>
+          <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+          <a href="/nb" hreflang="nb" lang="nb">Norsk bokmål</a>
+          <a href="/nl" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="/pl" hreflang="pl" lang="pl">Polski</a>
+          <a href="/pt" hreflang="pt" lang="pt">Português (Portugal)</a>
+          <a href="/pt-br" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+          <a href="/ro" hreflang="ro" lang="ro">Română</a>
+          <a href="/ru" hreflang="ru" lang="ru">Русский</a>
+          <a href="/sr" hreflang="sr" lang="sr">Srpski</a>
+          <a href="/sv" hreflang="sv" lang="sv">Svenska</a>
+          <a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
+          <a href="/uk" hreflang="uk" lang="uk">Українська</a>
+          <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="/hi" hreflang="hi" lang="hi">हिन्दी</a>
+          <a href="/th" hreflang="th" lang="th">ไทย</a>
+          <a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a>
+          <a href="/ar" hreflang="ar" lang="ar">العربية</a>
+          <a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        </div>
+      </details>
+      <!-- /i18n:langmenu -->
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer"
+        aria-label="Avaa valikko" data-i18n-attrs="aria-label:nav.13">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-drawer" id="navDrawer" hidden>
+      <a href="#features" data-i18n="nav.6">Ominaisuudet</a>
+      <a href="#how" data-i18n="nav.7">Näin se toimii</a>
+      <a href="#rate" data-i18n="nav.8">Arvostelut</a>
+      <a href="#download" data-i18n="nav.9">Lataa</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero copy -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="eyebrow reveal">
+          <span class="pill" data-i18n="top.1">macOS 14–27</span>
+          <a class="pill" href="#v2" data-i18n="top.2">Uutta · LockMic 2.0 · Kaksisuuntainen synkronointi</a>
+          <span class="pill pill-soft" data-i18n="top.3">MIT · Avoin lähdekoodi</span>
+          <a class="pill pill-soft" href="https://wixee.ai" rel="noopener noreferrer" target="_blank" data-i18n="top.4">tekijä WIXEE.AI</a>
+        </p>
+        <h1 class="hero-title reveal" data-i18n="top.5">Mykistä mikrofoni<br /> <span class="gradient-text">kaikissa sovelluksissa.</span></h1>
+        <p class="hero-lead reveal" data-i18n="top.6"><strong>LockMic</strong> on ilmainen macOS-valikkopalkin sovellus, joka <strong>mykistää mikrofonin koko järjestelmässä</strong>. Se käyttää Core Audiota – ei sovellusten omia mykistyspainikkeita – joten Zoom, Teams, Meet, FaceTime, selaimet ja kaikki muut sovellukset näkevät mykistetyn mikrofonin. Mukana yleiset pikanäppäimet, näyttöön tuleva HUD ja valinnainen kelluva ilmaisin. <strong>Uutta 2.0:ssa:</strong> kaksisuuntainen mykistyksen synkronointi – mykistä LockMicissä, ja Meet, Teams ja Zoom seuraavat heti; mykistä puhelussa, ja LockMic seuraa sinua.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary btn-lg app-store-link"
+            href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="top.7">Lataa Mac App Storesta</a>
+          <a class="btn btn-secondary btn-lg" href="#features" data-i18n="top.8">Katso ominaisuudet</a>
+        </div>
+        <p class="hero-meta reveal">
+          <span data-i18n="top.9">⌘⇧M vaihtaa tilaa</span>
+          <span class="dot"></span>
+          <span data-i18n="top.10">Mykistä kaikki tulot</span>
+          <span class="dot"></span>
+          <span data-i18n="top.11">Kaksisuuntainen puhelusynkronointi</span>
+          <span class="dot"></span>
+          <span data-i18n="top.13">Kalenterihälytykset</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">29 kieltä</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Scroll-scrubbed product film: progress = scroll through this tall track -->
+    <section class="scroll-film" id="scrollFilm" aria-label="Vieritä nähdäksesi mikrofonin mykistyvän" data-i18n-attrs="aria-label:scrollfilm.6">
+      <div class="scroll-film-track" id="scrollFilmTrack">
+        <div class="scroll-film-sticky">
+          <div class="hero-ambient" aria-hidden="true">
+            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+              <source src="/assets/hero-mic.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="scroll-film-inner">
+            <div class="hero-stage">
+              <div class="stage-glow" aria-hidden="true"></div>
+              <div class="hero-media" id="heroMedia">
+                <video class="hero-video" id="heroVideo" poster="/assets/hero-mic-poster.jpg" width="1280" height="720"
+                  muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
+                  aria-label="Scroll-driven product film: microphone goes from live to muted as you scroll">
+                  <source src="/assets/hero-mic.mp4" type="video/mp4" />
+                </video>
+
+                <!-- Hint lives on the film so it stays visible on mobile sticky/fullscreen -->
+                <div class="scroll-film-top" aria-hidden="true">
+                  <span class="scroll-film-hint" id="scrollFilmHint" data-i18n="scrollfilm.1">Vieritä lukitaksesi mikrofonin</span>
+                </div>
+
+                <div class="scroll-film-chrome" aria-hidden="true">
+                  <div class="scroll-film-state" id="scrollFilmState">
+                    <span class="scroll-film-dot" id="scrollFilmDot"></span>
+                    <span id="scrollFilmStateLabel" data-i18n="scrollfilm.2">Live</span>
+                  </div>
+                  <div class="scroll-film-bar">
+                    <div class="scroll-film-bar-fill" id="scrollFilmBar"></div>
+                  </div>
+                </div>
+
+                <!-- Compact interactive demo -->
+                <div class="hero-demo">
+                  <button type="button" class="mb-mic hero-demo-menubar" id="hudDemoMenubar"
+                    title="LockMic – vaihda mykistystä napsauttamalla" aria-label="Valikkopalkin mykistyspainikkeen esittely: ei mykistetty" data-i18n-attrs="aria-label:scrollfilm.7,title:scrollfilm.8">
+                    <svg class="mb-mic-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Z" stroke="currentColor"
+                        stroke-width="1.8" />
+                      <path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" />
+                      <path class="mb-mic-slash" d="M5 5l14 14" stroke="#f97316" stroke-width="2"
+                        stroke-linecap="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="hud-card hero-demo-hud" id="hudDemo" aria-pressed="false"
+                    aria-label="Kelluvan HUDin esittely: ei mykistetty. Mykistä napsauttamalla." data-i18n-attrs="aria-label:scrollfilm.9">
+                    <span class="hud-icon" id="hudDemoIcon" aria-hidden="true"></span>
+                    <span class="hud-label" id="hudDemoLabel" data-i18n="scrollfilm.3">Ei mykistetty</span>
+                    <span class="hud-hint" data-i18n="scrollfilm.4">Vaihda napsauttamalla</span>
+                  </button>
+                </div>
+              </div>
+              <p class="hud-demo-caption" id="scrollFilmCaption" data-i18n="scrollfilm.5">Vieritä tai napauta HUDia · live → mykistetty</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social proof strip -->
+    <section class="strip" aria-label="Kohokohdat" data-i18n-attrs="aria-label:main.13">
+      <div class="strip-inner">
+        <div class="strip-item reveal"><strong data-i18n="main.1">Järjestelmätasolla</strong><span data-i18n="main.2">Core Audio, ei sovelluspainikkeita</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.3">Kaksisuuntainen synkronointi</strong><span data-i18n="main.4">Zoom · Teams · Meet seuraavat mykistystäsi</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.5">Vain paikallisesti</strong><span data-i18n="main.6">Tallenteet pysyvät Macillasi</span></div>
+        <div class="strip-item reveal"><strong data-i18n="main.7">Ilmainen aina</strong><span data-i18n="main.8">MIT-avoin lähdekoodi</span></div>
+      </div>
+    </section>
+
+    <!-- 2.0 announcement -->
+    <section class="section v2" id="v2" aria-labelledby="v2-heading">
+      <div class="v2-glow" aria-hidden="true"></div>
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="pill" data-i18n="v2.1">Esittelyssä LockMic 2.0</span></p>
+        <h2 id="v2-heading" data-i18n="v2.2">Yksi mykistys. <span class="gradient-text">Kaikkialla. Täydessä sopusoinnussa.</span></h2>
+        <p class="section-lead" data-i18n="v2.3">LockMicin historian kunnianhimoisin julkaisu on täällä. Valikkopalkkisi ja puhelusi eivät ole enää kaksi erillistä maailmaa – ne ovat yksi saumaton, <strong>kaksisuuntainen</strong> mykistys. Kosketa sitä missä tahansa, ja kaikki vastaa silmänräpäyksessä.</p>
+      </div>
+      <figure class="v2-shot reveal">
+        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+          alt="LockMicin asetukset, Synkronointi-välilehti: Esteettömyyden käyttöoikeus myönnetty, kytkimet verkkopuheluille, Teams-sovellukselle ja Zoom-sovellukselle sekä kunkin reaaliaikainen tila"  data-i18n-attrs="alt:v2.14"/>
+        <figcaption data-i18n="v2.4">Asetukset → Synkronointi: yksi kytkin kutakin integraatiota kohden, reaaliaikainen tila jokaiselle puhelulle.</figcaption>
+      </figure>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.5">Kaksisuuntainen, reaaliajassa <span class="feature-new">Uutta 2.0:ssa</span></h3>
+          <p data-i18n="v2.6">Mykistä LockMicissä – ja Google Meet, Microsoft Teams ja Zoom mykistyvät mukanasi alle sekunnissa. Mykistä puhelussa – ja LockMic seuraa heti: järjestelmän mykistys, äänenvoimakkuus, HUD ja valikkopalkin kuvake pysyvät samassa tahdissa.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.7">Meet, Teams &amp; Zoom – sovellukset ja selaimet</h3>
+          <p data-i18n="v2.8">Teamsin ja Zoomin työpöytäsovellukset sekä kaikki kolme Safarissa ja Chromessa. Jokainen aktiivinen puhelu pysyy samassa tahdissa, vaikka useita olisi auki yhtä aikaa.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.9">Ei enää pohdintaa, mitä mykistyspainiketta painaa</h3>
+          <p data-i18n="v2.10">Käytä mykistyspainiketta siellä, missä kätesi on – puhelussa, Teams- tai Zoom-sovelluksessa, selaimen välilehdellä tai LockMicissä. Kaikki pysyy samassa tahdissa, joten tiedät aina olevasi oikeasti mykistetty.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3 data-i18n="v2.11">Yksityisyys suunnittelun lähtökohtana</h3>
+          <p data-i18n="v2.12">Toiminto käyttää macOS:n Esteettömyyttä: LockMic etsii vain kunkin puhelun mykistyspainikkeen eikä koskaan lue tai tallenna mitään muuta. Kolme erillistä kytkintä, oletuksena päällä ja pois milloin haluat. macOS pyytää Esteettömyys-oikeutta kerran, kun synkronointi käynnistyy ensimmäisen kerran.</p>
+        </article>
+      </div>
+      <p class="v2-cta reveal"><a class="btn btn-primary btn-lg" href="#download" data-i18n="v2.13">Hanki LockMic 2.0</a></p>
+    </section>
+
+    <!-- What is -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="about.1">Mikä LockMic on?</p>
+        <h2 id="about-heading" data-i18n="about.2">Koko järjestelmän mikrofonin mykistys macOS:lle.</h2>
+        <p class="section-lead" data-i18n="about.3">LockMic toimii valikkopalkissa ja mykistää mikrofonilaitteistosi (tai kaikki tulot) Core Audion kautta. Toisin kuin Zoomin tai Meetin mykistys – joka vaikuttaa vain kyseiseen sovellukseen – LockMic estää äänityksen kaikelta Macillasi. Sopii puheluihin, suoratoistoon ja yksityisyyteen, kun tarvitset yhden luotettavan mykistyksen.</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="features.1">Ominaisuudet</p>
+        <h2 data-i18n="features.2">Tehty puheluihin, joita et voi jättää väliin.</h2>
+        <p class="section-lead" data-i18n="features.3">Kaikki mitä tarvitset mikrofonin hallintaan ilman oikean mykistyspainikkeen etsimistä oikeasta sovelluksesta.</p>
+      </div>
+      <div class="feature-grid">
+        <!-- Icons: 24×24 monoline set, stroke 2, round caps — SF Symbols weight -->
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <circle cx="12" cy="12" r="3.2" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.4">Tallenna paikallisesti</h3>
+          <p data-i18n="features.5">Halutessasi tallenna oletusmikrofonisi ja se, mitä kuulet. LockMic kirjoittaa päivätyn miksauksen Macillesi – mitään ei lähetetä, ja mykistys toimii myös tallennuksen aikana. Tallennus voi päättyä itsestään 30 sekunnin, 1 tai 2 minuutin hiljaisuuden jälkeen.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M19 11a7 7 0 0 1-14 0M12 18v3M9 21h6" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path class="feature-icon-accent" d="m4 4 16 16" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.6">Mykistä kaikki tulot</h3>
+          <p data-i18n="features.7">Oletuksena LockMic mykistää jokaisen hallittavan tulolaitteen – kätevää, kun Zoom ja Meet ovat eri mieltä siitä, mikä mikrofoni on ”se” mikrofoni. Valitse, miten mykistys tehdään: järjestelmän mykistys, tulon äänenvoimakkuus 0:aan (jolloin sovellukset eivät koskaan näytä varoitusta ”järjestelmä mykisti”) tai molemmat.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.8">Yleiset pikanäppäimet</h3>
+          <p data-i18n="features.9">Vaihda tilaa ⌘⇧M:llä (ja valinnaisesti ⌘F5:llä). Lisää vain mykistys, vain mykistyksen poisto, push-to-talk, push-to-mute ja push-to-flip. Ristiriitavaroitukset mukana.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="3" width="16" height="18" rx="4" stroke="currentColor" stroke-width="2" />
+              <path d="M12 7a2 2 0 0 0-2 2v3a2 2 0 0 0 4 0V9a2 2 0 0 0-2-2Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9 13a3 3 0 0 0 6 0M12 16v1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.10">Näytön HUD</h3>
+          <p data-i18n="features.11">Lyhyt ilmoitus mykistettäessä ja mykistystä poistettaessa. Valinnainen kelluva ilmaisin jokaisella näytöllä – siirrä vetämällä, vaihda tilaa napsauttamalla, piilota oikealla napsautuksella.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="6" rx="2" stroke="currentColor" stroke-width="2" />
+              <circle cx="7" cy="7" r="1" fill="currentColor" />
+              <circle cx="10.5" cy="7" r="1" fill="currentColor" opacity="0.5" />
+              <path d="M16 5.6a1.2 1.2 0 0 1 1.2 1.2v0.8a1.2 1.2 0 0 1-2.4 0v-0.8A1.2 1.2 0 0 1 16 5.6Z"
+                stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <path d="M14.6 8.2a2.2 2.2 0 0 0 2.8 0" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" />
+              <path d="M6 14h12M6 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.12">Hallinta valikkopalkista</h3>
+          <p data-i18n="features.13">Vaihda tilaa napsauttamalla kuvaketta. Oikea napsautus näyttää tilan, mykistyksen laajuuden, näyttökohtaisen kelluvan HUDin ja Asetukset. Valitse kuvakkeen tyyli: punainen/vihreä, yksivärinen, punainen laatikko tai ON / OFF -teksti.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <path d="M3 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M16 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 14a9 9 0 0 1 18 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.14">Pysyy mykistettynä</h3>
+          <p data-i18n="features.15">Myöhemmin liitetyt uudet mikrofonit ja kuulokkeet mykistetään myös. Jos sovellus ilman puhelusynkronointia yrittää poistaa tulon mykistyksen, LockMic ottaa mykistyksen uudelleen käyttöön. Meetin, Teamsin ja Zoomin kohdalla päätät itse, kuka johtaa: mykistä puhelussa tai LockMicissä, ja toinen seuraa.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="feature-icon-accent" d="M12 13v3l2 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.18">Kalenterihälytykset</h3>
+          <p data-i18n="features.19">Valinnainen lähtölaskenta ennen kokouksiasi. Kaksi minuuttia ennen kalenteritapahtumaa näkyviin tulee leijuva kortti, jossa on reaaliaikainen lähtölaskenta, torkku ja hälytysääni, jota on sitä vaikeampi ohittaa, mitä lähempänä alku on. LockMic lukee tapahtumien otsikot ja ajat Macin kalentereista. Mitään ei lähetetä.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.16">29 kieltä</h3>
+          <p data-i18n="features.17">Seuraa automaattisesti macOS:n kieltä – englanti, saksa, ranska, espanja, japani, kiina, korea ja monia muita.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" id="how">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="how.1">Näin se toimii</p>
+        <h2 data-i18n="how.2">Kolme vaihetta. Ei kitkaa.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">01</span>
+          <div>
+            <h3 data-i18n="how.3">Asenna</h3>
+            <p data-i18n="how.4">Homebrew-cask tai vedä DMG:stä Ohjelmat-kansioon. macOS 14 tai uudempi, täysin yhteensopiva macOS 27:n kanssa.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">02</span>
+          <div>
+            <h3 data-i18n="how.5">Hyväksy kerran</h3>
+            <p data-i18n="how.6">Käyttöanalytiikka on pois päältä, kunnes hyväksyt sen. Hyväksyntä vaaditaan mikrofonin hallinnan ja tallennuksen käyttöön.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">03</span>
+          <div>
+            <h3 data-i18n="how.7">Mykistä missä tahansa</h3>
+            <p data-i18n="how.8">Valikkopalkki, ⌘⇧M tai kelluva HUD. Mikrofonisi pysyy hallinnassa kaikissa puhelusovelluksissa.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Hotkeys -->
+    <section class="section" id="hotkeys">
+      <div class="hotkeys-layout">
+        <div class="section-head left reveal">
+          <p class="eyebrow" data-i18n="hotkeys.1">Näppäimistö</p>
+          <h2 data-i18n="hotkeys.2">Pikanäppäimet, jotka eivät ole tiellä.</h2>
+          <p class="section-lead" data-i18n="hotkeys.3">Oletukset, joita voit muuttaa kohdassa Asetukset → Näppäimistö. Hetkelliset pikanäppäimet palauttavat tilan, kun päästät irti.</p>
+        </div>
+        <div class="keys-panel reveal">
+          <div class="key-row"><span data-i18n="hotkeys.4">Vaihda mykistystä</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.5">Vaihtaa myös</span><kbd>⌘</kbd><kbd>F5</kbd></div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.6">Push-to-talk</span><kbd>⇧</kbd><kbd data-i18n="hotkeys.7">Välilyönti</kbd><em data-i18n="hotkeys.8">pois päältä oletuksena</em>
+          </div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.9">Push-to-mute</span><kbd>⇧</kbd><kbd>⌥</kbd><kbd data-i18n="hotkeys.10">Välilyönti</kbd><em data-i18n="hotkeys.11">pois päältä oletuksena</em></div>
+          <div class="key-row muted-row"><span data-i18n="hotkeys.12">Push-to-flip</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">Välilyönti</kbd><em data-i18n="hotkeys.14">pois päältä oletuksena</em>
+          </div>
+        </div>
+          <div class="key-row"><span data-i18n="hotkeys.15">Aloita tallennus</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.16">Lopeta tallennus</span><kbd>⌥</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.17">Sulje kokouskortti</span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section section-download" id="download">
+      <div class="download-card reveal">
+        <img src="/assets/icon-512-v2.png" width="88" height="88" alt="LockMic-sovelluksen kuvake" class="download-icon"  data-i18n-attrs="alt:download.12"/>
+        <h2 data-i18n="download.1">Lataa LockMic</h2>
+        <p data-i18n="download.2">Ilmainen Mac App Storessa.</p>
+        <div class="download-actions">
+          <a class="btn btn-primary btn-lg app-store-link" id="downloadAppStore"
+            href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="download.3">Lataa Mac App Storesta</a>
+        </div>
+        <p class="download-note" data-i18n="download.4">Yksi napsautus, asenna ja avaa. Päivitykset tulevat automaattisesti.</p>
+        <p class="download-req" data-i18n="download.5">Täysin yhteensopiva macOS 27:n kanssa. Vaatii macOS 14:n tai uudemman.</p>
+
+        <details class="alternative-installs">
+          <summary data-i18n="download.6">Muut asennustavat</summary>
+          <div class="alternative-installs-body">
+            <a class="btn btn-secondary" id="downloadDmg"
+              href="https://github.com/oochernyshev/lockmic/releases/download/v2.0.3/LockMic-2.0.3.dmg"
+              download="LockMic-2.0.3.dmg" data-i18n="download.7">Lataa DMG</a>
+            <a class="source-link" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer"
+              target="_blank" data-i18n="download.8">Katso lähdekoodi GitHubissa</a>
+            <div class="code-block" role="region" aria-label="Vaihtoehto Homebrew" data-i18n-attrs="aria-label:download.13">
+              <div class="code-header">
+                <span>Homebrew</span>
+                <button type="button" class="copy-btn"
+                  data-copy="brew tap oochernyshev/lockmic https://github.com/oochernyshev/lockmic && brew trust --cask oochernyshev/lockmic/lockmic && brew update && { brew reinstall --cask --yes lockmic || brew install --cask lockmic; } && open /Applications/LockMic.app"
+                  aria-label="Kopioi Homebrew-komento" data-i18n-attrs="aria-label:download.14" data-i18n="download.9">Kopioi</button>
+              </div>
+              <pre><code>brew tap oochernyshev/lockmic https://github.com/oochernyshev/lockmic
+brew trust --cask oochernyshev/lockmic/lockmic
+brew update
+brew reinstall --cask --yes lockmic || brew install --cask lockmic
+open /Applications/LockMic.app</code></pre>
+              <p class="code-note" data-i18n="download.10">Poista asennus: <code>brew uninstall --cask lockmic</code>.</p>
+            </div>
+            <p class="alternative-note" data-i18n="download.11">DMG-asennuksessa avaa ladattu tiedosto ja vedä LockMic Ohjelmat-kansioon.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 data-i18n="faq.1">Nopeat vastaukset</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.2">Mikä LockMic on?</summary>
+          <p data-i18n="faq.3">LockMic on ilmainen, avoimen lähdekoodin macOS-valikkopalkin sovellus, joka mykistää mikrofonisi järjestelmätasolla Core Audion avulla. Se toimii Zoomissa, Microsoft Teamsissa, Google Meetissä, FaceTimessa, selaimissa ja kaikissa muissa sovelluksissa – ei vain yhden sovelluksen mykistyspainikkeella.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.4">Miten tämä eroaa Zoomin mykistyspainikkeesta?</summary>
+          <p data-i18n="faq.5">Sovelluksen mykistys hiljentää vain kyseisen sovelluksen. LockMic mykistää tulolaitteen Core Audiossa, joten jokainen sovellus näkee mykistetyn mikrofonin – myös ne, joissa ei ole kunnollista mykistystä.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.6">Toimiiko se virtuaalimikrofonien kanssa?</summary>
+          <p data-i18n="faq.7">Virtuaalimikrofonit näkyvät luettelossa, mutta LockMic ei mykistä niitä, joten virtuaaliset mikserit ja kaapelit toimivat odotetusti.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.8">Mitä tietoja lähetetään?</summary>
+          <p data-i18n="faq.9">LockMic lähettää käyttöanalytiikkaa vasta, kun olet hyväksynyt sen. Tapahtumat voivat sisältää sovelluksen ja macOS:n versiot, asennustunnisteen sekä toimintoja, kuten mykistyksen tai tallennuksen aloituksen. LockMic ei lähetä mikrofonin ääntä eikä tallennetiedostoja. Hyväksyntä vaaditaan mikrofonin hallinnan ja tallennuksen käyttöön. Voit kytkeä jakamisen pois LockMicin asetuksista, mikä poistaa myös nämä toiminnot käytöstä. Tämä verkkosivusto käyttää Google Analyticsia sivunäyttöihin ja latauspainallusten seurantaan.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.10">Miten puhelusynkronointi toimii?</summary>
+          <p data-i18n="faq.11">LockMic käyttää macOS:n Esteettömyyttä löytääkseen puhelusi mykistyspainikkeen ja painaakseen sitä, kun mykistät LockMicissä – ja huomatakseen, kun mykistät puhelussa. Se toimii Teams- ja Zoom-sovellusten kanssa sekä Meetin, Teamsin ja Zoomin kanssa Safarissa ja Chromessa. Jokaisella integraatiolla on oma kytkimensä kohdassa Asetukset → Synkronointi. macOS pyytää Esteettömyys-oikeutta kerran.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.12">Tarvitsenko selainlaajennuksen?</summary>
+          <p data-i18n="faq.13">Ei. Puhelusynkronointi ei tarvitse laajennusta, liitännäistä tai lisäosaa Safarissa tai Chromessa – vain Esteettömyys-oikeuden LockMicille.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.14">Voiko LockMic tallentaa ääntä?</summary>
+          <p data-i18n="faq.15">Kyllä – valinnaisena, versiosta 1.4 alkaen. <strong>Aloita tallennus</strong> valikkopalkissa tallentaa oletusmikrofonisi ja järjestelmän toiston ja kirjoittaa päivätyn miksauksen Macillesi (oletuksena kansioon <code>Movies/LockMic</code>). Tallenteet pysyvät levylläsi. LockMic ei lähetä niitä mihinkään. macOS pyytää ensin pääsyä mikrofoniin ja järjestelmän ääneen.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.16">Onko se ilmainen?</summary>
+          <p data-i18n="faq.17">Kyllä. LockMic on avoimen lähdekoodin MIT-lisensoitu sovellus, tekijänä WIXEE.AI. Valinnaisia maksullisia Pro-moduuleja voi tulla myöhemmin; ydin pysyy avoimena.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.18">Miten asennan LockMicin?</summary>
+          <p data-i18n="faq.19">Hanki LockMic <a href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank">Mac App Storesta</a>, napsauta <strong>Hanki</strong> ja sitten <strong>Asenna</strong>. Homebrew- ja DMG-asennukset löytyvät myös kohdasta <a href="#download">Lataa</a>. Vaatii macOS 14:n tai uudemman, täysin yhteensopiva macOS 27:n kanssa.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.20">Miten päivitän uusimpaan versioon?</summary>
+          <p data-i18n="faq.21"><strong>Mac App Store:</strong> päivitykset tulevat automaattisesti, tai avaa App Store ja valitse Päivitykset. <strong>Homebrew:</strong> suorita samat komennot kuin asennuksessa (katso <a href="#download">Lataa</a>). <strong>DMG:</strong> lataa uusin DMG, korvaa sovellus Ohjelmat-kansiossa ja avaa se.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.22">Poistin LockMic.appin. Miten asennan sen uudelleen?</summary>
+          <p data-i18n="faq.23"><strong>Mac App Store:</strong> avaa LockMicin sivu ja napsauta pilvilatauspainiketta. <strong>Homebrew:</strong> suorita kohdan <a href="#download">Lataa</a> komennot uudelleen – <code>reinstall</code> palauttaa sovelluksen. Täydellinen asennuksen poisto: <code>brew uninstall --cask lockmic</code>. DMG:n kanssa lataa tiedosto uudelleen ja vedä LockMic takaisin Ohjelmat-kansioon.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary data-i18n="faq.24">Kumppanuudet, jakelu tai lehdistö?</summary>
+          <p data-i18n="faq.25">Tavoitat WIXEE.AI:n osoitteesta <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a> – jakelu, OEM, sponsorointi tai media. Mainitse aiheessa LockMic, niin osaamme ohjata viestin nopeasti oikeaan paikkaan.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Community feedback -->
+    <section class="section" id="rate" aria-labelledby="rate-heading">
+      <div class="rate-card reveal">
+        <p class="eyebrow" data-i18n="rate.1">Yhteisö</p>
+        <h2 id="rate-heading" data-i18n="rate.2">Jaa kokemuksesi</h2>
+        <p class="section-lead rate-lead" data-i18n="rate.3">Palautteesi auttaa tekemään LockMicistä paremman.</p>
+        <div class="rate-actions">
+          <div class="review-source">
+            <h3 data-i18n="rate.4">Mac App Store</h3>
+            <p id="appStoreRating" aria-live="polite" data-i18n="rate.5">Ladataan yhdysvaltalaisia arvioita…</p>
+            <a class="btn btn-primary" href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="rate.6">Lue tai kirjoita arvostelu</a>
+          </div>
+          <div class="review-source">
+            <h3>GitHub</h3>
+            <p class="github-star-display" aria-live="polite"><span class="github-star-icon" aria-hidden="true">★</span><span><strong id="githubStars">—</strong><span class="github-star-caption" id="githubStarsLabel" data-i18n="rate.7">Ladataan GitHub-tähtiä</span></span></p>
+            <a class="btn btn-ghost" href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank" data-i18n="rate.8">Katso GitHubissa</a>
+          </div>
+          <div class="review-source">
+            <h3>Product Hunt</h3>
+            <p data-i18n="rate.9">Katso yhteisön palaute</p>
+            <a class="btn btn-ghost" href="https://www.producthunt.com/products/lockmic" rel="noopener noreferrer" target="_blank" data-i18n="rate.10">Katso Product Huntissa</a>
+          </div>
+        </div>
+        <div class="press-mentions" aria-label="LockMic around the web">
+          <div class="press-masthead"><span>Community edition</span><p class="press-heading">The LockMic Review</p><span>From the web</span></div>
+          <p class="press-deck">From reviews and app directories</p>
+          <div class="press-columns">
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Après plusieurs essais, il me semble bien que LockMic est un bon choix.”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/flash-du-samedi-8-aout-2026/" rel="noopener noreferrer" target="_blank">Read the review in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">OpenMacApps</span>
+            <p>“Menu bar tool that mutes all microphones with a global hotkey, push-to-talk shortcuts and an on-screen indicator.”</p>
+            <cite><a href="https://openmacapps.com/apps/lockmic/" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac App Index</span>
+            <p>“macOS menu bar app for muting microphone inputs across the system using Core Audio.”</p>
+            <cite><a href="https://macappindex.com/apps/lockmic" rel="noopener noreferrer" target="_blank">Read the listing ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">VVMac · France</span>
+            <p lang="fr">“Gérez au mieux les microphones sur votre Mac”</p>
+            <cite><a href="https://vvmac.fr/wordpress_b/trouvailles-en-vrac/" rel="noopener noreferrer" target="_blank">Read the article in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">Mac Utils · France</span>
+            <p lang="fr">“Contrôle global du microphone via la barre de menu”</p>
+            <cite><a href="https://mac-utils.com/lockmic-q/" rel="noopener noreferrer" target="_blank">Read the listing in French ↗</a></cite>
+          </blockquote>
+          <blockquote>
+            <span class="press-source">AlternativeTo</span>
+            <p>Explore LockMic and related applications.</p>
+            <cite><a href="https://alternativeto.net/software/lockmic/about/" rel="noopener noreferrer" target="_blank">View the listing ↗</a></cite>
+          </blockquote>
+          </div>
+          <p class="press-developer">From the developer: <a href="https://dev.to/oleg_chernyshev_6c214cc1d/muting-the-mic-for-every-app-on-macos-with-core-audio-570k" rel="noopener noreferrer" target="_blank">DEV Community article</a> · <a href="https://www.reddit.com/r/appledevelopers/comments/1vtdl46/macos_still_has_no_global_mic_mute_i_built_one_at/" rel="noopener noreferrer" target="_blank">Reddit discussion</a></p>
+        </div>
+        <div class="press-badges" aria-label="Featured on">
+          <a class="press-badge" href="https://macappindex.com/apps/lockmic?ref=badge" target="_blank"
+            rel="noopener noreferrer" title="LockMic on Mac App Index">
+            <img src="https://macappindex.com/apps/lockmic/badge.svg?theme=light&amp;height=56"
+              alt="LockMic on Mac App Index" width="224" height="56" />
+          </a>
+          <a class="press-badge press-badge-launchstag" href="https://launchstag.com/p/lockmic" target="_blank"
+            rel="noopener">
+            <img src="https://launchstag.com/badge-light.svg" alt="Featured on Launchstag" width="198" height="62" />
+          </a>
+          <a class="press-badge" href="https://macbase.app/apps/lockmic?ref=badge" target="_blank" rel="noopener">
+            <img src="https://macbase.app/badge/featured-on-macbase-dark.svg"
+              alt="LockMic is featured on MacBase" width="240" height="72" />
+          </a>
+          <a class="press-badge press-badge-useful"
+            href="https://theusefulmedia.com/apps/app/lockmic/?utm_source=badge&utm_content=lockmic" target="_blank"
+            rel="noopener">
+            <img src="https://theusefulmedia.com/apps/api/badge/lockmic.svg" alt="Listed on The Useful Apps" width="210" height="56" />
+          </a>
+          <a class="press-badge press-badge-macapp-directory"
+            href="https://macapp.directory/apps/lockmic?ref=badge" target="_blank" rel="noopener">
+            <img src="https://macapp.directory/badge/listed-light.svg" alt="Listed on macapp.directory" width="208" height="54" />
+          </a>
+        </div>
+        <p class="rate-note" data-i18n="rate.11">Onko sinulla ehdotus tai ongelma? <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer" target="_blank">Lähetä palautetta GitHubissa</a></p>
+      </div>
+    </section>
+
+    <!-- CTA footer band -->
+    <section class="cta-band">
+      <div class="cta-inner reveal">
+        <h2 data-i18n="main.9">Pidä mikrofoni hallinnassa.</h2>
+        <p data-i18n="main.10">Yksi valikkopalkin kuvake. Kaikki sovellukset. Ilmainen aina.</p>
+        <a class="btn btn-primary btn-lg app-store-link"
+          href="https://apps.apple.com/app/lockmic/id6813446039?mt=12" rel="noopener noreferrer" target="_blank" data-i18n="main.11">Lataa Mac App Storesta</a>
+        <p class="cta-partners" data-i18n="main.12">Kumppanuudet &amp; lehdistö – <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-v2.png" width="28" height="28" alt="LockMic-logo"  data-i18n-attrs="alt:footer.9"/>
+        <div>
+          <strong>LockMic</strong>
+          <p data-i18n="footer.1">Koko järjestelmän mikrofonin mykistys macOS:lle</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/fi" data-i18n="footer.2">Etusivu</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feedback.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.3">Palaute</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=bug.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.4">Ilmoita virheestä</a>
+        <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feature.yml" rel="noopener noreferrer"
+          target="_blank" data-i18n="footer.5">Ehdota ominaisuutta</a>
+        <a href="mailto:info@wixee.ai?subject=LockMic%20partnership" data-i18n="footer.6">Kumppanuudet</a>
+        <a href="/privacy.html" data-i18n="footer.7">Tietosuoja</a>
+        <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="https://wixee.ai" rel="noopener noreferrer" target="_blank">WIXEE.AI</a>
+        <a href="https://github.com/oochernyshev/lockmic/blob/main/LICENSE" rel="noopener noreferrer"
+          target="_blank">MIT License</a>
+      </div>
+      <p class="footer-copy" data-i18n="footer.8">© 2026 WIXEE.AI · LockMic on avointa lähdekoodia MIT-lisenssillä. · <a href="https://lockmic.com/">lockmic.com</a> · Kumppanuudet: <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a></p>
+      <!-- i18n:switcher -->
+      <nav class="lang-switcher" aria-label="Language">
+        <a href="/">English</a>
+        <a href="/cs" hreflang="cs" lang="cs">Čeština</a>
+        <a href="/da" hreflang="da" lang="da">Dansk</a>
+        <a href="/de" hreflang="de" lang="de">Deutsch</a>
+        <a href="/el" hreflang="el" lang="el">Ελληνικά</a>
+        <a href="/es" hreflang="es" lang="es">Español</a>
+        <a href="/fi" hreflang="fi" lang="fi" aria-current="true">Suomi</a>
+        <a href="/fr" hreflang="fr" lang="fr">Français</a>
+        <a href="/hu" hreflang="hu" lang="hu">Magyar</a>
+        <a href="/it" hreflang="it" lang="it">Italiano</a>
+        <a href="/ja" hreflang="ja" lang="ja">日本語</a>
+        <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+        <a href="/nb" hreflang="nb" lang="nb">Norsk bokmål</a>
+        <a href="/nl" hreflang="nl" lang="nl">Nederlands</a>
+        <a href="/pl" hreflang="pl" lang="pl">Polski</a>
+        <a href="/pt" hreflang="pt" lang="pt">Português (Portugal)</a>
+        <a href="/pt-br" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        <a href="/ro" hreflang="ro" lang="ro">Română</a>
+        <a href="/ru" hreflang="ru" lang="ru">Русский</a>
+        <a href="/sr" hreflang="sr" lang="sr">Srpski</a>
+        <a href="/sv" hreflang="sv" lang="sv">Svenska</a>
+        <a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
+        <a href="/uk" hreflang="uk" lang="uk">Українська</a>
+        <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+        <a href="/hi" hreflang="hi" lang="hi">हिन्दी</a>
+        <a href="/th" hreflang="th" lang="th">ไทย</a>
+        <a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a>
+        <a href="/ar" hreflang="ar" lang="ar">العربية</a>
+        <a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      </nav>
+      <!-- /i18n:switcher -->
+    </div>
+  </footer>
+
+  <script>window.LOCKMIC_I18N = {"js.menu.close": "Sulje valikko", "js.film.locking": "Lukitaan…", "js.film.live.caption": "Mikrofoni auki · järjestelmä kuulee sinut", "js.film.locking.caption": "Core Audion mykistys kytkeytyy", "js.film.muted": "Mykistetty", "js.film.muted.caption": "Järjestelmän mykistys lukittu", "js.film.hint.mid": "Jatka vierittämistä…", "js.film.hint.end": "Mykistetty koko järjestelmässä", "js.hud.aria.muted": "Kelluvan HUDin esittely: mykistetty. Poista mykistys napsauttamalla.", "js.menubar.aria.muted": "Valikkopalkin mykistyspainikkeen esittely: mykistetty", "js.copy.done": "Kopioitu", "js.copy.failed": "Epäonnistui", "js.rating.one": "{avg} / 5 · {count} yhdysvaltalainen arvio", "js.rating.other": "{avg} / 5 · {count} yhdysvaltalaista arviota", "js.rating.none": "Ei vielä yhdysvaltalaisia arvioita", "js.rating.unavailable": "Arviot eivät ole saatavilla", "js.stars.one": "GitHub-tähti", "js.stars.other": "GitHub-tähteä", "js.stars.unavailable": "Tähtien määrä ei ole saatavilla", "js.menu.open": "Avaa valikko", "js.film.live": "Live", "js.film.hint.start": "Vieritä lukitaksesi mikrofonin", "js.hud.muted": "Mykistetty", "js.hud.unmuted": "Ei mykistetty", "js.hud.aria.unmuted": "Kelluvan HUDin esittely: ei mykistetty. Mykistä napsauttamalla.", "js.menubar.aria.unmuted": "Valikkopalkin mykistyspainikkeen esittely: ei mykistetty", "js.copy.label": "Kopioi"};</script>
+  <script src="/main.js?v=2.0.3-i18n13" defer></script>
+</body>
+
+</html>
