@@ -9,7 +9,12 @@ struct OnboardingView: View {
     @ObservedObject var meetings: MeetingAlertCoordinator
     let finish: () -> Void
 
+    #if DEBUG
+    // Debug builds: `-LockMicDebugPage 3` opens the wizard on that page (used to screenshot translations).
+    @State private var page = UserDefaults.standard.integer(forKey: "LockMicDebugPage")
+#else
     @State private var page = 0
+#endif
     @State private var askedAccessibility = false
     @State private var askedCalendar = false
 
