@@ -138,7 +138,7 @@
       "Global hotkeys including push-to-talk and push-to-mute",
       "On-screen and floating HUD",
       "Record microphone and system playback to a dated mix stored only on your Mac",
-      "23 languages",
+      "29 languages",
       "Mac App Store, Homebrew, and DMG install"
     ],
     "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
@@ -295,7 +295,9 @@
           <span class="dot"></span>
           <span data-i18n="top.11">通話雙向同步</span>
           <span class="dot"></span>
-          <span data-i18n="top.12">23 種語言</span>
+          <span data-i18n="top.13">行事曆提醒</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">29 種語言</span>
         </p>
       </div>
     </section>
@@ -433,7 +435,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.4">本機錄音</h3>
-          <p data-i18n="features.5">可選擇錄製預設麥克風和你聽到的聲音。LockMic 會在你的 Mac 上寫入附有日期的混音檔案——不上傳任何內容，錄音時靜音依然有效。</p>
+          <p data-i18n="features.5">可選擇錄製預設麥克風和你聽到的聲音。LockMic 會在你的 Mac 上寫入附有日期的混音檔案——不上傳任何內容，錄音時靜音依然有效。在安靜 30 秒、1 分鐘或 2 分鐘後，它可以自動停止。</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -446,7 +448,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.6">靜音所有輸入</h3>
-          <p data-i18n="features.7">預設情況下，LockMic 會將每個可控制的輸入裝置靜音——當 Zoom 和 Meet 對哪個才是「那個」麥克風意見不一時尤其好用。</p>
+          <p data-i18n="features.7">預設情況下，LockMic 會將每個可控制的輸入裝置靜音——當 Zoom 和 Meet 對哪個才是「那個」麥克風意見不一時尤其好用。選擇靜音方式：系統靜音、將輸入音量設為 0（這樣 App 就不會顯示「已被系統靜音」的警告），或兩者兼用。</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -485,7 +487,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.12">選單列控制</h3>
-          <p data-i18n="features.13">點一下圖像即可切換。按一下右鍵可查看狀態、靜音範圍、每個顯示器的浮動 HUD 以及設定。</p>
+          <p data-i18n="features.13">點一下圖像即可切換。按一下右鍵可查看狀態、靜音範圍、每個顯示器的浮動 HUD 以及設定。選擇圖示樣式：紅/綠、單色、紅色方塊，或 ON / OFF 文字。</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -504,13 +506,24 @@
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
             <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="feature-icon-accent" d="M12 13v3l2 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.18">行事曆提醒</h3>
+          <p data-i18n="features.19">會議前的選用倒數。在行事曆事件開始前兩分鐘，會出現一張浮動卡片，包含即時倒數、延後提醒，以及隨開始時間接近而越來越難以忽略的提示音。LockMic 會從你 Mac 上的行事曆讀取事件標題與時間。不會上傳任何內容。</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
               <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <h3 data-i18n="features.16">23 種語言</h3>
+          <h3 data-i18n="features.16">29 種語言</h3>
           <p data-i18n="features.17">自動跟隨你的 macOS 語言——英文、德文、法文、西班牙文、日文、中文、韓文等等。</p>
         </article>
       </div>
@@ -564,6 +577,9 @@
           <div class="key-row muted-row"><span data-i18n="hotkeys.12">按住翻轉</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">空白鍵</kbd><em data-i18n="hotkeys.14">預設關閉</em>
           </div>
         </div>
+          <div class="key-row"><span data-i18n="hotkeys.15">開始錄音</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.16">停止錄音</span><kbd>⌥</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.17">關閉會議卡片</span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
       </div>
     </section>
 

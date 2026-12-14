@@ -138,7 +138,7 @@
       "Global hotkeys including push-to-talk and push-to-mute",
       "On-screen and floating HUD",
       "Record microphone and system playback to a dated mix stored only on your Mac",
-      "23 languages",
+      "29 languages",
       "Mac App Store, Homebrew, and DMG install"
     ],
     "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
@@ -295,7 +295,9 @@
           <span class="dot"></span>
           <span data-i18n="top.11">Kétirányú hívásszinkronizálás</span>
           <span class="dot"></span>
-          <span data-i18n="top.12">23 nyelv</span>
+          <span data-i18n="top.13">Naptáremlékeztetők</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">29 nyelv</span>
         </p>
       </div>
     </section>
@@ -433,7 +435,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.4">Helyi felvétel</h3>
-          <p data-i18n="features.5">Igény szerint rögzítheted az alapértelmezett mikrofont és azt, amit hallasz. A LockMic dátummal ellátott keveréket ír a Macedre – semmi nem kerül feltöltésre, és a némítás felvétel közben is működik.</p>
+          <p data-i18n="features.5">Igény szerint rögzítheted az alapértelmezett mikrofont és azt, amit hallasz. A LockMic dátummal ellátott keveréket ír a Macedre – semmi nem kerül feltöltésre, és a némítás felvétel közben is működik. 30 másodperc, 1 vagy 2 perc csend után magától is leállhat.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -446,7 +448,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.6">Minden bemenet némítása</h3>
-          <p data-i18n="features.7">Alapértelmezés szerint a LockMic minden vezérelhető bemeneti eszközt némít – ideális, ha a Zoom és a Meet nem ért egyet abban, melyik „a” mikrofon.</p>
+          <p data-i18n="features.7">Alapértelmezés szerint a LockMic minden vezérelhető bemeneti eszközt némít – ideális, ha a Zoom és a Meet nem ért egyet abban, melyik „a” mikrofon. Válaszd ki, hogyan némítson: rendszernémítás, a bemeneti hangerő 0-ra állítása (így az alkalmazások soha nem mutatják a „a rendszer némította” figyelmeztetést), vagy mindkettő.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -485,7 +487,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.12">Vezérlés a menüsorból</h3>
-          <p data-i18n="features.13">Kattints az ikonra a váltáshoz. Jobb kattintással megjelenik az állapot, a némítás hatóköre, a kijelzőnkénti lebegő HUD és a Beállítások.</p>
+          <p data-i18n="features.13">Kattints az ikonra a váltáshoz. Jobb kattintással megjelenik az állapot, a némítás hatóköre, a kijelzőnkénti lebegő HUD és a Beállítások. Válaszd ki az ikon stílusát: piros/zöld, egyszínű, piros doboz vagy ON / OFF szöveg.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -504,13 +506,24 @@
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
             <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="feature-icon-accent" d="M12 13v3l2 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.18">Naptáremlékeztetők</h3>
+          <p data-i18n="features.19">Opcionális visszaszámlálás a megbeszélések előtt. Két perccel egy naptáresemény előtt lebegő kártya jelenik meg élő visszaszámlálással, késleltetéssel és egy figyelmeztető hanggal, amelyet a kezdés közeledtével egyre nehezebb figyelmen kívül hagyni. A LockMic a Mac naptárjaiból olvassa ki az események címét és idejét. Semmi nem kerül feltöltésre.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
               <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <h3 data-i18n="features.16">23 nyelv</h3>
+          <h3 data-i18n="features.16">29 nyelv</h3>
           <p data-i18n="features.17">Automatikusan követi a macOS nyelvét – angol, német, francia, spanyol, japán, kínai, koreai és még sok más.</p>
         </article>
       </div>
@@ -564,6 +577,9 @@
           <div class="key-row muted-row"><span data-i18n="hotkeys.12">Push-to-flip</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">Szóköz</kbd><em data-i18n="hotkeys.14">alapból kikapcsolva</em>
           </div>
         </div>
+          <div class="key-row"><span data-i18n="hotkeys.15">Felvétel indítása</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.16">Felvétel leállítása</span><kbd>⌥</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.17">Megbeszéléskártya bezárása</span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
       </div>
     </section>
 

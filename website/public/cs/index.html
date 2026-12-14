@@ -138,7 +138,7 @@
       "Global hotkeys including push-to-talk and push-to-mute",
       "On-screen and floating HUD",
       "Record microphone and system playback to a dated mix stored only on your Mac",
-      "23 languages",
+      "29 languages",
       "Mac App Store, Homebrew, and DMG install"
     ],
     "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
@@ -295,7 +295,9 @@
           <span class="dot"></span>
           <span data-i18n="top.11">Obousměrná synchronizace hovorů</span>
           <span class="dot"></span>
-          <span data-i18n="top.12">23 jazyků</span>
+          <span data-i18n="top.13">Upozornění z kalendáře</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">29 jazyků</span>
         </p>
       </div>
     </section>
@@ -433,7 +435,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.4">Nahrávání lokálně</h3>
-          <p data-i18n="features.5">Volitelně nahrávejte výchozí mikrofon i to, co slyšíte. LockMic zapíše na váš Mac mix s datem – nic se nenahrává na server a ztlumení funguje i během nahrávání.</p>
+          <p data-i18n="features.5">Volitelně nahrávejte výchozí mikrofon i to, co slyšíte. LockMic zapíše na váš Mac mix s datem – nic se nenahrává na server a ztlumení funguje i během nahrávání. Může se zastavit sama po 30 sekundách, 1 nebo 2 minutách ticha.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -446,7 +448,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.6">Ztlumit všechny vstupy</h3>
-          <p data-i18n="features.7">Ve výchozím nastavení LockMic ztlumí každé ovladatelné vstupní zařízení – ideální, když se Zoom a Meet nedokážou shodnout, který mikrofon je „ten“ mikrofon.</p>
+          <p data-i18n="features.7">Ve výchozím nastavení LockMic ztlumí každé ovladatelné vstupní zařízení – ideální, když se Zoom a Meet nedokážou shodnout, který mikrofon je „ten“ mikrofon. Zvolte, jak ztlumí: systémové ztlumení, vstupní hlasitost nastavená na 0 (aplikace tak nikdy nezobrazí varování „ztlumeno systémem“), nebo obojí.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -485,7 +487,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.12">Ovládání z řádku nabídek</h3>
-          <p data-i18n="features.13">Kliknutím na ikonu přepnete. Kliknutím pravým tlačítkem zobrazíte stav, rozsah ztlumení, plovoucí HUD pro každý displej a Nastavení.</p>
+          <p data-i18n="features.13">Kliknutím na ikonu přepnete. Kliknutím pravým tlačítkem zobrazíte stav, rozsah ztlumení, plovoucí HUD pro každý displej a Nastavení. Vyberte styl ikony: červená/zelená, jednobarevná, červený rámeček nebo text ON / OFF.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -504,13 +506,24 @@
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
             <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="feature-icon-accent" d="M12 13v3l2 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.18">Upozornění z kalendáře</h3>
+          <p data-i18n="features.19">Volitelné odpočítávání před schůzkami. Dvě minuty před událostí v kalendáři se objeví plovoucí karta s živým odpočtem, odložením a zvukovým upozorněním, které je tím hůř přeslechnout, čím blíž je začátek. LockMic čte názvy a časy událostí z kalendářů ve vašem Macu. Nic se nenahrává.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
               <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <h3 data-i18n="features.16">23 jazyků</h3>
+          <h3 data-i18n="features.16">29 jazyků</h3>
           <p data-i18n="features.17">Automaticky sleduje jazyk vašeho macOS – angličtina, němčina, francouzština, španělština, japonština, čínština, korejština a mnoho dalších.</p>
         </article>
       </div>
@@ -564,6 +577,9 @@
           <div class="key-row muted-row"><span data-i18n="hotkeys.12">Push-to-flip</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">Mezerník</kbd><em data-i18n="hotkeys.14">ve výchozím stavu vypnuto</em>
           </div>
         </div>
+          <div class="key-row"><span data-i18n="hotkeys.15">Spustit nahrávání</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.16">Zastavit nahrávání</span><kbd>⌥</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.17">Zavřít kartu schůzky</span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
       </div>
     </section>
 

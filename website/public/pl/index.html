@@ -138,7 +138,7 @@
       "Global hotkeys including push-to-talk and push-to-mute",
       "On-screen and floating HUD",
       "Record microphone and system playback to a dated mix stored only on your Mac",
-      "23 languages",
+      "29 languages",
       "Mac App Store, Homebrew, and DMG install"
     ],
     "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
@@ -295,7 +295,9 @@
           <span class="dot"></span>
           <span data-i18n="top.11">Dwukierunkowa synchronizacja rozmów</span>
           <span class="dot"></span>
-          <span data-i18n="top.12">23 języki</span>
+          <span data-i18n="top.13">Powiadomienia z kalendarza</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">29 języki</span>
         </p>
       </div>
     </section>
@@ -433,7 +435,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.4">Nagrywaj lokalnie</h3>
-          <p data-i18n="features.5">Opcjonalnie nagrywaj domyślny mikrofon i to, co słyszysz. LockMic zapisuje opatrzony datą miks na twoim Macu — nic nie jest wysyłane, a wyciszanie działa także podczas nagrywania.</p>
+          <p data-i18n="features.5">Opcjonalnie nagrywaj domyślny mikrofon i to, co słyszysz. LockMic zapisuje opatrzony datą miks na twoim Macu — nic nie jest wysyłane, a wyciszanie działa także podczas nagrywania. Może zatrzymać się samo po 30 sekundach, 1 lub 2 minutach ciszy.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -446,7 +448,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.6">Wyciszaj wszystkie wejścia</h3>
-          <p data-i18n="features.7">Domyślnie LockMic wycisza każde sterowalne urządzenie wejściowe — idealne, gdy Zoom i Meet nie zgadzają się, który mikrofon jest „tym” mikrofonem.</p>
+          <p data-i18n="features.7">Domyślnie LockMic wycisza każde sterowalne urządzenie wejściowe — idealne, gdy Zoom i Meet nie zgadzają się, który mikrofon jest „tym” mikrofonem. Wybierz sposób wyciszania: wyciszenie systemowe, głośność wejścia ustawiona na 0 (aplikacje nigdy nie pokażą ostrzeżenia „wyciszone przez system”) lub oba.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -485,7 +487,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.12">Sterowanie z paska menu</h3>
-          <p data-i18n="features.13">Kliknij ikonę, aby przełączyć. Kliknij prawym przyciskiem, aby zobaczyć stan, zakres wyciszenia, pływający HUD dla każdego wyświetlacza i Ustawienia.</p>
+          <p data-i18n="features.13">Kliknij ikonę, aby przełączyć. Kliknij prawym przyciskiem, aby zobaczyć stan, zakres wyciszenia, pływający HUD dla każdego wyświetlacza i Ustawienia. Wybierz styl ikony: czerwony/zielony, jednokolorowy, czerwone pole lub tekst ON / OFF.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -504,13 +506,24 @@
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
             <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="feature-icon-accent" d="M12 13v3l2 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.18">Powiadomienia z kalendarza</h3>
+          <p data-i18n="features.19">Opcjonalne odliczanie przed spotkaniami. Dwie minuty przed wydarzeniem z kalendarza pojawia się pływająca karta z odliczaniem na żywo, drzemką i dźwiękiem alertu, który coraz trudniej przeoczyć w miarę zbliżania się startu. LockMic odczytuje tytuły i godziny wydarzeń z kalendarzy na Twoim Macu. Nic nie jest wysyłane.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
               <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <h3 data-i18n="features.16">23 języki</h3>
+          <h3 data-i18n="features.16">29 języki</h3>
           <p data-i18n="features.17">Automatycznie dopasowuje się do języka macOS — angielski, niemiecki, francuski, hiszpański, japoński, chiński, koreański i wiele innych.</p>
         </article>
       </div>
@@ -564,6 +577,9 @@
           <div class="key-row muted-row"><span data-i18n="hotkeys.12">Push-to-flip</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">Spacja</kbd><em data-i18n="hotkeys.14">domyślnie wyłączone</em>
           </div>
         </div>
+          <div class="key-row"><span data-i18n="hotkeys.15">Rozpocznij nagrywanie</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.16">Zatrzymaj nagrywanie</span><kbd>⌥</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.17">Zamknij kartę spotkania</span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
       </div>
     </section>
 

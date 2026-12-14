@@ -138,7 +138,7 @@
       "Global hotkeys including push-to-talk and push-to-mute",
       "On-screen and floating HUD",
       "Record microphone and system playback to a dated mix stored only on your Mac",
-      "23 languages",
+      "29 languages",
       "Mac App Store, Homebrew, and DMG install"
     ],
     "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
@@ -295,7 +295,9 @@
           <span class="dot"></span>
           <span data-i18n="top.11">ซิงก์การโทรสองทาง</span>
           <span class="dot"></span>
-          <span data-i18n="top.12">23 ภาษา</span>
+          <span data-i18n="top.13">การแจ้งเตือนจากปฏิทิน</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">29 ภาษา</span>
         </p>
       </div>
     </section>
@@ -433,7 +435,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.4">บันทึกในเครื่อง</h3>
-          <p data-i18n="features.5">เลือกบันทึกไมค์เริ่มต้นและเสียงที่คุณได้ยินได้ LockMic จะเขียนไฟล์มิกซ์ที่มีวันที่ลงบน Mac ของคุณ ไม่มีการอัปโหลดใด ๆ และการปิดเสียงยังใช้ได้ขณะบันทึก</p>
+          <p data-i18n="features.5">เลือกบันทึกไมค์เริ่มต้นและเสียงที่คุณได้ยินได้ LockMic จะเขียนไฟล์มิกซ์ที่มีวันที่ลงบน Mac ของคุณ ไม่มีการอัปโหลดใด ๆ และการปิดเสียงยังใช้ได้ขณะบันทึก สามารถหยุดเองได้หลังเงียบ 30 วินาที, 1 หรือ 2 นาที</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -446,7 +448,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.6">ปิดเสียงอินพุตทั้งหมด</h3>
-          <p data-i18n="features.7">โดยค่าเริ่มต้น LockMic จะปิดเสียงอุปกรณ์อินพุตทุกตัวที่ควบคุมได้ เหมาะเมื่อ Zoom กับ Meet เห็นไม่ตรงกันว่าไมค์ตัวไหนคือ “ตัวนั้น”</p>
+          <p data-i18n="features.7">โดยค่าเริ่มต้น LockMic จะปิดเสียงอุปกรณ์อินพุตทุกตัวที่ควบคุมได้ เหมาะเมื่อ Zoom กับ Meet เห็นไม่ตรงกันว่าไมค์ตัวไหนคือ “ตัวนั้น” เลือกวิธีปิดเสียง: ปิดเสียงของระบบ, ตั้งระดับเสียงอินพุตเป็น 0 (แอปจึงไม่แสดงคำเตือน “ถูกปิดเสียงโดยระบบ”) หรือทั้งสองอย่าง</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -485,7 +487,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.12">ควบคุมจากเมนูบาร์</h3>
-          <p data-i18n="features.13">คลิกไอคอนเพื่อสลับ คลิกขวาเพื่อดูสถานะ ขอบเขตการปิดเสียง HUD แบบลอยของแต่ละจอ และการตั้งค่า</p>
+          <p data-i18n="features.13">คลิกไอคอนเพื่อสลับ คลิกขวาเพื่อดูสถานะ ขอบเขตการปิดเสียง HUD แบบลอยของแต่ละจอ และการตั้งค่า เลือกรูปแบบไอคอน: แดง/เขียว, สีเดียว, กล่องสีแดง หรือข้อความ ON / OFF</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -504,13 +506,24 @@
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
             <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="feature-icon-accent" d="M12 13v3l2 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.18">การแจ้งเตือนจากปฏิทิน</h3>
+          <p data-i18n="features.19">นับถอยหลังก่อนการประชุมของคุณ (ไม่บังคับ) ก่อนกิจกรรมในปฏิทินสองนาที จะมีการ์ดลอยพร้อมนับถอยหลังสด การเลื่อนเตือน และเสียงแจ้งเตือนที่ยิ่งใกล้เวลาเริ่มยิ่งฟังข้ามได้ยาก LockMic อ่านชื่อและเวลาของกิจกรรมจากปฏิทินบน Mac ของคุณ ไม่มีการอัปโหลดใด ๆ</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
               <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <h3 data-i18n="features.16">23 ภาษา</h3>
+          <h3 data-i18n="features.16">29 ภาษา</h3>
           <p data-i18n="features.17">ใช้ภาษาตาม macOS ของคุณโดยอัตโนมัติ — อังกฤษ เยอรมัน ฝรั่งเศส สเปน ญี่ปุ่น จีน เกาหลี และอีกมากมาย</p>
         </article>
       </div>
@@ -564,6 +577,9 @@
           <div class="key-row muted-row"><span data-i18n="hotkeys.12">กดค้างเพื่อสลับ</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">Space</kbd><em data-i18n="hotkeys.14">ปิดไว้เป็นค่าเริ่มต้น</em>
           </div>
         </div>
+          <div class="key-row"><span data-i18n="hotkeys.15">เริ่มบันทึก</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.16">หยุดบันทึก</span><kbd>⌥</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.17">ปิดการ์ดการประชุม</span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
       </div>
     </section>
 

@@ -138,7 +138,7 @@
       "Global hotkeys including push-to-talk and push-to-mute",
       "On-screen and floating HUD",
       "Record microphone and system playback to a dated mix stored only on your Mac",
-      "23 languages",
+      "29 languages",
       "Mac App Store, Homebrew, and DMG install"
     ],
     "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
@@ -295,7 +295,9 @@
           <span class="dot"></span>
           <span data-i18n="top.11">Sinkronisasi panggilan dua arah</span>
           <span class="dot"></span>
-          <span data-i18n="top.12">23 bahasa</span>
+          <span data-i18n="top.13">Peringatan kalender</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">29 bahasa</span>
         </p>
       </div>
     </section>
@@ -433,7 +435,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.4">Rekam secara lokal</h3>
-          <p data-i18n="features.5">Secara opsional, rekam mikrofon default dan suara yang Anda dengar. LockMic menulis campuran bertanggal di Mac Anda — tidak ada yang diunggah, dan bisu tetap berfungsi saat Anda merekam.</p>
+          <p data-i18n="features.5">Secara opsional, rekam mikrofon default dan suara yang Anda dengar. LockMic menulis campuran bertanggal di Mac Anda — tidak ada yang diunggah, dan bisu tetap berfungsi saat Anda merekam. Rekaman dapat berhenti sendiri setelah hening 30 detik, 1 atau 2 menit.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -446,7 +448,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.6">Bisukan semua input</h3>
-          <p data-i18n="features.7">Secara default LockMic membisukan setiap perangkat input yang dapat dikendalikan — ideal saat Zoom dan Meet tidak sepakat mikrofon mana yang menjadi mikrofon “utama”.</p>
+          <p data-i18n="features.7">Secara default LockMic membisukan setiap perangkat input yang dapat dikendalikan — ideal saat Zoom dan Meet tidak sepakat mikrofon mana yang menjadi mikrofon “utama”. Pilih cara membisukan: bisu sistem, volume input diatur ke 0 (sehingga aplikasi tidak pernah menampilkan peringatan “dibisukan oleh sistem”), atau keduanya.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -485,7 +487,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.12">Kendali dari bilah menu</h3>
-          <p data-i18n="features.13">Klik ikon untuk beralih. Klik kanan untuk status, cakupan bisu, HUD mengambang per layar, dan Preferensi.</p>
+          <p data-i18n="features.13">Klik ikon untuk beralih. Klik kanan untuk status, cakupan bisu, HUD mengambang per layar, dan Preferensi. Pilih gaya ikon: merah/hijau, monokrom, kotak merah, atau teks ON / OFF.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -504,13 +506,24 @@
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
             <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="feature-icon-accent" d="M12 13v3l2 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.18">Peringatan kalender</h3>
+          <p data-i18n="features.19">Hitung mundur opsional sebelum rapat Anda. Dua menit sebelum acara kalender, kartu melayang muncul dengan hitung mundur langsung, tunda, dan suara peringatan yang makin sulit diabaikan saat waktu mulai mendekat. LockMic membaca judul dan waktu acara dari kalender di Mac Anda. Tidak ada yang diunggah.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
               <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <h3 data-i18n="features.16">23 bahasa</h3>
+          <h3 data-i18n="features.16">29 bahasa</h3>
           <p data-i18n="features.17">Mengikuti bahasa macOS Anda secara otomatis — Inggris, Jerman, Prancis, Spanyol, Jepang, Mandarin, Korea, dan banyak lagi.</p>
         </article>
       </div>
@@ -564,6 +577,9 @@
           <div class="key-row muted-row"><span data-i18n="hotkeys.12">Push-to-flip</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">Spasi</kbd><em data-i18n="hotkeys.14">nonaktif secara default</em>
           </div>
         </div>
+          <div class="key-row"><span data-i18n="hotkeys.15">Mulai merekam</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.16">Hentikan rekaman</span><kbd>⌥</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.17">Tutup kartu rapat</span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
       </div>
     </section>
 

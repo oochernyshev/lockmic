@@ -138,7 +138,7 @@
       "Global hotkeys including push-to-talk and push-to-mute",
       "On-screen and floating HUD",
       "Record microphone and system playback to a dated mix stored only on your Mac",
-      "23 languages",
+      "29 languages",
       "Mac App Store, Homebrew, and DMG install"
     ],
     "keywords": "macOS microphone mute, system-wide mic mute, local recording, menu bar, Zoom, Teams, Meet, Core Audio, open source"
@@ -295,7 +295,9 @@
           <span class="dot"></span>
           <span data-i18n="top.11">Sincronización bidireccional de llamadas</span>
           <span class="dot"></span>
-          <span data-i18n="top.12">23 idiomas</span>
+          <span data-i18n="top.13">Alertas del calendario</span>
+          <span class="dot"></span>
+          <span data-i18n="top.12">29 idiomas</span>
         </p>
       </div>
     </section>
@@ -433,7 +435,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.4">Grabar en local</h3>
-          <p data-i18n="features.5">Captura, si quieres, tu micrófono predeterminado y lo que oyes. LockMic guarda una mezcla con fecha en tu Mac: no se sube nada y el silencio sigue funcionando mientras grabas.</p>
+          <p data-i18n="features.5">Captura, si quieres, tu micrófono predeterminado y lo que oyes. LockMic guarda una mezcla con fecha en tu Mac: no se sube nada y el silencio sigue funcionando mientras grabas. Puede detenerse sola tras 30 segundos, 1 o 2 minutos de silencio.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -446,7 +448,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.6">Silenciar todas las entradas</h3>
-          <p data-i18n="features.7">De forma predeterminada, LockMic silencia todos los dispositivos de entrada controlables: ideal cuando Zoom y Meet no se ponen de acuerdo sobre cuál es «el» micrófono.</p>
+          <p data-i18n="features.7">De forma predeterminada, LockMic silencia todos los dispositivos de entrada controlables: ideal cuando Zoom y Meet no se ponen de acuerdo sobre cuál es «el» micrófono. Elige cómo silencia: el silencio del sistema, el volumen de entrada a 0 (así las apps nunca muestran el aviso «silenciado por el sistema») o ambos.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -485,7 +487,7 @@
             </svg>
           </div>
           <h3 data-i18n="features.12">Control desde la barra de menús</h3>
-          <p data-i18n="features.13">Haz clic en el icono para alternar. Clic derecho para ver el estado, el alcance del silencio, el HUD flotante por pantalla y los Ajustes.</p>
+          <p data-i18n="features.13">Haz clic en el icono para alternar. Clic derecho para ver el estado, el alcance del silencio, el HUD flotante por pantalla y los Ajustes. Elige el estilo del icono: rojo/verde, monocromo, recuadro rojo o texto ON / OFF.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -504,13 +506,24 @@
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
             <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="feature-icon-accent" d="M12 13v3l2 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.18">Alertas del calendario</h3>
+          <p data-i18n="features.19">Cuenta atrás opcional antes de tus reuniones. Dos minutos antes de un evento del calendario aparece una tarjeta flotante con cuenta atrás en vivo, posponer y un sonido de alerta cada vez más difícil de ignorar a medida que se acerca el inicio. LockMic lee los títulos y las horas de los eventos de los calendarios de tu Mac. No se sube nada.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
               <path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <h3 data-i18n="features.16">23 idiomas</h3>
+          <h3 data-i18n="features.16">29 idiomas</h3>
           <p data-i18n="features.17">Sigue automáticamente el idioma de tu macOS: inglés, alemán, francés, español, japonés, chino, coreano y muchos más.</p>
         </article>
       </div>
@@ -564,6 +577,9 @@
           <div class="key-row muted-row"><span data-i18n="hotkeys.12">Pulsar para invertir</span><kbd>⌥</kbd><kbd data-i18n="hotkeys.13">Espacio</kbd><em data-i18n="hotkeys.14">desactivado por defecto</em>
           </div>
         </div>
+          <div class="key-row"><span data-i18n="hotkeys.15">Iniciar grabación</span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.16">Detener grabación</span><kbd>⌥</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+          <div class="key-row"><span data-i18n="hotkeys.17">Cerrar tarjeta de reunión</span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>D</kbd></div>
       </div>
     </section>
 
