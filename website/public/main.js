@@ -615,6 +615,7 @@
   }
   if (match) {
     match.classList.add("suggested");
+    match.title = "\u2726 " + (navigator.language || "");
     panel.insertBefore(match, panel.firstChild);
   }
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });

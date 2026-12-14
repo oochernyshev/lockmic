@@ -1912,4 +1912,10 @@ kbd {
 [dir="rtl"] .lang-menu { margin-left: 0; margin-right: 10px; }
 [dir="rtl"] .lang-menu-panel { right: auto; left: 0; }
 @media (max-width: 720px) { [dir="rtl"] .lang-menu { margin-right: auto; } [dir="rtl"] .lang-menu + .nav-toggle { margin-right: 0; } }
-.lang-menu-panel a.suggested { background: rgba(130, 140, 255, 0.16); color: var(--text); }
+.lang-menu-panel a.suggested {
+  background: rgba(130, 140, 255, 0.16); color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(150, 160, 255, 0.55);
+}
+.lang-menu-panel a.suggested::after {
+  content: "\2726"; margin-inline-start: 8px; font-size: 0.8em; color: #a9b0ff;
+}
