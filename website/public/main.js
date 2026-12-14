@@ -595,5 +595,27 @@
   const menu = document.getElementById("langMenu");
   if (!menu) return;
   document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  // Put the visitor's browser language first in the list.
+  const panel = menu.querySelector(".lang-menu-panel");
+  const links = Array.from(panel.querySelectorAll("a"));
+  const byTag = new Map(links.map((a) => [(a.getAttribute("hreflang") || "en").toLowerCase(), a]));
+  const pick = (tag) => {
+    const t = tag.toLowerCase();
+    const [base, region] = t.split("-");
+    if (byTag.has(t)) return byTag.get(t);
+    if (base === "zh") return byTag.get(/^(tw|hk|mo)$/.test(region || "") || t.includes("hant") ? "zh-hant" : "zh-hans");
+    if (base === "pt") return byTag.get(region === "br" ? "pt-br" : "pt") || byTag.get("pt-br");
+    if (base === "no" || base === "nn") return byTag.get("nb");
+    return byTag.get(base);
+  };
+  let match = null;
+  for (const tag of navigator.languages || [navigator.language || "en"]) {
+    match = pick(tag);
+    if (match) break;
+  }
+  if (match && match !== links[0]) {
+    match.classList.add("suggested");
+    panel.insertBefore(match, panel.firstChild);
+  }
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
 })();
