@@ -40,7 +40,6 @@ struct PreferencesView: View {
     @ObservedObject var callSync: CallSyncCoordinator
     @State private var selection: PreferencesTab
     @State private var updateAvailable = UpdateChecker.shared.availableUpdate != nil
-
     init(
         preferences: PreferencesStore,
         mic: MicController,
@@ -58,12 +57,7 @@ struct PreferencesView: View {
     }
 
     var body: some View {
-        NavigationSplitView {
-            sidebar
-                .navigationSplitViewColumnWidth(min: 160, ideal: 168, max: 220)
-        } detail: {
-            detailPane
-        }
+        container
         .frame(
             minWidth: PreferencesChrome.windowMinSize.width,
             idealWidth: PreferencesChrome.windowIdealSize.width,
@@ -81,6 +75,29 @@ struct PreferencesView: View {
         }
         .onAppear {
             updateAvailable = UpdateChecker.shared.availableUpdate != nil
+        }
+    }
+
+    /// `NavigationSplitView` always keeps its sidebar on the left on macOS, even in right-to-left
+    /// languages. In those, use a plain row (which mirrors with the layout direction) so the
+    /// sidebar sits on the right like System Settings does.
+    @ViewBuilder
+    private var container: some View {
+        if L10n.isRightToLeft {
+            HStack(spacing: 0) {
+                sidebar
+                    .frame(width: 190)
+                Divider()
+                detailPane
+            }
+            .environment(\.layoutDirection, .rightToLeft)
+        } else {
+            NavigationSplitView {
+                sidebar
+                    .navigationSplitViewColumnWidth(min: 160, ideal: 168, max: 220)
+            } detail: {
+                detailPane
+            }
         }
     }
 

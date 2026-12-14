@@ -31,6 +31,12 @@ options:
     - tr
     - uk
     - zh-Hans
+    - zh-Hant
+    - pt-BR
+    - ar
+    - hi
+    - id
+    - th
 settings:
   base:
     SWIFT_VERSION: "5.0"

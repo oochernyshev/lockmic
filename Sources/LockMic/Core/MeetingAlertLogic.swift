@@ -76,9 +76,9 @@ enum MeetingAlertLogic {
         return formatter.string(from: date)
     }
 
-    static func headline(timeText: String, title: String) -> String {
+    static func headline(timeText: String, title: String, untitled: String = "Calendar Meeting") -> String {
         let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        let display = name.isEmpty ? "Calendar Meeting" : name
+        let display = name.isEmpty ? untitled : name
         if timeText.isEmpty { return display }
         return "\(timeText) \(display)"
     }

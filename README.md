@@ -45,7 +45,7 @@ Available through the Mac App Store, Homebrew, and a direct DMG. See [ARCHITECTU
 
 UI follows the macOS system language. Bundled localizations:
 
-**23 languages** — English (default) plus Czech, Danish, German, Greek, Spanish, Finnish, French, Hungarian, Italian, Japanese, Korean, Norwegian (Bokmål), Dutch, Polish, Portuguese, Romanian, Russian, Serbian (Latinica), Swedish, Turkish, Ukrainian, Chinese (Simplified).
+**29 languages** — English (default) plus Czech, Danish, German, Greek, Spanish, Finnish, French, Hungarian, Italian, Japanese, Korean, Norwegian (Bokmål), Dutch, Polish, Portuguese, Romanian, Russian, Serbian (Latinica), Swedish, Turkish, Ukrainian, Chinese (Simplified), Chinese (Traditional), Portuguese (Brazil), Arabic, Hindi, Indonesian, Thai.
 
 One file per language under [`Resources/Localization/`](./Resources/Localization/) (`xx.lproj/Localizable.strings`). See that folder’s README for the full table.
 

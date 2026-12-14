@@ -411,7 +411,7 @@ final class StatusItemController {
             menu.addItem(.separator())
 
             let agree = NSMenuItem(
-                title: "Set Up LockMic…",
+                title: L10n.tr("menu.setup"),
                 action: #selector(openOnboarding),
                 keyEquivalent: ""
             )
@@ -734,6 +734,13 @@ final class StatusItemController {
         if featuresEnabled {
             UsageReporter.record(.openPreferences, source: source)
         }
+        var tab = tab
+        #if DEBUG
+        // Debug builds: `-LockMicDebugTab devices` opens that tab (used to screenshot translations).
+        if let raw = UserDefaults.standard.string(forKey: "LockMicDebugTab"), let debugTab = PreferencesTab(rawValue: raw) {
+            tab = debugTab
+        }
+        #endif
         if preferencesWindow == nil {
             let view = PreferencesView(
                 preferences: preferences,

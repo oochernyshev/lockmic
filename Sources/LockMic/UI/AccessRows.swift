@@ -58,9 +58,9 @@ struct AccessibilityAccessRow: View {
         AccessRow(
             granted: granted,
             neededIcon: "hand.raised.fill",
-            title: granted ? "Accessibility access granted" : "Accessibility access needed",
-            detail: "Lets LockMic sync mute with Meet, Teams and Zoom.",
-            action: .init(title: "Allow Access…") { AccessibilityPrompt.requestNow() },
+            title: granted ? L10n.tr("access.accessibility.granted") : L10n.tr("access.accessibility.needed"),
+            detail: L10n.tr("access.accessibility.detail"),
+            action: .init(title: L10n.tr("access.allow")) { AccessibilityPrompt.requestNow() },
             boxed: boxed
         )
         .onReceive(timer) { _ in granted = AXIsProcessTrusted() }
@@ -78,7 +78,7 @@ struct CalendarAccessRow: View {
             granted: meetings.access == .granted,
             neededIcon: "calendar.badge.exclamationmark",
             title: title,
-            detail: "Lets LockMic show the countdown before your meetings.",
+            detail: L10n.tr("access.calendar.detail"),
             action: action,
             boxed: boxed
         )
@@ -88,18 +88,18 @@ struct CalendarAccessRow: View {
 
     private var title: String {
         switch meetings.access {
-        case .granted: return "Calendar access granted"
-        case .notDetermined: return "Calendar access needed"
-        case .denied: return "Calendar access is off"
-        case .restricted: return "Calendar access is restricted"
+        case .granted: return L10n.tr("access.calendar.granted")
+        case .notDetermined: return L10n.tr("access.calendar.needed")
+        case .denied: return L10n.tr("access.calendar.off")
+        case .restricted: return L10n.tr("access.calendar.restricted")
         }
     }
 
     private var action: AccessRow.Action? {
         switch meetings.access {
         case .granted: return nil
-        case .notDetermined: return .init(title: "Allow Access…") { meetings.requestAccessAndEnable() }
-        case .denied, .restricted: return .init(title: "Open Settings…") { meetings.openPrivacySettings() }
+        case .notDetermined: return .init(title: L10n.tr("access.allow")) { meetings.requestAccessAndEnable() }
+        case .denied, .restricted: return .init(title: L10n.tr("access.open_settings")) { meetings.openPrivacySettings() }
         }
     }
 }
@@ -121,17 +121,17 @@ struct MicrophoneAccessRow: View {
         AccessRow(
             granted: access == .granted,
             neededIcon: "mic.slash.fill",
-            title: access == .granted ? "Microphone access granted"
-                : access == .denied ? "Microphone access is off" : "Microphone access needed",
-            detail: "Lets LockMic record your voice.",
+            title: access == .granted ? L10n.tr("access.microphone.granted")
+                : access == .denied ? L10n.tr("access.microphone.off") : L10n.tr("access.microphone.needed"),
+            detail: L10n.tr("access.microphone.detail"),
             action: access == .denied
-                ? .init(title: "Open Settings…") {
+                ? .init(title: L10n.tr("access.open_settings")) {
                     openPrivacySettings([
                         "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Microphone",
                         "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
                     ])
                 }
-                : .init(title: "Allow Access…") {
+                : .init(title: L10n.tr("access.allow")) {
                     Task {
                         _ = await SessionPermissions.requestMicrophoneAccess()
                         access = SessionPermissions.liveMicrophoneAccess()
@@ -153,17 +153,17 @@ struct SystemAudioAccessRow: View {
         AccessRow(
             granted: access == .granted,
             neededIcon: "speaker.slash.fill",
-            title: access == .granted ? "System audio access granted"
-                : access == .denied ? "System audio access is off" : "System audio access needed",
-            detail: "Lets LockMic record what you hear, such as other call participants.",
+            title: access == .granted ? L10n.tr("access.system_audio.granted")
+                : access == .denied ? L10n.tr("access.system_audio.off") : L10n.tr("access.system_audio.needed"),
+            detail: L10n.tr("access.system_audio.detail"),
             action: access == .denied
-                ? .init(title: "Open Settings…") {
+                ? .init(title: L10n.tr("access.open_settings")) {
                     openPrivacySettings([
                         "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_ScreenCapture",
                         "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture",
                     ])
                 }
-                : .init(title: "Allow Access…") {
+                : .init(title: L10n.tr("access.allow")) {
                     Task {
                         _ = await SystemAudioAccess.request()
                         access = SystemAudioAccess.current
