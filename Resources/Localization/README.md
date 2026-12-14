@@ -27,6 +27,12 @@ One folder per language (`xx.lproj/Localizable.strings`).
 | `tr` | Turkish |
 | `uk` | Ukrainian |
 | `zh-Hans` | Chinese (Simplified) |
+| `zh-Hant` | Chinese (Traditional) |
+| `pt-BR` | Portuguese (Brazil) |
+| `ar` | Arabic (right-to-left) |
+| `hi` | Hindi |
+| `id` | Indonesian |
+| `th` | Thai |
 
 ## Format
 
