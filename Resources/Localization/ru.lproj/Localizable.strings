@@ -312,3 +312,17 @@
 "access.open_settings" = "Открыть Настройки…";
 "menu.setup" = "Настроить LockMic…";
 "about.open_app_store" = "Открыть Mac App Store";
+
+/* Sync, mute method, menu bar icon and getting started */
+"general.options.menubaricon" = "Значок в строке меню";
+"general.options.menubaricon.monochrome" = "Монохромный";
+"general.options.menubaricon.red" = "Красный значок";
+"general.options.menubaricon.text" = "ON / OFF";
+"general.options.menubaricon.redbox" = "Красный квадрат";
+"general.options.menubaricon.caption" = "Каждая плитка показывает включённый микрофон (слева) и выключенный звук (справа). Во время записи на значке появляется красная точка.";
+"general.options.menubaricon.redgreen" = "Красный / зелёный";
+"tab.appearance" = "Оформление";
+"appearance.indicators.header" = "Индикаторы";
+"recording.system_mix.name" = "Системный микс";
+"recording.system_mix.name_with_device" = "Системный микс (%@)";
+"recording.system_mix.detail" = "То, что вы слышите на выходе по умолчанию";
