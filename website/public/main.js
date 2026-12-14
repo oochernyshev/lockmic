@@ -620,3 +620,112 @@
   }
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
 })();
+
+// Language switch: flip the visible text into the new language, then load the page.
+(() => {
+  const links = document.querySelectorAll(".lang-menu-panel a, .lang-switcher a");
+  if (!links.length || !window.fetch || !Element.prototype.animate) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const SCROLL_KEY = "lockmic-lang-scroll";
+  try {
+    const saved = sessionStorage.getItem(SCROLL_KEY);
+    if (saved) {
+      sessionStorage.removeItem(SCROLL_KEY);
+      const y = parseInt(saved, 10);
+      if (y > 0) window.addEventListener("load", () => window.scrollTo(0, y), { once: true });
+    }
+  } catch (e) { /* storage unavailable */ }
+
+  const FLIP_MAX = 36;
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  };
+  const textNodes = (root) => {
+    const out = [];
+    const w = (root.ownerDocument || document).createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.trim()) out.push(n);
+    return out;
+  };
+
+  // Replace one text node by a wrapper holding per-character spans that flip to the new text.
+  function flipShort(node, text, delay) {
+    const old = Array.from(node.nodeValue);
+    const next = Array.from(text);
+    const wrap = document.createElement("span");
+    wrap.style.display = "inline";
+    node.parentNode.replaceChild(wrap, node);
+    const n = Math.max(old.length, next.length);
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement("span");
+      s.style.display = "inline-block";
+      s.style.whiteSpace = "pre";
+      s.textContent = old[i] === undefined ? "" : old[i];
+      wrap.appendChild(s);
+      s.animate([{ transform: "perspective(500px) rotateX(0deg)" }, { transform: "perspective(500px) rotateX(90deg)" }],
+        { duration: 180, delay: delay + i * 28, easing: "ease-in", fill: "both" }).onfinish = () => {
+        s.textContent = next[i] === undefined ? "" : next[i];
+        s.animate([{ transform: "perspective(500px) rotateX(-90deg)" }, { transform: "perspective(500px) rotateX(0deg)" }],
+          { duration: 220, easing: "ease-out", fill: "both" });
+      };
+    }
+  }
+
+  // Long text: scramble left to right into the new text.
+  function scrambleLong(node, text, delay) {
+    const target = Array.from(text);
+    const pool = target.filter((c) => c.trim());
+    if (!pool.length) { node.nodeValue = text; return; }
+    const start = performance.now() + delay;
+    const dur = 650;
+    const step = (now) => {
+      if (now < start) { requestAnimationFrame(step); return; }
+      const p = Math.min((now - start) / dur, 1);
+      const cut = Math.floor(p * target.length);
+      let out = "";
+      for (let i = 0; i < target.length; i++) out += i < cut || !target[i].trim() ? target[i] : pool[Math.floor(Math.random() * pool.length)];
+      node.nodeValue = out;
+      if (p < 1) requestAnimationFrame(step); else node.nodeValue = text;
+    };
+    requestAnimationFrame(step);
+  }
+
+  async function switchTo(href) {
+    const res = await fetch(href, { credentials: "same-origin" });
+    if (!res.ok) throw new Error("page unavailable");
+    const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+    const byId = new Map();
+    doc.querySelectorAll("[data-i18n]").forEach((n) => byId.set(n.getAttribute("data-i18n"), n));
+    let count = 0;
+    for (const el of Array.from(document.querySelectorAll("[data-i18n]"))) {
+      if (count > 70) break;
+      const other = byId.get(el.getAttribute("data-i18n"));
+      if (!other || !visible(el)) continue;
+      const from = textNodes(el);
+      const to = textNodes(other);
+      if (!from.length || from.length !== to.length) continue; // structure differs: leave it, the page load fixes it
+      from.forEach((node, k) => {
+        const text = to[k].nodeValue;
+        if (text === node.nodeValue) return;
+        const delay = count++ * 30;
+        if (Array.from(text).length <= FLIP_MAX && node.nodeValue.length <= FLIP_MAX * 2) flipShort(node, text, delay);
+        else scrambleLong(node, text, delay);
+      });
+    }
+    return Math.min(count * 30, 900) + 900;
+  }
+
+  links.forEach((a) => a.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.hasAttribute("aria-current") || reduce.matches) return;
+    e.preventDefault();
+    const href = a.getAttribute("href");
+    const menu = document.getElementById("langMenu");
+    if (menu) menu.open = false;
+    const go = () => {
+      try { sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY))); } catch (err) { /* ignore */ }
+      window.location.href = href;
+    };
+    switchTo(href).then((ms) => setTimeout(go, ms)).catch(go);
+  }));
+})();
