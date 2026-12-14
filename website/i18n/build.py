@@ -49,7 +49,14 @@ LANGS = {
     "tr": ("tr", "Türkçe", "tr_TR"),
     "uk": ("uk", "Українська", "uk_UA"),
     "zh-Hans": ("zh-hans", "简体中文", "zh_CN"),
+    # Added for site visitors; the macOS app itself does not ship these yet.
+    "hi": ("hi", "हिन्दी", "hi_IN"),
+    "th": ("th", "ไทย", "th_TH"),
+    "id": ("id", "Bahasa Indonesia", "id_ID"),
+    "ar": ("ar", "العربية", "ar_AE"),
+    "zh-Hant": ("zh-hant", "繁體中文", "zh_HK"),
 }
+RTL = {"ar"}
 EN_NAME = "English"
 
 VOID = {"img", "br", "hr", "input", "source", "meta", "link", "wbr", "path", "circle", "rect", "line", "use"}
@@ -375,7 +382,7 @@ def render(src, code, tr, en):
         out = out[:s] + r + out[e:]
 
     L = LANGS[code]
-    out = out.replace('<html lang="en">', f'<html lang="{code}">', 1)
+    out = out.replace('<html lang="en">', f'<html lang="{code}"' + (' dir="rtl"' if code in RTL else '') + '>', 1)
     out = out.replace('content="en_US"', f'content="{L[2]}"', 1)
 
     if "meta.title" in tr:

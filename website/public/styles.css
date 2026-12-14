@@ -1860,3 +1860,26 @@ kbd {
 .v2-shot { margin: 0 auto 2.5rem; max-width: 560px; text-align: center; }
 .v2-shot img { width: 100%; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.12); height: auto; display: block; filter: drop-shadow(0 30px 60px rgba(90, 110, 255, 0.28)); }
 .v2-shot figcaption { margin-top: 1rem; font-size: 0.9rem; color: var(--muted, #8b90a0); }
+
+/* Right-to-left languages (html[dir="rtl"], e.g. Arabic). Film/HUD overlays are device UI and stay put. */
+[dir="rtl"] .skip-link { left: auto; right: -999px; }
+[dir="rtl"] .skip-link:focus { right: 0; }
+[dir="rtl"] .nav-links { margin-left: 0; margin-right: 12px; }
+[dir="rtl"] .nav-actions,
+[dir="rtl"] .nav-toggle { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .section-head.left,
+[dir="rtl"] .review-source .github-star-display,
+[dir="rtl"] .alternative-installs,
+[dir="rtl"] .update-dmg { text-align: right; }
+[dir="rtl"] .feature-new { margin-left: 0; margin-right: 6px; }
+[dir="rtl"] .alternative-installs-body > .btn { margin-right: 0; margin-left: 12px; }
+[dir="rtl"] .update-dmg-steps { padding-left: 0; padding-right: 1.2em; }
+/* Commands, keycaps and the English press quotes stay left-to-right. */
+[dir="rtl"] .code-block,
+[dir="rtl"] pre,
+[dir="rtl"] code,
+[dir="rtl"] kbd,
+[dir="rtl"] .press-mentions,
+[dir="rtl"] .press-badges { direction: ltr; }
+[dir="rtl"] .code-block,
+[dir="rtl"] pre { text-align: left; }

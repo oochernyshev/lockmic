@@ -9,5 +9,6 @@ The English page `website/public/index.html` is the source. Translatable text ca
 - `python3 website/i18n/build.py build` regenerates `public/<lang>/index.html`, the hreflang block,
   the language switcher and the sitemap entries. `check` validates without writing.
 - After editing English copy or adding a `data-i18n` marker, rebuild and commit the generated files.
-- Languages mirror `Resources/Localization/*.lproj` (folder `zh-hans` for `zh-Hans`).
+- The first 22 languages mirror `Resources/Localization/*.lproj`; `hi th id ar zh-Hant` are site-only (the app does not ship them yet). Folder `zh-hans`/`zh-hant` for `zh-Hans`/`zh-Hant`.
+- Right-to-left languages are listed in `RTL` in `build.py` (adds `dir="rtl"`); mirrored rules are at the end of `styles.css`.
 - Not translated: `privacy.html` and the "LockMic Review" press box (third-party quotes).
