@@ -613,7 +613,7 @@
     match = pick(tag);
     if (match) break;
   }
-  if (match && match !== links[0]) {
+  if (match) {
     match.classList.add("suggested");
     panel.insertBefore(match, panel.firstChild);
   }
