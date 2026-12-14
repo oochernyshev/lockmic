@@ -621,10 +621,10 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
 })();
 
-// Language switch: flip the visible text into the new language, then load the page.
+// Language switch: a soft wipe sweeps over the page, the new language loads, the wipe sweeps away (see the head script).
 (() => {
   const links = document.querySelectorAll(".lang-menu-panel a, .lang-switcher a");
-  if (!links.length || !window.fetch || !Element.prototype.animate) return;
+  if (!links.length || !Element.prototype.animate) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const SCROLL_KEY = "lockmic-lang-scroll";
   try {
@@ -636,79 +636,6 @@
     }
   } catch (e) { /* storage unavailable */ }
 
-  const visible = (el) => {
-    const r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
-  };
-
-  const textNodes = (root) => {
-    const out = [];
-    const w = (root.ownerDocument || document).createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.trim()) out.push(n);
-    return out;
-  };
-
-  // Split-flap: every character flips (top edge falls away, new character swings in), as a left-to-right wave.
-  function flipText(node, text, delay) {
-    const old = Array.from(node.nodeValue);
-    const next = Array.from(text);
-    const n = Math.max(old.length, next.length);
-    const step = Math.min(26, 520 / n);
-    const wrap = document.createElement("span");
-    node.parentNode.replaceChild(wrap, node);
-    // keep words together so lines never break in the middle of a word while flipping
-    let group = null;
-    for (let i = 0; i < n; i++) {
-      const ch = old[i] === undefined ? "" : old[i];
-      if (!group || /\s/.test(ch) !== group.space) {
-        group = document.createElement("span");
-        group.space = /\s/.test(ch);
-        group.style.whiteSpace = group.space ? "pre-wrap" : "nowrap";
-        wrap.appendChild(group);
-      }
-      const c = document.createElement("span");
-      c.style.display = "inline-block";
-      c.style.whiteSpace = "pre";
-      c.textContent = ch;
-      group.appendChild(c);
-      if (ch === " " && next[i] === " ") continue;
-      const to = next[i] === undefined ? "" : next[i];
-      c.animate([{ transform: "perspective(400px) rotateX(0deg)" }, { transform: "perspective(400px) rotateX(-90deg)" }],
-        { duration: 160, delay: delay + i * step, easing: "ease-in", fill: "forwards" }).onfinish = () => {
-        c.textContent = to;
-        c.animate([{ transform: "perspective(400px) rotateX(90deg)" }, { transform: "perspective(400px) rotateX(0deg)" }],
-          { duration: 200, easing: "ease-out", fill: "forwards" });
-      };
-    }
-    // back to a plain text node once the wave is done
-    setTimeout(() => { if (wrap.parentNode) wrap.parentNode.replaceChild(document.createTextNode(text), wrap); }, delay + n * step + 420);
-    return delay + n * step + 420;
-  }
-
-  async function switchTo(href) {
-    const res = await fetch(href, { credentials: "same-origin" });
-    if (!res.ok) throw new Error("page unavailable");
-    const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-    const byId = new Map();
-    doc.querySelectorAll("[data-i18n]").forEach((n) => byId.set(n.getAttribute("data-i18n"), n));
-    let count = 0;
-    let end = 0;
-    for (const el of Array.from(document.querySelectorAll("[data-i18n]"))) {
-      if (count > 70) break;
-      const other = byId.get(el.getAttribute("data-i18n"));
-      if (!other || !visible(el)) continue;
-      const from = textNodes(el);
-      const to = textNodes(other);
-      if (!from.length || from.length !== to.length) continue; // structure differs: leave it, the page load fixes it
-      from.forEach((node, k) => {
-        const text = to[k].nodeValue;
-        if (text === node.nodeValue) return;
-        end = Math.max(end, flipText(node, text, Math.min(count++ * 40, 500)));
-      });
-    }
-    return end + 150;
-  }
-
   links.forEach((a) => a.addEventListener("click", (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (a.hasAttribute("aria-current") || reduce.matches) return;
@@ -716,10 +643,20 @@
     const href = a.getAttribute("href");
     const menu = document.getElementById("langMenu");
     if (menu) menu.open = false;
+    let done = false;
     const go = () => {
-      try { sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY))); } catch (err) { /* ignore */ }
+      if (done) return;
+      done = true;
+      try {
+        sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY)));
+        sessionStorage.setItem("lockmic-lang-wipe", "1");
+      } catch (err) { /* ignore */ }
       window.location.href = href;
     };
-    switchTo(href).then((ms) => setTimeout(go, ms)).catch(go);
+    const rtl = document.documentElement.dir === "rtl";
+    const wipe = window.__lmWipe(rtl);
+    wipe.animate([{ transform: "translateX(" + (rtl ? "" : "-") + "200vw)" }, { transform: "translateX(" + (rtl ? "" : "-") + "50vw)" }],
+      { duration: 520, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }).onfinish = go;
+    setTimeout(go, 900);
   }));
 })();

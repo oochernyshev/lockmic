@@ -75,7 +75,37 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n10" />
+  <script>
+    // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
+    window.__lmWipe = function (rtl) {
+      var d = document.createElement("div");
+      d.setAttribute("aria-hidden", "true");
+      var bg = "#07080d";
+      d.style.cssText = "position:fixed;top:0;bottom:0;left:0;width:200vw;z-index:2147483000;pointer-events:none;will-change:transform;" +
+        "background:linear-gradient(" + (rtl ? "270deg" : "90deg") + ",rgba(7,8,13,0) 0%,rgba(120,130,255,.22) 27%," + bg + " 33%," + bg + " 67%,rgba(120,130,255,.22) 73%,rgba(7,8,13,0) 100%)";
+      d.style.transform = "translateX(" + (rtl ? "" : "-") + "200vw)";
+      (document.body || document.documentElement).appendChild(d);
+      return d;
+    };
+    try {
+      if (sessionStorage.getItem("lockmic-lang-wipe")) {
+        sessionStorage.removeItem("lockmic-lang-wipe");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
+          var rtl = document.documentElement.dir === "rtl";
+          var cover = window.__lmWipe(rtl);
+          var sign = rtl ? "" : "-";
+          cover.style.transform = "translateX(" + sign + "50vw)";
+          var out = function () {
+            cover.animate([{ transform: "translateX(" + sign + "50vw)" }, { transform: "translateX(" + (rtl ? "-" : "") + "100vw)" }],
+              { duration: 650, easing: "cubic-bezier(.2,0,.3,1)", fill: "forwards" }).onfinish = function () { cover.remove(); };
+          };
+          window.addEventListener("load", function () { setTimeout(out, 60); });
+          setTimeout(out, 1500);
+        }
+      }
+    } catch (e) { /* ignore */ }
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=2.0.3-i18n11" />
   <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
@@ -844,7 +874,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "أغلق القائمة", "js.film.locking": "جارٍ القفل…", "js.film.live.caption": "الميكروفون مفتوح · النظام يسمعك", "js.film.locking.caption": "كتم Core Audio قيد التفعيل", "js.film.muted": "مكتوم", "js.film.muted.caption": "تم قفل كتم النظام", "js.film.hint.mid": "واصل التمرير…", "js.film.hint.end": "مكتوم على مستوى النظام", "js.hud.aria.muted": "عرض توضيحي لـ HUD العائمة: مكتوم. انقر لإلغاء الكتم.", "js.menubar.aria.muted": "عرض توضيحي لزر الكتم في شريط القوائم: مكتوم", "js.copy.done": "تم النسخ", "js.copy.failed": "فشل", "js.rating.one": "{avg} / 5 · {count} تقييم أمريكي", "js.rating.other": "{avg} / 5 · التقييمات الأمريكية: {count}", "js.rating.none": "لا توجد تقييمات أمريكية بعد", "js.rating.unavailable": "التقييمات غير متاحة", "js.stars.one": "نجمة على GitHub", "js.stars.other": "نجمة على GitHub", "js.stars.unavailable": "عدد النجوم غير متاح", "js.menu.open": "افتح القائمة", "js.film.live": "مباشر", "js.film.hint.start": "مرّر لقفل الميكروفون", "js.hud.muted": "مكتوم", "js.hud.unmuted": "غير مكتوم", "js.hud.aria.unmuted": "عرض توضيحي لـ HUD العائمة: غير مكتوم. انقر للكتم.", "js.menubar.aria.unmuted": "عرض توضيحي لزر الكتم في شريط القوائم: غير مكتوم", "js.copy.label": "نسخ"};</script>
-  <script src="/main.js?v=2.0.3-i18n10" defer></script>
+  <script src="/main.js?v=2.0.3-i18n11" defer></script>
 </body>
 
 </html>
