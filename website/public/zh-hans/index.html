@@ -7,8 +7,6 @@
   <title>LockMic——适用于 macOS 的系统级麦克风静音</title>
   <meta name="description"
     content="LockMic 是一款免费的 macOS 菜单栏 App，可在整个系统范围内将麦克风静音。可选择在本地录制麦克风和你听到的声音——文件保留在你的 Mac 上。适用于 Zoom、Teams、Meet 以及所有 App。" />
-  <meta name="keywords"
-    content="LockMic, macOS mic mute, system-wide microphone mute, menu bar mute, local recording, Zoom mute, Teams mute, Meet mute, Core Audio, push to talk, Homebrew, WIXEE.AI" />
   <meta name="author" content="WIXEE.AI" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0b0d12" />
@@ -128,12 +126,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://lockmic.com/#app",
     "name": "LockMic",
     "alternateName": "LockMic for macOS",
     "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
     "url": "https://lockmic.com/",
     "image": "https://lockmic.com/assets/og-v2.png",
-    "screenshot": "https://lockmic.com/assets/og-v2.png",
+    "screenshot": "https://lockmic.com/assets/sync-preferences.png",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Audio",
     "operatingSystem": "macOS 14 or later, including macOS 27",
@@ -143,7 +142,7 @@
     "softwareHelp": "https://github.com/oochernyshev/lockmic",
     "releaseNotes": "https://github.com/oochernyshev/lockmic/releases/tag/v2.1.0",
     "license": "https://github.com/oochernyshev/lockmic/blob/main/LICENSE",
-    "codeRepository": "https://github.com/oochernyshev/lockmic",
+    "sameAs": "https://github.com/oochernyshev/lockmic",
     "isAccessibleForFree": true,
     "offers": {
       "@type": "Offer",
@@ -181,6 +180,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://lockmic.com/#website",
     "name": "LockMic",
     "url": "https://lockmic.com/",
     "description": "Official site for LockMic — system-wide microphone mute for macOS.",
@@ -195,12 +195,16 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "LockMic — System-wide microphone mute for macOS",
-    "url": "https://lockmic.com/",
-    "description": "Download LockMic, a free open-source macOS app for system-wide mic mute from the menu bar.",
-    "isPartOf": { "@type": "WebSite", "url": "https://lockmic.com/" },
-    "about": { "@type": "SoftwareApplication", "name": "LockMic" },
-    "inLanguage": "en"
+    "name": "LockMic——适用于 macOS 的系统级麦克风静音",
+    "url": "https://lockmic.com/zh-hans",
+    "description": "LockMic 是一款免费的 macOS 菜单栏 App，可在整个系统范围内将麦克风静音。可选择在本地录制麦克风和你听到的声音——文件保留在你的 Mac 上。适用于 Zoom、Teams、Meet 以及所有 App。",
+    "isPartOf": {
+      "@id": "https://lockmic.com/#website"
+    },
+    "mainEntity": {
+      "@id": "https://lockmic.com/#app"
+    },
+    "inLanguage": "zh-Hans"
   }
   </script>
 
@@ -836,7 +840,7 @@ open /Applications/LockMic.app</code></pre>
         <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feature.yml" rel="noopener noreferrer"
           target="_blank" data-i18n="footer.5">请求新功能</a>
         <a href="mailto:info@wixee.ai?subject=LockMic%20partnership" data-i18n="footer.6">合作</a>
-        <a href="/privacy.html" data-i18n="footer.7">隐私</a>
+        <a href="/privacy" data-i18n="footer.7">隐私</a>
         <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
         <a href="https://wixee.ai" rel="noopener noreferrer" target="_blank">WIXEE.AI</a>
         <a href="https://github.com/oochernyshev/lockmic/blob/main/LICENSE" rel="noopener noreferrer"

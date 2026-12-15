@@ -4,11 +4,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LockMic — System-wide microphone mute for macOS</title>
+  <title>LockMic — Global Microphone Mute Shortcut for Mac</title>
   <meta name="description"
-    content="LockMic is a free macOS menu bar app for system-wide microphone mute. Optional local recording of your mic and what you hear — files stay on your Mac. Works in Zoom, Teams, Meet, and every app." />
-  <meta name="keywords"
-    content="LockMic, macOS mic mute, system-wide microphone mute, menu bar mute, local recording, Zoom mute, Teams mute, Meet mute, Core Audio, push to talk, Homebrew, WIXEE.AI" />
+    content="Mute your Mac’s microphone in every app with one keyboard shortcut. LockMic is a free, open-source menu bar app with push-to-talk and mute sync for Zoom, Teams, and Google Meet." />
   <meta name="author" content="WIXEE.AI" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0b0d12" />
@@ -52,9 +50,9 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="LockMic" />
   <meta property="og:url" content="https://lockmic.com/" />
-  <meta property="og:title" content="LockMic — System-wide mic mute for macOS" />
+  <meta property="og:title" content="LockMic — Global Microphone Mute Shortcut for Mac" />
   <meta property="og:description"
-    content="Mute your mic at the system level from the menu bar. Optional local recording stays on your Mac. Hotkeys, HUD, mute all inputs. Free & open source by WIXEE.AI." />
+    content="Mute your Mac’s microphone in every app with one keyboard shortcut. LockMic is a free, open-source menu bar app with push-to-talk and mute sync for Zoom, Teams, and Google Meet." />
   <meta property="og:image" content="https://lockmic.com/assets/og-v2.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -62,9 +60,9 @@
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LockMic — System-wide mic mute for macOS" />
+  <meta name="twitter:title" content="LockMic — Global Microphone Mute Shortcut for Mac" />
   <meta name="twitter:description"
-    content="Menu bar mute that works everywhere. Optional local recording stays on your Mac. MIT open source by WIXEE.AI." />
+    content="Mute your Mac’s microphone in every app with one keyboard shortcut. LockMic is a free, open-source menu bar app with push-to-talk and mute sync for Zoom, Teams, and Google Meet." />
   <meta name="twitter:image" content="https://lockmic.com/assets/og-v2.png" />
   <meta name="twitter:image:alt" content="LockMic — system-wide microphone mute for macOS" />
 
@@ -128,12 +126,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://lockmic.com/#app",
     "name": "LockMic",
     "alternateName": "LockMic for macOS",
     "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
     "url": "https://lockmic.com/",
     "image": "https://lockmic.com/assets/og-v2.png",
-    "screenshot": "https://lockmic.com/assets/og-v2.png",
+    "screenshot": "https://lockmic.com/assets/sync-preferences.png",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Audio",
     "operatingSystem": "macOS 14 or later, including macOS 27",
@@ -143,7 +142,7 @@
     "softwareHelp": "https://github.com/oochernyshev/lockmic",
     "releaseNotes": "https://github.com/oochernyshev/lockmic/releases/tag/v2.1.0",
     "license": "https://github.com/oochernyshev/lockmic/blob/main/LICENSE",
-    "codeRepository": "https://github.com/oochernyshev/lockmic",
+    "sameAs": "https://github.com/oochernyshev/lockmic",
     "isAccessibleForFree": true,
     "offers": {
       "@type": "Offer",
@@ -181,6 +180,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://lockmic.com/#website",
     "name": "LockMic",
     "url": "https://lockmic.com/",
     "description": "Official site for LockMic — system-wide microphone mute for macOS.",
@@ -195,11 +195,11 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "LockMic — System-wide microphone mute for macOS",
+    "name": "LockMic — Global Microphone Mute Shortcut for Mac",
     "url": "https://lockmic.com/",
-    "description": "Download LockMic, a free open-source macOS app for system-wide mic mute from the menu bar.",
-    "isPartOf": { "@type": "WebSite", "url": "https://lockmic.com/" },
-    "about": { "@type": "SoftwareApplication", "name": "LockMic" },
+    "description": "Mute your Mac’s microphone in every app with one keyboard shortcut. LockMic is a free, open-source menu bar app with push-to-talk and mute sync for Zoom, Teams, and Google Meet.",
+    "isPartOf": { "@id": "https://lockmic.com/#website" },
+    "mainEntity": { "@id": "https://lockmic.com/#app" },
     "inLanguage": "en"
   }
   </script>
@@ -1009,7 +1009,7 @@ open /Applications/LockMic.app</code></pre>
         <a href="https://github.com/oochernyshev/lockmic/issues/new?template=feature.yml" rel="noopener noreferrer"
           target="_blank" data-i18n="footer.5">Request a feature</a>
         <a href="mailto:info@wixee.ai?subject=LockMic%20partnership" data-i18n="footer.6">Partnerships</a>
-        <a href="privacy.html" data-i18n="footer.7">Privacy</a>
+        <a href="/privacy" data-i18n="footer.7">Privacy</a>
         <a href="https://github.com/oochernyshev/lockmic" rel="noopener noreferrer" target="_blank">GitHub</a>
         <a href="https://wixee.ai" rel="noopener noreferrer" target="_blank">WIXEE.AI</a>
         <a href="https://github.com/oochernyshev/lockmic/blob/main/LICENSE" rel="noopener noreferrer"

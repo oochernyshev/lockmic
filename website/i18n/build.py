@@ -422,6 +422,19 @@ def render(src, code, tr, en):
     out = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + canon + m.group(2), out, count=1)
     out = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + canon + m.group(2), out, count=1)
 
+    def localize_webpage(match):
+        page = json.loads(match.group(1))
+        page.update(name=tr["meta.title"], description=tr["meta.description"],
+                    url=canon, inLanguage=code)
+        data = json.dumps(page, ensure_ascii=False, indent=2).replace("<", r"\u003c")
+        return "\n".join(f"  {line}" for line in data.splitlines()) + "\n  "
+
+    webpage_schema = r'(?<=<script type="application/ld\+json">\n)(\s*\{\s*"@context": "[^"]+",\s*"@type": "WebPage",.*?\})\s*(?=</script>)'
+    if "meta.title" in tr and "meta.description" in tr:
+        out, count = re.subn(webpage_schema, localize_webpage, out, flags=re.S)
+        if count != 1:
+            errors.append(f"{code}: expected one WebPage structured data block")
+
     # root-relative resources (the page lives one directory deeper)
     out = re.sub(r'((?:href|src|poster)=")(?!https?:|mailto:|#|/|data:|tel:)([^"]*)(")',
                  lambda m: m.group(1) + "/" + m.group(2) + m.group(3), out)
@@ -468,19 +481,14 @@ def build(write=True):
             d = PUBLIC / L[0]
             d.mkdir(exist_ok=True)
             (d / "index.html").write_text(page)
-    # sitemap
-    sm = PUBLIC / "sitemap.xml"
-    t = sm.read_text()
-    entries = []
-    for code in LANGS:
-        entries.append(f"  <url>\n    <loc>{url_for(code)}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>")
-    block = "  <!-- i18n:sitemap -->\n" + "\n".join(entries) + "\n  <!-- /i18n:sitemap -->"
-    if "<!-- i18n:sitemap -->" in t:
-        t = re.sub(r"  <!-- i18n:sitemap -->.*?<!-- /i18n:sitemap -->", lambda m: block, t, flags=re.S)
-    else:
-        t = t.replace("</urlset>", block + "\n</urlset>")
     if write:
-        sm.write_text(t)
+        urls = [url_for(code) for code in ("en", *LANGS)] + [f"{SITE}/privacy"]
+        entries = [f"  <url>\n    <loc>{url}</loc>\n  </url>\n" for url in urls]
+        (PUBLIC / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(entries) + "</urlset>\n"
+        )
     for p in problems:
         print("PROBLEM:", p)
     print(f"{len(en)} strings, {len(LANGS)} languages, {len(problems)} problems")
