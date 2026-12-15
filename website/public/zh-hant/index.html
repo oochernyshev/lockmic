@@ -103,13 +103,23 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n14" />
+  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n15" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
+    // Load gtag.js after the page is interactive so it does not compete with first paint.
+    (function () {
+      var load = function () {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49";
+        document.head.appendChild(s);
+      };
+      var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(load, { timeout: 3000 }); };
+      if (document.readyState === "complete") idle(); else window.addEventListener("load", idle);
+    })();
     function gtag() { dataLayer.push(arguments); }
     gtag("js", new Date());
     gtag("set", { platform: "web", product: "lockmic_website" });
@@ -238,7 +248,7 @@
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="brand" href="/zh-hant" aria-label="LockMic 首頁" data-i18n-attrs="aria-label:nav.10">
-        <img src="/assets/logo-v2.png" width="36" height="36" alt="LockMic 標誌" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
+        <img src="/assets/logo-72.webp" width="36" height="36" alt="LockMic 標誌" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
         <span class="brand-name">LockMic</span>
       </a>
       <nav class="nav-links" aria-label="主選單" data-i18n-attrs="aria-label:nav.12">
@@ -340,9 +350,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" poster="/assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
-              <source src="/assets/hero-mic.mp4" type="video/mp4" />
-            </video>
+            <img class="hero-ambient-video" src="/assets/hero-mic-poster.jpg" alt="" width="1280" height="720" decoding="async" />
           </div>
 
           <div class="scroll-film-inner">
@@ -350,7 +358,7 @@
               <div class="stage-glow" aria-hidden="true"></div>
               <div class="hero-media" id="heroMedia">
                 <video class="hero-video" id="heroVideo" poster="/assets/hero-mic-poster.jpg" width="1280" height="720"
-                  muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
+                  muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback
                   aria-label="Scroll-driven product film: microphone goes from live to muted as you scroll">
                   <source src="/assets/hero-mic.mp4" type="video/mp4" />
                 </video>
@@ -619,7 +627,7 @@
     <!-- Download -->
     <section class="section section-download" id="download">
       <div class="download-card reveal">
-        <img src="/assets/icon-512-v2.png" width="88" height="88" alt="LockMic App 圖像" class="download-icon"  data-i18n-attrs="alt:download.12"/>
+        <img src="/assets/icon-176.webp" width="88" height="88" alt="LockMic App 圖像" class="download-icon"  data-i18n-attrs="alt:download.12"/>
         <h2 data-i18n="download.1">下載 LockMic</h2>
         <p data-i18n="download.2">在 Mac App Store 免費取得。</p>
         <div class="download-actions">
@@ -823,7 +831,7 @@ open /Applications/LockMic.app</code></pre>
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="/assets/logo-v2.png" width="28" height="28" alt="LockMic 標誌"  data-i18n-attrs="alt:footer.9"/>
+        <img src="/assets/logo-72.webp" width="28" height="28" alt="LockMic 標誌"  data-i18n-attrs="alt:footer.9"/>
         <div>
           <strong>LockMic</strong>
           <p data-i18n="footer.1">適用於 macOS 的系統層級麥克風靜音</p>
@@ -882,7 +890,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "關閉選單", "js.film.locking": "正在鎖定…", "js.film.live.caption": "麥克風開啟 · 系統能聽到你", "js.film.locking.caption": "Core Audio 靜音正在生效", "js.film.muted": "已靜音", "js.film.muted.caption": "系統層級靜音已鎖定", "js.film.hint.mid": "繼續捲動…", "js.film.hint.end": "已在系統範圍內靜音", "js.hud.aria.muted": "浮動 HUD 示範：已靜音。點一下即可取消靜音。", "js.menubar.aria.muted": "選單列靜音按鈕示範：已靜音", "js.copy.done": "已拷貝", "js.copy.failed": "失敗", "js.rating.one": "{avg} / 5 · {count} 個美國區評分", "js.rating.other": "{avg} / 5 · {count} 個美國區評分", "js.rating.none": "尚無美國區評分", "js.rating.unavailable": "暫時無法取得評分", "js.stars.one": "個 GitHub 星標", "js.stars.other": "個 GitHub 星標", "js.stars.unavailable": "暫時無法取得星標數", "js.menu.open": "打開選單", "js.film.live": "即時", "js.film.hint.start": "捲動以鎖定麥克風", "js.hud.muted": "已靜音", "js.hud.unmuted": "未靜音", "js.hud.aria.unmuted": "浮動 HUD 示範：未靜音。點一下即可靜音。", "js.menubar.aria.unmuted": "選單列靜音按鈕示範：未靜音", "js.copy.label": "拷貝"};</script>
-  <script src="/main.js?v=2.1.0-i18n14" defer></script>
+  <script src="/main.js?v=2.1.0-i18n15" defer></script>
 </body>
 
 </html>

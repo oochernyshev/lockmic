@@ -103,13 +103,23 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="styles.css?v=2.1.0-i18n14" />
+  <link rel="stylesheet" href="styles.css?v=2.1.0-i18n15" />
   <link rel="preload" href="assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
+    // Load gtag.js after the page is interactive so it does not compete with first paint.
+    (function () {
+      var load = function () {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49";
+        document.head.appendChild(s);
+      };
+      var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(load, { timeout: 3000 }); };
+      if (document.readyState === "complete") idle(); else window.addEventListener("load", idle);
+    })();
     function gtag() { dataLayer.push(arguments); }
     gtag("js", new Date());
     gtag("set", { platform: "web", product: "lockmic_website" });
@@ -340,7 +350,7 @@
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="brand" href="https://lockmic.com/" aria-label="LockMic home" data-i18n-attrs="aria-label:nav.10">
-        <img src="assets/logo-v2.png" width="36" height="36" alt="LockMic logo" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
+        <img src="assets/logo-72.webp" width="36" height="36" alt="LockMic logo" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
         <span class="brand-name">LockMic</span>
       </a>
       <nav class="nav-links" aria-label="Primary" data-i18n-attrs="aria-label:nav.12">
@@ -452,9 +462,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" poster="assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
-              <source src="assets/hero-mic.mp4" type="video/mp4" />
-            </video>
+            <img class="hero-ambient-video" src="assets/hero-mic-poster.jpg" alt="" width="1280" height="720" decoding="async" />
           </div>
 
           <div class="scroll-film-inner">
@@ -462,7 +470,7 @@
               <div class="stage-glow" aria-hidden="true"></div>
               <div class="hero-media" id="heroMedia">
                 <video class="hero-video" id="heroVideo" poster="assets/hero-mic-poster.jpg" width="1280" height="720"
-                  muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
+                  muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback
                   aria-label="Scroll-driven product film: microphone goes from live to muted as you scroll">
                   <source src="assets/hero-mic.mp4" type="video/mp4" />
                 </video>
@@ -753,7 +761,7 @@
     <!-- Download -->
     <section class="section section-download" id="download">
       <div class="download-card reveal">
-        <img src="assets/icon-512-v2.png" width="88" height="88" alt="LockMic app icon" class="download-icon"  data-i18n-attrs="alt:download.12"/>
+        <img src="assets/icon-176.webp" width="88" height="88" alt="LockMic app icon" class="download-icon"  data-i18n-attrs="alt:download.12"/>
         <h2 data-i18n="download.1">Download LockMic</h2>
         <p data-i18n="download.2">Free on the Mac App Store.</p>
         <div class="download-actions">
@@ -990,7 +998,7 @@ open /Applications/LockMic.app</code></pre>
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="assets/logo-v2.png" width="28" height="28" alt="LockMic logo"  data-i18n-attrs="alt:footer.9"/>
+        <img src="assets/logo-72.webp" width="28" height="28" alt="LockMic logo"  data-i18n-attrs="alt:footer.9"/>
         <div>
           <strong>LockMic</strong>
           <p data-i18n="footer.1">System-wide mic mute for macOS</p>
@@ -1053,7 +1061,7 @@ open /Applications/LockMic.app</code></pre>
     </div>
   </footer>
 
-  <script src="main.js?v=2.1.0-i18n14" defer></script>
+  <script src="main.js?v=2.1.0-i18n15" defer></script>
 </body>
 
 </html>

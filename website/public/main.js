@@ -92,7 +92,6 @@
   // The mic film is NOT a free-running loop. Scroll progress through
   // #scrollFilmTrack maps 0→1 onto video currentTime (live → muted).
   const heroVideo = document.getElementById("heroVideo");
-  const heroAmbientVideo = document.getElementById("heroAmbientVideo");
   const heroMedia = document.getElementById("heroMedia");
   const scrollFilmTrack = document.getElementById("scrollFilmTrack");
   const scrollFilmBar = document.getElementById("scrollFilmBar");
@@ -101,7 +100,7 @@
   const scrollFilmHint = document.getElementById("scrollFilmHint");
   const scrollFilmCaption = document.getElementById("scrollFilmCaption");
   const scrollFilmState = document.getElementById("scrollFilmState");
-  const heroFilms = [heroVideo, heroAmbientVideo].filter(Boolean);
+  const heroFilms = [heroVideo].filter(Boolean);
 
   const armVideo = (video) => {
     if (!video) return;
@@ -347,7 +346,7 @@
     heroFilms.forEach(armVideo);
 
     const onMeta = () => {
-      const d = (heroVideo && heroVideo.duration) || (heroAmbientVideo && heroAmbientVideo.duration) || 0;
+      const d = (heroVideo && heroVideo.duration) || 0;
       if (d > 0 && Number.isFinite(d)) {
         filmDuration = d;
         requestFilmTick();
@@ -357,14 +356,26 @@
     if (heroVideo) {
       if (heroVideo.readyState >= 1) onMeta();
       heroVideo.addEventListener("loadedmetadata", onMeta);
-      // Prime first frame (some browsers need a play→pause to decode)
-      heroVideo.play().then(() => {
-        heroVideo.pause();
-        applyFilmTime(0);
-        requestFilmTick();
-      }).catch(() => {
-        requestFilmTick();
-      });
+      // Prime first frame (some browsers need a play→pause to decode). Deferred until the
+      // page has loaded (or the first scroll) so decoding does not block first paint;
+      // the poster is shown meanwhile.
+      let primed = false;
+      const prime = () => {
+        if (primed) return;
+        primed = true;
+        heroVideo.preload = "auto";
+        heroVideo.play().then(() => {
+          heroVideo.pause();
+          applyFilmTime(filmTargetTime);
+          requestFilmTick();
+        }).catch(() => {
+          requestFilmTick();
+        });
+      };
+      const primeWhenIdle = () => (window.requestIdleCallback || ((f) => setTimeout(f, 1)))(prime, { timeout: 2500 });
+      if (document.readyState === "complete") primeWhenIdle();
+      else window.addEventListener("load", primeWhenIdle, { once: true });
+      window.addEventListener("scroll", prime, { once: true, passive: true });
     } else {
       requestFilmTick();
     }
