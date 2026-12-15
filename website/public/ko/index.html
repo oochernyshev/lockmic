@@ -103,13 +103,23 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n14" />
+  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n15" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
+    // Load gtag.js after the page is interactive so it does not compete with first paint.
+    (function () {
+      var load = function () {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49";
+        document.head.appendChild(s);
+      };
+      var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(load, { timeout: 3000 }); };
+      if (document.readyState === "complete") idle(); else window.addEventListener("load", idle);
+    })();
     function gtag() { dataLayer.push(arguments); }
     gtag("js", new Date());
     gtag("set", { platform: "web", product: "lockmic_website" });
@@ -238,7 +248,7 @@
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="brand" href="/ko" aria-label="LockMic 홈" data-i18n-attrs="aria-label:nav.10">
-        <img src="/assets/logo-v2.png" width="36" height="36" alt="LockMic 로고" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
+        <img src="/assets/logo-72.webp" width="36" height="36" alt="LockMic 로고" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
         <span class="brand-name">LockMic</span>
       </a>
       <nav class="nav-links" aria-label="기본 메뉴" data-i18n-attrs="aria-label:nav.12">
@@ -340,9 +350,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" poster="/assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
-              <source src="/assets/hero-mic.mp4" type="video/mp4" />
-            </video>
+            <img class="hero-ambient-video" src="/assets/hero-mic-poster.jpg" alt="" width="1280" height="720" decoding="async" />
           </div>
 
           <div class="scroll-film-inner">
@@ -350,7 +358,7 @@
               <div class="stage-glow" aria-hidden="true"></div>
               <div class="hero-media" id="heroMedia">
                 <video class="hero-video" id="heroVideo" poster="/assets/hero-mic-poster.jpg" width="1280" height="720"
-                  muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
+                  muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback
                   aria-label="Scroll-driven product film: microphone goes from live to muted as you scroll">
                   <source src="/assets/hero-mic.mp4" type="video/mp4" />
                 </video>
@@ -619,7 +627,7 @@
     <!-- Download -->
     <section class="section section-download" id="download">
       <div class="download-card reveal">
-        <img src="/assets/icon-512-v2.png" width="88" height="88" alt="LockMic 앱 아이콘" class="download-icon"  data-i18n-attrs="alt:download.12"/>
+        <img src="/assets/icon-176.webp" width="88" height="88" alt="LockMic 앱 아이콘" class="download-icon"  data-i18n-attrs="alt:download.12"/>
         <h2 data-i18n="download.1">LockMic 다운로드</h2>
         <p data-i18n="download.2">Mac App Store에서 무료.</p>
         <div class="download-actions">
@@ -823,7 +831,7 @@ open /Applications/LockMic.app</code></pre>
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="/assets/logo-v2.png" width="28" height="28" alt="LockMic 로고"  data-i18n-attrs="alt:footer.9"/>
+        <img src="/assets/logo-72.webp" width="28" height="28" alt="LockMic 로고"  data-i18n-attrs="alt:footer.9"/>
         <div>
           <strong>LockMic</strong>
           <p data-i18n="footer.1">macOS를 위한 시스템 전체 마이크 음소거</p>
@@ -882,7 +890,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "메뉴 닫기", "js.film.locking": "잠그는 중…", "js.film.live.caption": "마이크 열림 · 시스템이 내 소리를 듣고 있어요", "js.film.locking.caption": "Core Audio 음소거 적용 중", "js.film.muted": "음소거됨", "js.film.muted.caption": "시스템 전체 음소거 잠김", "js.film.hint.mid": "계속 스크롤하세요…", "js.film.hint.end": "시스템 전체에서 음소거됨", "js.hud.aria.muted": "플로팅 HUD 데모: 음소거됨. 클릭하여 해제합니다.", "js.menubar.aria.muted": "메뉴 막대 음소거 버튼 데모: 음소거됨", "js.copy.done": "복사됨", "js.copy.failed": "실패", "js.rating.one": "{avg} / 5 · 미국 평점 {count}개", "js.rating.other": "{avg} / 5 · 미국 평점 {count}개", "js.rating.none": "아직 미국 평점이 없습니다", "js.rating.unavailable": "평점을 불러올 수 없습니다", "js.stars.one": "GitHub 스타", "js.stars.other": "GitHub 스타", "js.stars.unavailable": "스타 수를 불러올 수 없습니다", "js.menu.open": "메뉴 열기", "js.film.live": "라이브", "js.film.hint.start": "스크롤하여 마이크 잠그기", "js.hud.muted": "음소거됨", "js.hud.unmuted": "음소거 해제됨", "js.hud.aria.unmuted": "플로팅 HUD 데모: 음소거 해제됨. 클릭하여 음소거합니다.", "js.menubar.aria.unmuted": "메뉴 막대 음소거 버튼 데모: 음소거 해제됨", "js.copy.label": "복사"};</script>
-  <script src="/main.js?v=2.1.0-i18n14" defer></script>
+  <script src="/main.js?v=2.1.0-i18n15" defer></script>
 </body>
 
 </html>

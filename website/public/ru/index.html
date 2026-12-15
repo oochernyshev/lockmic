@@ -103,13 +103,23 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n14" />
+  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n15" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
+    // Load gtag.js after the page is interactive so it does not compete with first paint.
+    (function () {
+      var load = function () {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-0ZRQC93T49";
+        document.head.appendChild(s);
+      };
+      var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(load, { timeout: 3000 }); };
+      if (document.readyState === "complete") idle(); else window.addEventListener("load", idle);
+    })();
     function gtag() { dataLayer.push(arguments); }
     gtag("js", new Date());
     gtag("set", { platform: "web", product: "lockmic_website" });
@@ -238,7 +248,7 @@
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="brand" href="/ru" aria-label="Главная страница LockMic" data-i18n-attrs="aria-label:nav.10">
-        <img src="/assets/logo-v2.png" width="36" height="36" alt="Логотип LockMic" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
+        <img src="/assets/logo-72.webp" width="36" height="36" alt="Логотип LockMic" class="brand-logo"  data-i18n-attrs="alt:nav.11"/>
         <span class="brand-name">LockMic</span>
       </a>
       <nav class="nav-links" aria-label="Основное меню" data-i18n-attrs="aria-label:nav.12">
@@ -340,9 +350,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" poster="/assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
-              <source src="/assets/hero-mic.mp4" type="video/mp4" />
-            </video>
+            <img class="hero-ambient-video" src="/assets/hero-mic-poster.jpg" alt="" width="1280" height="720" decoding="async" />
           </div>
 
           <div class="scroll-film-inner">
@@ -350,7 +358,7 @@
               <div class="stage-glow" aria-hidden="true"></div>
               <div class="hero-media" id="heroMedia">
                 <video class="hero-video" id="heroVideo" poster="/assets/hero-mic-poster.jpg" width="1280" height="720"
-                  muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
+                  muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback
                   aria-label="Scroll-driven product film: microphone goes from live to muted as you scroll">
                   <source src="/assets/hero-mic.mp4" type="video/mp4" />
                 </video>
@@ -619,7 +627,7 @@
     <!-- Download -->
     <section class="section section-download" id="download">
       <div class="download-card reveal">
-        <img src="/assets/icon-512-v2.png" width="88" height="88" alt="Значок приложения LockMic" class="download-icon"  data-i18n-attrs="alt:download.12"/>
+        <img src="/assets/icon-176.webp" width="88" height="88" alt="Значок приложения LockMic" class="download-icon"  data-i18n-attrs="alt:download.12"/>
         <h2 data-i18n="download.1">Скачать LockMic</h2>
         <p data-i18n="download.2">Бесплатно в Mac App Store.</p>
         <div class="download-actions">
@@ -823,7 +831,7 @@ open /Applications/LockMic.app</code></pre>
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="/assets/logo-v2.png" width="28" height="28" alt="Логотип LockMic"  data-i18n-attrs="alt:footer.9"/>
+        <img src="/assets/logo-72.webp" width="28" height="28" alt="Логотип LockMic"  data-i18n-attrs="alt:footer.9"/>
         <div>
           <strong>LockMic</strong>
           <p data-i18n="footer.1">Системное отключение микрофона для macOS</p>
@@ -882,7 +890,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "Закрыть меню", "js.film.locking": "Блокировка…", "js.film.live.caption": "Микрофон открыт · система вас слышит", "js.film.locking.caption": "Включается отключение звука Core Audio", "js.film.muted": "Отключён", "js.film.muted.caption": "Системное отключение заблокировано", "js.film.hint.mid": "Прокручивайте дальше…", "js.film.hint.end": "Отключён во всей системе", "js.hud.aria.muted": "Демо плавающего HUD: звук отключён. Нажмите, чтобы включить.", "js.menubar.aria.muted": "Демо кнопки отключения звука в строке меню: звук отключён", "js.copy.done": "Скопировано", "js.copy.failed": "Не удалось", "js.rating.one": "{avg} / 5 · {count} оценка из США", "js.rating.other": "{avg} / 5 · оценок из США: {count}", "js.rating.none": "Оценок из США пока нет", "js.rating.unavailable": "Оценки недоступны", "js.stars.one": "звезда на GitHub", "js.stars.other": "звёзд на GitHub", "js.stars.unavailable": "Число звёзд недоступно", "js.menu.open": "Открыть меню", "js.film.live": "Активен", "js.film.hint.start": "Прокрутите, чтобы заблокировать микрофон", "js.hud.muted": "Отключён", "js.hud.unmuted": "Звук включён", "js.hud.aria.unmuted": "Демо плавающего HUD: звук включён. Нажмите, чтобы отключить.", "js.menubar.aria.unmuted": "Демо кнопки отключения звука в строке меню: звук включён", "js.copy.label": "Копировать"};</script>
-  <script src="/main.js?v=2.1.0-i18n14" defer></script>
+  <script src="/main.js?v=2.1.0-i18n15" defer></script>
 </body>
 
 </html>
