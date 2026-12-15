@@ -70,9 +70,8 @@
   <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
   <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
     window.__lmWipe = function () {
@@ -104,8 +103,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n13" />
-  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n14" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
@@ -132,7 +130,7 @@
     "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
     "url": "https://lockmic.com/",
     "image": "https://lockmic.com/assets/og-v2.png",
-    "screenshot": "https://lockmic.com/assets/sync-preferences.png",
+    "screenshot": "https://lockmic.com/assets/sync-preferences.webp",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Audio",
     "operatingSystem": "macOS 14 or later, including macOS 27",
@@ -342,7 +340,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+            <video class="hero-ambient-video" id="heroAmbientVideo" poster="/assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
               <source src="/assets/hero-mic.mp4" type="video/mp4" />
             </video>
           </div>
@@ -419,7 +417,7 @@
         <p class="section-lead" data-i18n="v2.3">La version la plus ambitieuse de l’histoire de LockMic est arrivée. Votre barre des menus et votre appel ne sont plus deux mondes séparés : ils forment une seule sourdine <strong>bidirectionnelle</strong>, fluide. Touchez-la n’importe où, et tout répond en un battement de cœur.</p>
       </div>
       <figure class="v2-shot reveal">
-        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+        <img src="/assets/sync-preferences.webp" width="611" height="595" loading="lazy"
           alt="Préférences de LockMic, onglet Synchro : accès à l’Accessibilité accordé, commutateurs pour les appels web, l’app Teams et l’app Zoom, avec l’état en direct de chacun"  data-i18n-attrs="alt:v2.14"/>
         <figcaption data-i18n="v2.4">Préférences → Synchro : un commutateur par intégration, l’état en direct de chaque appel.</figcaption>
       </figure>
@@ -884,7 +882,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "Fermer le menu", "js.film.locking": "Verrouillage…", "js.film.live.caption": "Micro ouvert · le système vous entend", "js.film.locking.caption": "La sourdine Core Audio s’enclenche", "js.film.muted": "Coupé", "js.film.muted.caption": "Sourdine système verrouillée", "js.film.hint.mid": "Continuez à défiler…", "js.film.hint.end": "Coupé pour tout le système", "js.hud.aria.muted": "Démo du HUD flottant : micro coupé. Cliquez pour réactiver.", "js.menubar.aria.muted": "Démo du bouton de sourdine de la barre des menus : micro coupé", "js.copy.done": "Copié", "js.copy.failed": "Échec", "js.rating.one": "{avg} / 5 · {count} note américaine", "js.rating.other": "{avg} / 5 · {count} notes américaines", "js.rating.none": "Aucune note américaine pour l’instant", "js.rating.unavailable": "Notes indisponibles", "js.stars.one": "étoile GitHub", "js.stars.other": "étoiles GitHub", "js.stars.unavailable": "Nombre d’étoiles indisponible", "js.menu.open": "Ouvrir le menu", "js.film.live": "Actif", "js.film.hint.start": "Défilez pour verrouiller le micro", "js.hud.muted": "Coupé", "js.hud.unmuted": "Actif", "js.hud.aria.unmuted": "Démo du HUD flottant : micro actif. Cliquez pour couper.", "js.menubar.aria.unmuted": "Démo du bouton de sourdine de la barre des menus : micro actif", "js.copy.label": "Copier"};</script>
-  <script src="/main.js?v=2.1.0-i18n13" defer></script>
+  <script src="/main.js?v=2.1.0-i18n14" defer></script>
 </body>
 
 </html>

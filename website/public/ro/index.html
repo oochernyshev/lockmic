@@ -70,9 +70,8 @@
   <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
   <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
     window.__lmWipe = function () {
@@ -104,8 +103,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n13" />
-  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n14" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
@@ -132,7 +130,7 @@
     "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
     "url": "https://lockmic.com/",
     "image": "https://lockmic.com/assets/og-v2.png",
-    "screenshot": "https://lockmic.com/assets/sync-preferences.png",
+    "screenshot": "https://lockmic.com/assets/sync-preferences.webp",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Audio",
     "operatingSystem": "macOS 14 or later, including macOS 27",
@@ -342,7 +340,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+            <video class="hero-ambient-video" id="heroAmbientVideo" poster="/assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
               <source src="/assets/hero-mic.mp4" type="video/mp4" />
             </video>
           </div>
@@ -419,7 +417,7 @@
         <p class="section-lead" data-i18n="v2.3">A sosit cea mai ambițioasă versiune din istoria LockMic. Bara de meniu și apelul tău nu mai sunt două lumi separate — sunt o singură dezactivare fluidă, <strong>bidirecțională</strong>. Atinge-o oriunde și totul răspunde într-o clipită.</p>
       </div>
       <figure class="v2-shot reveal">
-        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+        <img src="/assets/sync-preferences.webp" width="611" height="595" loading="lazy"
           alt="Preferințele LockMic, fila Sincronizare: acces Accesibilitate acordat, comutatoare pentru apelurile web, aplicația Teams și aplicația Zoom, cu starea în direct pentru fiecare"  data-i18n-attrs="alt:v2.14"/>
         <figcaption data-i18n="v2.4">Preferințe → Sincronizare: un comutator pentru fiecare integrare, starea în direct pentru fiecare apel.</figcaption>
       </figure>
@@ -884,7 +882,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "Închide meniul", "js.film.locking": "Se blochează…", "js.film.live.caption": "Microfon deschis · sistemul te aude", "js.film.locking.caption": "Dezactivarea Core Audio se activează", "js.film.muted": "Dezactivat", "js.film.muted.caption": "Dezactivarea sistemului este blocată", "js.film.hint.mid": "Continuă să derulezi…", "js.film.hint.end": "Dezactivat la nivel de sistem", "js.hud.aria.muted": "Demonstrație a HUD-ului plutitor: dezactivat. Fă clic pentru a reactiva.", "js.menubar.aria.muted": "Demonstrație a butonului de dezactivare din bara de meniu: dezactivat", "js.copy.done": "Copiat", "js.copy.failed": "Eșuat", "js.rating.one": "{avg} / 5 · {count} evaluare din SUA", "js.rating.other": "{avg} / 5 · {count} evaluări din SUA", "js.rating.none": "Încă nu există evaluări din SUA", "js.rating.unavailable": "Evaluările nu sunt disponibile", "js.stars.one": "stea GitHub", "js.stars.other": "stele GitHub", "js.stars.unavailable": "Numărul de stele nu este disponibil", "js.menu.open": "Deschide meniul", "js.film.live": "Activ", "js.film.hint.start": "Derulează pentru a bloca microfonul", "js.hud.muted": "Dezactivat", "js.hud.unmuted": "Activat", "js.hud.aria.unmuted": "Demonstrație a HUD-ului plutitor: activat. Fă clic pentru a dezactiva.", "js.menubar.aria.unmuted": "Demonstrație a butonului de dezactivare din bara de meniu: activat", "js.copy.label": "Copiază"};</script>
-  <script src="/main.js?v=2.1.0-i18n13" defer></script>
+  <script src="/main.js?v=2.1.0-i18n14" defer></script>
 </body>
 
 </html>

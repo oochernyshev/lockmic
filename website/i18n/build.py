@@ -483,7 +483,18 @@ def build(write=True):
             (d / "index.html").write_text(page)
     if write:
         urls = [url_for(code) for code in ("en", *LANGS)] + [f"{SITE}/privacy"]
-        entries = [f"  <url>\n    <loc>{url}</loc>\n  </url>\n" for url in urls]
+        import datetime, subprocess
+
+        def lastmod(path):
+            """Last commit date of the page; today if it has uncommitted changes."""
+            rel = str(path.relative_to(PUBLIC.parent.parent))
+            cwd = PUBLIC.parent.parent
+            dirty = subprocess.run(["git", "status", "--porcelain", "--", rel], cwd=cwd, capture_output=True, text=True).stdout.strip()
+            day = "" if dirty else subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=cwd, capture_output=True, text=True).stdout.strip()
+            return day or datetime.date.today().isoformat()
+
+        pages = [PUBLIC / "index.html"] + [PUBLIC / L[0] / "index.html" for L in (LANGS[c] for c in LANGS)] + [PUBLIC / "privacy.html"]
+        entries = [f"  <url>\n    <loc>{url}</loc>\n    <lastmod>{lastmod(pg)}</lastmod>\n  </url>\n" for url, pg in zip(urls, pages)]
         (PUBLIC / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

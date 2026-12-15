@@ -70,9 +70,8 @@
   <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
   <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
     window.__lmWipe = function () {
@@ -104,8 +103,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n13" />
-  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n14" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
@@ -132,7 +130,7 @@
     "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
     "url": "https://lockmic.com/",
     "image": "https://lockmic.com/assets/og-v2.png",
-    "screenshot": "https://lockmic.com/assets/sync-preferences.png",
+    "screenshot": "https://lockmic.com/assets/sync-preferences.webp",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Audio",
     "operatingSystem": "macOS 14 or later, including macOS 27",
@@ -342,7 +340,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+            <video class="hero-ambient-video" id="heroAmbientVideo" poster="/assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
               <source src="/assets/hero-mic.mp4" type="video/mp4" />
             </video>
           </div>
@@ -419,7 +417,7 @@
         <p class="section-lead" data-i18n="v2.3">LockMic 歷史上最具雄心的版本來了。你的選單列和你的通話不再是兩個割裂的世界——它們是一個無縫的<strong>雙向</strong>靜音。無論在哪裡觸碰它，一切都會在轉瞬之間回應。</p>
       </div>
       <figure class="v2-shot reveal">
-        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+        <img src="/assets/sync-preferences.webp" width="611" height="595" loading="lazy"
           alt="LockMic 設定，「同步」分頁：已允許輔助使用權限，網頁通話、Teams App 和 Zoom App 各有開關，並即時顯示各自的狀態"  data-i18n-attrs="alt:v2.14"/>
         <figcaption data-i18n="v2.4">設定 → 同步：每個整合一個開關，每個通話都有即時狀態。</figcaption>
       </figure>
@@ -884,7 +882,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "關閉選單", "js.film.locking": "正在鎖定…", "js.film.live.caption": "麥克風開啟 · 系統能聽到你", "js.film.locking.caption": "Core Audio 靜音正在生效", "js.film.muted": "已靜音", "js.film.muted.caption": "系統層級靜音已鎖定", "js.film.hint.mid": "繼續捲動…", "js.film.hint.end": "已在系統範圍內靜音", "js.hud.aria.muted": "浮動 HUD 示範：已靜音。點一下即可取消靜音。", "js.menubar.aria.muted": "選單列靜音按鈕示範：已靜音", "js.copy.done": "已拷貝", "js.copy.failed": "失敗", "js.rating.one": "{avg} / 5 · {count} 個美國區評分", "js.rating.other": "{avg} / 5 · {count} 個美國區評分", "js.rating.none": "尚無美國區評分", "js.rating.unavailable": "暫時無法取得評分", "js.stars.one": "個 GitHub 星標", "js.stars.other": "個 GitHub 星標", "js.stars.unavailable": "暫時無法取得星標數", "js.menu.open": "打開選單", "js.film.live": "即時", "js.film.hint.start": "捲動以鎖定麥克風", "js.hud.muted": "已靜音", "js.hud.unmuted": "未靜音", "js.hud.aria.unmuted": "浮動 HUD 示範：未靜音。點一下即可靜音。", "js.menubar.aria.unmuted": "選單列靜音按鈕示範：未靜音", "js.copy.label": "拷貝"};</script>
-  <script src="/main.js?v=2.1.0-i18n13" defer></script>
+  <script src="/main.js?v=2.1.0-i18n14" defer></script>
 </body>
 
 </html>

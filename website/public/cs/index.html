@@ -70,9 +70,8 @@
   <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
   <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
     window.__lmWipe = function () {
@@ -104,8 +103,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n13" />
-  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n14" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
@@ -132,7 +130,7 @@
     "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
     "url": "https://lockmic.com/",
     "image": "https://lockmic.com/assets/og-v2.png",
-    "screenshot": "https://lockmic.com/assets/sync-preferences.png",
+    "screenshot": "https://lockmic.com/assets/sync-preferences.webp",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Audio",
     "operatingSystem": "macOS 14 or later, including macOS 27",
@@ -342,7 +340,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+            <video class="hero-ambient-video" id="heroAmbientVideo" poster="/assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
               <source src="/assets/hero-mic.mp4" type="video/mp4" />
             </video>
           </div>
@@ -419,7 +417,7 @@
         <p class="section-lead" data-i18n="v2.3">Nejambicióznější vydání v historii LockMic je tady. Váš řádek nabídek a váš hovor už nejsou dva oddělené světy – jsou jedním plynulým, <strong>obousměrným</strong> ztlumením. Dotkněte se ho kdekoli a vše odpoví během okamžiku.</p>
       </div>
       <figure class="v2-shot reveal">
-        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+        <img src="/assets/sync-preferences.webp" width="611" height="595" loading="lazy"
           alt="Nastavení LockMic, karta Synchronizace: udělen přístup přes Zpřístupnění, přepínače pro webové hovory, aplikaci Teams a aplikaci Zoom, s živým stavem každého z nich"  data-i18n-attrs="alt:v2.14"/>
         <figcaption data-i18n="v2.4">Nastavení → Synchronizace: jeden přepínač pro každou integraci, živý stav každého hovoru.</figcaption>
       </figure>
@@ -884,7 +882,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "Zavřít nabídku", "js.film.locking": "Zamykání…", "js.film.live.caption": "Mikrofon je otevřený · systém vás slyší", "js.film.locking.caption": "Ztlumení Core Audio se aktivuje", "js.film.muted": "Ztlumeno", "js.film.muted.caption": "Systémové ztlumení je zamčeno", "js.film.hint.mid": "Posouvejte dál…", "js.film.hint.end": "Ztlumeno v celém systému", "js.hud.aria.muted": "Ukázka plovoucího HUD: ztlumeno. Kliknutím zrušíte ztlumení.", "js.menubar.aria.muted": "Ukázka tlačítka ztlumení v řádku nabídek: ztlumeno", "js.copy.done": "Zkopírováno", "js.copy.failed": "Selhalo", "js.rating.one": "{avg} / 5 · {count} hodnocení z USA", "js.rating.other": "{avg} / 5 · {count} hodnocení z USA", "js.rating.none": "Zatím žádná hodnocení z USA", "js.rating.unavailable": "Hodnocení nejsou k dispozici", "js.stars.one": "hvězdička na GitHubu", "js.stars.other": "hvězdiček na GitHubu", "js.stars.unavailable": "Počet hvězdiček není k dispozici", "js.menu.open": "Otevřít nabídku", "js.film.live": "Živě", "js.film.hint.start": "Posouvejte a zamkněte mikrofon", "js.hud.muted": "Ztlumeno", "js.hud.unmuted": "Neztlumeno", "js.hud.aria.unmuted": "Ukázka plovoucího HUD: neztlumeno. Kliknutím ztlumíte.", "js.menubar.aria.unmuted": "Ukázka tlačítka ztlumení v řádku nabídek: neztlumeno", "js.copy.label": "Kopírovat"};</script>
-  <script src="/main.js?v=2.1.0-i18n13" defer></script>
+  <script src="/main.js?v=2.1.0-i18n14" defer></script>
 </body>
 
 </html>

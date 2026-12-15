@@ -70,9 +70,8 @@
   <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
   <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
     window.__lmWipe = function () {
@@ -104,8 +103,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n13" />
-  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n14" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
@@ -132,7 +130,7 @@
     "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
     "url": "https://lockmic.com/",
     "image": "https://lockmic.com/assets/og-v2.png",
-    "screenshot": "https://lockmic.com/assets/sync-preferences.png",
+    "screenshot": "https://lockmic.com/assets/sync-preferences.webp",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Audio",
     "operatingSystem": "macOS 14 or later, including macOS 27",
@@ -342,7 +340,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+            <video class="hero-ambient-video" id="heroAmbientVideo" poster="/assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
               <source src="/assets/hero-mic.mp4" type="video/mp4" />
             </video>
           </div>
@@ -419,7 +417,7 @@
         <p class="section-lead" data-i18n="v2.3">Stigla je najambicioznija verzija u istoriji LockMic-a. Vaša traka menija i vaš poziv više nisu dva odvojena sveta — oni su jedno besprekorno, <strong>dvosmerno</strong> isključivanje zvuka. Dodirnite ga bilo gde i sve odgovara u tren oka.</p>
       </div>
       <figure class="v2-shot reveal">
-        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+        <img src="/assets/sync-preferences.webp" width="611" height="595" loading="lazy"
           alt="LockMic podešavanja, kartica Sinhronizacija: odobren pristup Pristupačnosti, prekidači za veb pozive, Teams aplikaciju i Zoom aplikaciju, sa stanjem uživo za svaku"  data-i18n-attrs="alt:v2.14"/>
         <figcaption data-i18n="v2.4">Podešavanja → Sinhronizacija: jedan prekidač po integraciji, stanje uživo za svaki poziv.</figcaption>
       </figure>
@@ -884,7 +882,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "Zatvori meni", "js.film.locking": "Zaključavanje…", "js.film.live.caption": "Mikrofon otvoren · sistem vas čuje", "js.film.locking.caption": "Core Audio isključivanje se aktivira", "js.film.muted": "Isključeno", "js.film.muted.caption": "Sistemsko isključivanje zaključano", "js.film.hint.mid": "Nastavite da skrolujete…", "js.film.hint.end": "Isključeno u celom sistemu", "js.hud.aria.muted": "Demo plutajućeg HUD-a: zvuk isključen. Kliknite da uključite.", "js.menubar.aria.muted": "Demo dugmeta za isključivanje zvuka u traci menija: zvuk isključen", "js.copy.done": "Kopirano", "js.copy.failed": "Neuspešno", "js.rating.one": "{avg} / 5 · {count} ocena iz SAD", "js.rating.other": "{avg} / 5 · ocena iz SAD: {count}", "js.rating.none": "Još nema ocena iz SAD", "js.rating.unavailable": "Ocene nisu dostupne", "js.stars.one": "GitHub zvezdica", "js.stars.other": "GitHub zvezdica", "js.stars.unavailable": "Broj zvezdica nije dostupan", "js.menu.open": "Otvori meni", "js.film.live": "Uživo", "js.film.hint.start": "Skrolujte da zaključate mikrofon", "js.hud.muted": "Isključeno", "js.hud.unmuted": "Zvuk uključen", "js.hud.aria.unmuted": "Demo plutajućeg HUD-a: zvuk uključen. Kliknite da isključite.", "js.menubar.aria.unmuted": "Demo dugmeta za isključivanje zvuka u traci menija: zvuk uključen", "js.copy.label": "Kopiraj"};</script>
-  <script src="/main.js?v=2.1.0-i18n13" defer></script>
+  <script src="/main.js?v=2.1.0-i18n14" defer></script>
 </body>
 
 </html>

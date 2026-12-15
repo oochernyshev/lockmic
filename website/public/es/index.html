@@ -70,9 +70,8 @@
   <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
   <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
     window.__lmWipe = function () {
@@ -104,8 +103,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n13" />
-  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n14" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
@@ -132,7 +130,7 @@
     "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
     "url": "https://lockmic.com/",
     "image": "https://lockmic.com/assets/og-v2.png",
-    "screenshot": "https://lockmic.com/assets/sync-preferences.png",
+    "screenshot": "https://lockmic.com/assets/sync-preferences.webp",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Audio",
     "operatingSystem": "macOS 14 or later, including macOS 27",
@@ -342,7 +340,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+            <video class="hero-ambient-video" id="heroAmbientVideo" poster="/assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
               <source src="/assets/hero-mic.mp4" type="video/mp4" />
             </video>
           </div>
@@ -419,7 +417,7 @@
         <p class="section-lead" data-i18n="v2.3">Ha llegado la versión más ambiciosa de la historia de LockMic. Tu barra de menús y tu llamada ya no son dos mundos separados: son un único silencio, continuo y <strong>bidireccional</strong>. Tócalo donde quieras y todo responde en un instante.</p>
       </div>
       <figure class="v2-shot reveal">
-        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+        <img src="/assets/sync-preferences.webp" width="611" height="595" loading="lazy"
           alt="Ajustes de LockMic, pestaña Sincronización: acceso de Accesibilidad concedido, interruptores para llamadas web, la app de Teams y la app de Zoom, con el estado en vivo de cada una"  data-i18n-attrs="alt:v2.14"/>
         <figcaption data-i18n="v2.4">Ajustes → Sincronización: un interruptor por integración y el estado en vivo de cada llamada.</figcaption>
       </figure>
@@ -884,7 +882,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "Cerrar menú", "js.film.locking": "Bloqueando…", "js.film.live.caption": "Micrófono abierto · el sistema te oye", "js.film.locking.caption": "El silencio de Core Audio se activa", "js.film.muted": "Silenciado", "js.film.muted.caption": "Silencio del sistema bloqueado", "js.film.hint.mid": "Sigue desplazándote…", "js.film.hint.end": "Silenciado en todo el sistema", "js.hud.aria.muted": "Demostración del HUD flotante: silenciado. Haz clic para reactivar.", "js.menubar.aria.muted": "Demostración del botón de silencio de la barra de menús: silenciado", "js.copy.done": "Copiado", "js.copy.failed": "Error", "js.rating.one": "{avg} / 5 · {count} valoración de EE. UU.", "js.rating.other": "{avg} / 5 · {count} valoraciones de EE. UU.", "js.rating.none": "Aún no hay valoraciones de EE. UU.", "js.rating.unavailable": "Valoraciones no disponibles", "js.stars.one": "estrella de GitHub", "js.stars.other": "estrellas de GitHub", "js.stars.unavailable": "Número de estrellas no disponible", "js.menu.open": "Abrir menú", "js.film.live": "En directo", "js.film.hint.start": "Desplázate para bloquear el micrófono", "js.hud.muted": "Silenciado", "js.hud.unmuted": "Sin silenciar", "js.hud.aria.unmuted": "Demostración del HUD flotante: sin silenciar. Haz clic para silenciar.", "js.menubar.aria.unmuted": "Demostración del botón de silencio de la barra de menús: sin silenciar", "js.copy.label": "Copiar"};</script>
-  <script src="/main.js?v=2.1.0-i18n13" defer></script>
+  <script src="/main.js?v=2.1.0-i18n14" defer></script>
 </body>
 
 </html>
