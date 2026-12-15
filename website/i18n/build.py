@@ -426,6 +426,7 @@ def render(src, code, tr, en):
         page = json.loads(match.group(1))
         page.update(name=tr["meta.title"], description=tr["meta.description"],
                     url=canon, inLanguage=code)
+        page["@id"] = canon + "#webpage"
         data = json.dumps(page, ensure_ascii=False, indent=2).replace("<", r"\u003c")
         return "\n".join(f"  {line}" for line in data.splitlines()) + "\n  "
 
@@ -434,6 +435,20 @@ def render(src, code, tr, en):
         out, count = re.subn(webpage_schema, localize_webpage, out, flags=re.S)
         if count != 1:
             errors.append(f"{code}: expected one WebPage structured data block")
+
+    # SoftwareApplication description follows the page language; @id stays shared across languages
+    if "meta.description" in tr:
+        def localize_app(match):
+            app = json.loads(match.group(1))
+            app["description"] = tr["meta.description"]
+            app["mainEntityOfPage"] = {"@id": canon + "#webpage"}
+            data = json.dumps(app, ensure_ascii=False, indent=2).replace("<", r"\u003c")
+            return "\n".join(f"  {line}" for line in data.splitlines()) + "\n  "
+
+        app_schema = r'(?<=<script type="application/ld\+json">\n)(\s*\{\s*"@context": "[^"]+",\s*"@type": "SoftwareApplication",.*?\n  \})\s*(?=</script>)'
+        out, count = re.subn(app_schema, localize_app, out, count=1, flags=re.S)
+        if count != 1:
+            errors.append(f"{code}: expected one SoftwareApplication structured data block")
 
     # root-relative resources (the page lives one directory deeper)
     out = re.sub(r'((?:href|src|poster)=")(?!https?:|mailto:|#|/|data:|tel:)([^"]*)(")',
