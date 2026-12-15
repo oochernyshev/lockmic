@@ -146,9 +146,9 @@ footer.5 = Solicitar um recurso
 footer.6 = Parcerias
 footer.7 = Privacidade
 footer.8 = © 2026 WIXEE.AI · O LockMic é de código aberto sob a licença MIT. · <a href="https://lockmic.com/">lockmic.com</a> · Parcerias: <a href="mailto:info@wixee.ai?subject=LockMic%20partnership">info@wixee.ai</a>
-meta.title = LockMic — Silêncio de microfone para todo o macOS
+meta.title = LockMic — Silenciar o microfone em todo o macOS
 meta.description = O LockMic é um app gratuito da barra de menus do macOS para silenciar o microfone em todo o sistema. Gravação local opcional do microfone e do que ouve — os arquivos ficam no seu Mac. Funciona no Zoom, no Teams, no Meet e em todos os apps.
-meta.ogtitle = LockMic — Silêncio de microfone para todo o macOS
+meta.ogtitle = LockMic — Silenciar o microfone em todo o macOS
 meta.ogdescription = Silencie o microfone no nível do sistema a partir da barra de menus. A gravação local opcional fica no seu Mac. Atalhos, HUD e silêncio de todas as entradas. Grátis e de código aberto, da WIXEE.AI.
 meta.twdescription = Silêncio na barra de menus que funciona em todo lugar. A gravação local opcional fica no seu Mac. Código aberto MIT, da WIXEE.AI.
 meta.imagealt = LockMic — silêncio de microfone para todo o macOS

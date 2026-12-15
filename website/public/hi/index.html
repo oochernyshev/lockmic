@@ -70,9 +70,8 @@
   <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
   <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
     window.__lmWipe = function () {
@@ -104,8 +103,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n13" />
-  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n14" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
@@ -132,7 +130,7 @@
     "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
     "url": "https://lockmic.com/",
     "image": "https://lockmic.com/assets/og-v2.png",
-    "screenshot": "https://lockmic.com/assets/sync-preferences.png",
+    "screenshot": "https://lockmic.com/assets/sync-preferences.webp",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Audio",
     "operatingSystem": "macOS 14 or later, including macOS 27",
@@ -342,7 +340,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+            <video class="hero-ambient-video" id="heroAmbientVideo" poster="/assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
               <source src="/assets/hero-mic.mp4" type="video/mp4" />
             </video>
           </div>
@@ -419,7 +417,7 @@
         <p class="section-lead" data-i18n="v2.3">LockMic के इतिहास का सबसे महत्वाकांक्षी रिलीज़ आ गया है। आपका मेनू बार और आपकी कॉल अब दो अलग दुनिया नहीं हैं — वे एक ही सहज, <strong>दो-तरफ़ा</strong> म्यूट हैं। इसे कहीं भी छुएँ, और सब कुछ पलक झपकते जवाब देता है।</p>
       </div>
       <figure class="v2-shot reveal">
-        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+        <img src="/assets/sync-preferences.webp" width="611" height="595" loading="lazy"
           alt="LockMic प्राथमिकताएँ, सिंक टैब: सुगम्यता की अनुमति मिली हुई है, वेब कॉल, Teams ऐप और Zoom ऐप के स्विच, और हर एक की लाइव स्थिति"  data-i18n-attrs="alt:v2.14"/>
         <figcaption data-i18n="v2.4">प्राथमिकताएँ → सिंक: हर इंटीग्रेशन के लिए एक स्विच, हर कॉल की लाइव स्थिति।</figcaption>
       </figure>
@@ -884,7 +882,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "मेनू बंद करें", "js.film.locking": "लॉक हो रहा है…", "js.film.live.caption": "माइक चालू · सिस्टम आपको सुन रहा है", "js.film.locking.caption": "Core Audio म्यूट लग रहा है", "js.film.muted": "म्यूट", "js.film.muted.caption": "सिस्टम म्यूट लॉक हो गया", "js.film.hint.mid": "स्क्रॉल करते रहें…", "js.film.hint.end": "पूरे सिस्टम में म्यूट", "js.hud.aria.muted": "फ़्लोटिंग HUD का डेमो: म्यूट। अनम्यूट करने के लिए क्लिक करें।", "js.menubar.aria.muted": "मेनू बार म्यूट बटन का डेमो: म्यूट", "js.copy.done": "कॉपी हो गया", "js.copy.failed": "विफल", "js.rating.one": "{avg} / 5 · {count} अमेरिकी रेटिंग", "js.rating.other": "{avg} / 5 · {count} अमेरिकी रेटिंग", "js.rating.none": "अभी कोई अमेरिकी रेटिंग नहीं", "js.rating.unavailable": "रेटिंग उपलब्ध नहीं", "js.stars.one": "GitHub स्टार", "js.stars.other": "GitHub स्टार", "js.stars.unavailable": "स्टार की संख्या उपलब्ध नहीं", "js.menu.open": "मेनू खोलें", "js.film.live": "लाइव", "js.film.hint.start": "माइक लॉक करने के लिए स्क्रॉल करें", "js.hud.muted": "म्यूट", "js.hud.unmuted": "अनम्यूट", "js.hud.aria.unmuted": "फ़्लोटिंग HUD का डेमो: अनम्यूट। म्यूट करने के लिए क्लिक करें।", "js.menubar.aria.unmuted": "मेनू बार म्यूट बटन का डेमो: अनम्यूट", "js.copy.label": "कॉपी करें"};</script>
-  <script src="/main.js?v=2.1.0-i18n13" defer></script>
+  <script src="/main.js?v=2.1.0-i18n14" defer></script>
 </body>
 
 </html>

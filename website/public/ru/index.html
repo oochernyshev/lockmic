@@ -70,9 +70,8 @@
   <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
   <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
     window.__lmWipe = function () {
@@ -104,8 +103,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n13" />
-  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n14" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
@@ -132,7 +130,7 @@
     "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
     "url": "https://lockmic.com/",
     "image": "https://lockmic.com/assets/og-v2.png",
-    "screenshot": "https://lockmic.com/assets/sync-preferences.png",
+    "screenshot": "https://lockmic.com/assets/sync-preferences.webp",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Audio",
     "operatingSystem": "macOS 14 or later, including macOS 27",
@@ -342,7 +340,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+            <video class="hero-ambient-video" id="heroAmbientVideo" poster="/assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
               <source src="/assets/hero-mic.mp4" type="video/mp4" />
             </video>
           </div>
@@ -419,7 +417,7 @@
         <p class="section-lead" data-i18n="v2.3">Вышла самая амбициозная версия за всю историю LockMic. Ваша строка меню и ваш звонок больше не два разных мира — это единое бесшовное <strong>двустороннее</strong> отключение звука. Коснитесь его где угодно, и всё откликнется в мгновение ока.</p>
       </div>
       <figure class="v2-shot reveal">
-        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+        <img src="/assets/sync-preferences.webp" width="611" height="595" loading="lazy"
           alt="Настройки LockMic, вкладка «Синхронизация»: доступ «Универсальный доступ» предоставлен, переключатели для веб-звонков, приложения Teams и приложения Zoom с текущим статусом каждого"  data-i18n-attrs="alt:v2.14"/>
         <figcaption data-i18n="v2.4">Настройки → Синхронизация: один переключатель на каждую интеграцию, текущий статус каждого звонка.</figcaption>
       </figure>
@@ -884,7 +882,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "Закрыть меню", "js.film.locking": "Блокировка…", "js.film.live.caption": "Микрофон открыт · система вас слышит", "js.film.locking.caption": "Включается отключение звука Core Audio", "js.film.muted": "Отключён", "js.film.muted.caption": "Системное отключение заблокировано", "js.film.hint.mid": "Прокручивайте дальше…", "js.film.hint.end": "Отключён во всей системе", "js.hud.aria.muted": "Демо плавающего HUD: звук отключён. Нажмите, чтобы включить.", "js.menubar.aria.muted": "Демо кнопки отключения звука в строке меню: звук отключён", "js.copy.done": "Скопировано", "js.copy.failed": "Не удалось", "js.rating.one": "{avg} / 5 · {count} оценка из США", "js.rating.other": "{avg} / 5 · оценок из США: {count}", "js.rating.none": "Оценок из США пока нет", "js.rating.unavailable": "Оценки недоступны", "js.stars.one": "звезда на GitHub", "js.stars.other": "звёзд на GitHub", "js.stars.unavailable": "Число звёзд недоступно", "js.menu.open": "Открыть меню", "js.film.live": "Активен", "js.film.hint.start": "Прокрутите, чтобы заблокировать микрофон", "js.hud.muted": "Отключён", "js.hud.unmuted": "Звук включён", "js.hud.aria.unmuted": "Демо плавающего HUD: звук включён. Нажмите, чтобы отключить.", "js.menubar.aria.unmuted": "Демо кнопки отключения звука в строке меню: звук включён", "js.copy.label": "Копировать"};</script>
-  <script src="/main.js?v=2.1.0-i18n13" defer></script>
+  <script src="/main.js?v=2.1.0-i18n14" defer></script>
 </body>
 
 </html>

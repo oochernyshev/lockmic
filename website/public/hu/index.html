@@ -70,9 +70,8 @@
   <link rel="apple-touch-icon" href="https://lockmic.com/assets/apple-touch-icon-v2.png" />
   <link rel="alternate" type="text/plain" title="LLM summary" href="https://lockmic.com/llms.txt" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin />
   <script>
     // Language-switch wipe: shared by the outgoing page (main.js) and the incoming one (below).
     window.__lmWipe = function () {
@@ -104,8 +103,7 @@
       }
     } catch (e) { /* ignore */ }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n13" />
-  <link rel="preload" href="/assets/hero-mic.mp4" as="video" type="video/mp4" />
+  <link rel="stylesheet" href="/styles.css?v=2.1.0-i18n14" />
   <link rel="preload" href="/assets/hero-mic-poster.jpg" as="image" />
 
   <!-- Same GA4 property as the macOS app (G-0ZRQC93T49). Web page views only; app uses Measurement Protocol. -->
@@ -132,7 +130,7 @@
     "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
     "url": "https://lockmic.com/",
     "image": "https://lockmic.com/assets/og-v2.png",
-    "screenshot": "https://lockmic.com/assets/sync-preferences.png",
+    "screenshot": "https://lockmic.com/assets/sync-preferences.webp",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Audio",
     "operatingSystem": "macOS 14 or later, including macOS 27",
@@ -342,7 +340,7 @@
       <div class="scroll-film-track" id="scrollFilmTrack">
         <div class="scroll-film-sticky">
           <div class="hero-ambient" aria-hidden="true">
-            <video class="hero-ambient-video" id="heroAmbientVideo" muted playsinline preload="auto" tabindex="-1">
+            <video class="hero-ambient-video" id="heroAmbientVideo" poster="/assets/hero-mic-poster.jpg" muted playsinline preload="auto" tabindex="-1">
               <source src="/assets/hero-mic.mp4" type="video/mp4" />
             </video>
           </div>
@@ -419,7 +417,7 @@
         <p class="section-lead" data-i18n="v2.3">Megérkezett a LockMic történetének legambiciózusabb kiadása. A menüsorod és a hívásod már nem két külön világ – egyetlen zökkenőmentes, <strong>kétirányú</strong> némítás. Érints meg bárhol, és minden egy szívdobbanás alatt válaszol.</p>
       </div>
       <figure class="v2-shot reveal">
-        <img src="/assets/sync-preferences.png" width="611" height="595" loading="lazy"
+        <img src="/assets/sync-preferences.webp" width="611" height="595" loading="lazy"
           alt="A LockMic beállításai, Szinkron lap: a Kisegítő lehetőségek hozzáférése megadva, kapcsolók a webes hívásokhoz, a Teams alkalmazáshoz és a Zoom alkalmazáshoz, mindegyikhez élő állapottal"  data-i18n-attrs="alt:v2.14"/>
         <figcaption data-i18n="v2.4">Beállítások → Szinkron: integrációnként egy kapcsoló, minden híváshoz élő állapot.</figcaption>
       </figure>
@@ -884,7 +882,7 @@ open /Applications/LockMic.app</code></pre>
   </footer>
 
   <script>window.LOCKMIC_I18N = {"js.menu.close": "Menü bezárása", "js.film.locking": "Zárolás…", "js.film.live.caption": "Mikrofon nyitva · a rendszer hall téged", "js.film.locking.caption": "A Core Audio-némítás bekapcsol", "js.film.muted": "Elnémítva", "js.film.muted.caption": "A rendszernémítás zárolva", "js.film.hint.mid": "Görgess tovább…", "js.film.hint.end": "Rendszerszinten elnémítva", "js.hud.aria.muted": "A lebegő HUD bemutatója: elnémítva. Kattints a némítás feloldásához.", "js.menubar.aria.muted": "A menüsor némítógombjának bemutatója: elnémítva", "js.copy.done": "Másolva", "js.copy.failed": "Sikertelen", "js.rating.one": "{avg} / 5 · {count} amerikai értékelés", "js.rating.other": "{avg} / 5 · {count} amerikai értékelés", "js.rating.none": "Még nincs amerikai értékelés", "js.rating.unavailable": "Az értékelések nem érhetők el", "js.stars.one": "GitHub-csillag", "js.stars.other": "GitHub-csillag", "js.stars.unavailable": "A csillagok száma nem érhető el", "js.menu.open": "Menü megnyitása", "js.film.live": "Élő", "js.film.hint.start": "Görgess a mikrofon lezárásához", "js.hud.muted": "Elnémítva", "js.hud.unmuted": "Nincs elnémítva", "js.hud.aria.unmuted": "A lebegő HUD bemutatója: nincs elnémítva. Kattints a némításhoz.", "js.menubar.aria.unmuted": "A menüsor némítógombjának bemutatója: nincs elnémítva", "js.copy.label": "Másolás"};</script>
-  <script src="/main.js?v=2.1.0-i18n13" defer></script>
+  <script src="/main.js?v=2.1.0-i18n14" defer></script>
 </body>
 
 </html>
