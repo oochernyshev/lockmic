@@ -137,14 +137,55 @@
     "@id": "https://lockmic.com/#app",
     "name": "LockMic",
     "alternateName": "LockMic for macOS",
-    "description": "System-wide microphone mute for macOS from the menu bar. Optional local recording of microphone and system playback stays on your Mac. Global hotkeys, HUD, mute all inputs via Core Audio.",
+    "description": "LockMic은 시스템 전체에서 마이크를 음소거하는 무료 macOS 메뉴 막대 앱입니다. 마이크와 들리는 소리를 선택적으로 로컬 녹음할 수 있으며 파일은 Mac에 남습니다. Zoom, Teams, Meet 등 모든 앱에서 작동합니다.",
     "url": "https://lockmic.com/",
     "image": "https://lockmic.com/assets/og-v2.png",
-    "screenshot": "https://lockmic.com/assets/sync-preferences.webp",
+    "screenshot": {
+      "@type": "ImageObject",
+      "url": "https://lockmic.com/assets/sync-preferences.webp",
+      "width": 611,
+      "height": 595,
+      "caption": "LockMic Preferences, Sync tab: Accessibility access granted, switches for web calls, the Teams app and the Zoom app"
+    },
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Audio",
     "operatingSystem": "macOS 14 or later, including macOS 27",
     "softwareVersion": "2.1.0",
+    "softwareRequirements": "macOS 14 or later",
+    "inLanguage": [
+      "en",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "fi",
+      "fr",
+      "hu",
+      "it",
+      "ja",
+      "ko",
+      "nb",
+      "nl",
+      "pl",
+      "pt",
+      "pt-BR",
+      "ro",
+      "ru",
+      "sr",
+      "sv",
+      "tr",
+      "uk",
+      "zh-Hans",
+      "hi",
+      "th",
+      "id",
+      "ar",
+      "zh-Hant"
+    ],
+    "mainEntityOfPage": {
+      "@id": "https://lockmic.com/ko#webpage"
+    },
     "downloadUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
     "installUrl": "https://apps.apple.com/app/lockmic/id6813446039?mt=12",
     "softwareHelp": "https://github.com/oochernyshev/lockmic",
@@ -191,6 +232,7 @@
     "@id": "https://lockmic.com/#website",
     "name": "LockMic",
     "url": "https://lockmic.com/",
+    "inLanguage": ["en","cs","da","de","el","es","fi","fr","hu","it","ja","ko","nb","nl","pl","pt","pt-BR","ro","ru","sr","sv","tr","uk","zh-Hans","hi","th","id","ar","zh-Hant"],
     "description": "Official site for LockMic — system-wide microphone mute for macOS.",
     "publisher": {
       "@type": "Organization",
@@ -203,11 +245,21 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    "@id": "https://lockmic.com/ko#webpage",
     "name": "LockMic — macOS를 위한 시스템 전체 마이크 음소거",
     "url": "https://lockmic.com/ko",
     "description": "LockMic은 시스템 전체에서 마이크를 음소거하는 무료 macOS 메뉴 막대 앱입니다. 마이크와 들리는 소리를 선택적으로 로컬 녹음할 수 있으며 파일은 Mac에 남습니다. Zoom, Teams, Meet 등 모든 앱에서 작동합니다.",
     "isPartOf": {
       "@id": "https://lockmic.com/#website"
+    },
+    "about": {
+      "@id": "https://lockmic.com/#app"
+    },
+    "primaryImageOfPage": {
+      "@type": "ImageObject",
+      "url": "https://lockmic.com/assets/og-v2.png",
+      "width": 1200,
+      "height": 630
     },
     "mainEntity": {
       "@id": "https://lockmic.com/#app"
@@ -221,6 +273,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://wixee.ai/#organization",
     "name": "WIXEE.AI",
     "url": "https://wixee.ai",
     "email": "info@wixee.ai",
