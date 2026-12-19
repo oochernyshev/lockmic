@@ -337,7 +337,7 @@
 "onboarding.welcome.f4" = "Snimajte mikrofon i sistemski zvuk kada vam zatreba";
 "onboarding.analytics.title" = "Besplatno, uz podršku anonimne analitike";
 "onboarding.analytics.body" = "LockMic je besplatan jer nam anonimni podaci o korišćenju pomažu da razumemo koje funkcije su važne i gde aplikaciju treba poboljšati. Deljenje je obavezno za korišćenje LockMic-a.";
-"onboarding.analytics.shared" = "Deli se: nasumični anonimni ID instalacije, verzije aplikacije i macOS-a, jezik, HUD režim i radnje kao što su utišavanje ili početak i kraj snimanja";
+"onboarding.analytics.shared" = "Deli se: način instalacije, prvo pokretanje, nasumični anonimni ID instalacije, verzije aplikacije i macOS-a, jezik, HUD režim i radnje kao što su utišavanje ili početak i kraj snimanja";
 "onboarding.analytics.never" = "Nikada se ne deli: zvuk mikrofona, snimci, nazivi fajlova, nazivi uređaja ili lični podaci";
 "onboarding.analytics.privacy" = "Pročitaj politiku privatnosti";
 "onboarding.ready.title" = "Spremni ste";

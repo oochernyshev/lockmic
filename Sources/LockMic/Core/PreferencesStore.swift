@@ -346,8 +346,13 @@ final class PreferencesStore: ObservableObject {
         didSet { UserDefaults.standard.set(f5ToggleEnabled, forKey: "hotkeyF5ToggleEnabled") }
     }
 
+    let isFirstLaunch: Bool
+
     init() {
         let defaults = UserDefaults.standard
+        // Older releases also initialized this preference, even before opt-in.
+        isFirstLaunch = defaults.object(forKey: Keys.shareAnonymousUsage) == nil
+            && defaults.object(forKey: Keys.hasCompletedOnboarding) == nil
 
         if defaults.object(forKey: Keys.hudEnabled) == nil {
             defaults.set(true, forKey: Keys.hudEnabled)

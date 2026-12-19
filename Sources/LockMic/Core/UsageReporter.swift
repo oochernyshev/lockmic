@@ -79,7 +79,9 @@ enum UsageReporter {
         static let clientID = "usage.clientId"
     }
 
-    private static var shareEnabled = true
+    private static var shareEnabled = false
+    private static var firstLaunchPending = false
+    private static let installMethod = AppInstallMethod.detect().rawValue
     private static let sessionID = Int(Date().timeIntervalSince1970)
     /// Shared session so rapid actions reuse connections.
     private static let session: URLSession = {
@@ -92,8 +94,10 @@ enum UsageReporter {
     // MARK: - Public API
 
     /// Call once at launch after preferences are loaded.
-    static func start(shareEnabled: Bool, hudMode: HUDMode) {
-        self.shareEnabled = shareEnabled
+    static func start(isFirstLaunch: Bool, shareEnabled: Bool, hudMode: HUDMode) {
+        // Only hold eligibility in memory. Never replay a previous opted-out session.
+        firstLaunchPending = isFirstLaunch && UserDefaults.standard.object(forKey: Keys.clientID) == nil
+        setShareEnabled(shareEnabled)
         // Drop earlier MP experiments (never released).
         UserDefaults.standard.removeObject(forKey: "usage.maskedIP")
         UserDefaults.standard.removeObject(forKey: "usage.maskedIPAt")
@@ -109,6 +113,9 @@ enum UsageReporter {
 
     static func setShareEnabled(_ enabled: Bool) {
         shareEnabled = enabled
+        guard enabled, firstLaunchPending else { return }
+        firstLaunchPending = false
+        send(events: [event(name: "first_launch", params: baseParams())])
     }
 
     /// Fire-and-forget: send this action to GA4 immediately.
@@ -240,6 +247,7 @@ enum UsageReporter {
             "engagement_time_msec": 1,
             "session_id": sessionID,
             "app_version": version,
+            "install_method": installMethod,
             "os_version": osVersion,
             "platform": "macos",
             "report_day": dayString(Date()),

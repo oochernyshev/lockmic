@@ -335,7 +335,7 @@
 "onboarding.welcome.f4" = "Grave o microfone e o áudio do sistema quando precisar";
 "onboarding.analytics.title" = "Grátis, apoiado por análises anônimas";
 "onboarding.analytics.body" = "O LockMic é grátis porque dados de uso anônimos nos ajudam a entender quais recursos importam e onde o app precisa melhorar. Compartilhá-los é necessário para usar o LockMic.";
-"onboarding.analytics.shared" = "Compartilhado: um ID de instalação anônimo aleatório, versões do app e do macOS, idioma, modo do HUD e ações como silenciar ou iniciar e parar a gravação";
+"onboarding.analytics.shared" = "Compartilhado: método de instalação, primeira abertura, um ID de instalação anônimo aleatório, versões do app e do macOS, idioma, modo do HUD e ações como silenciar ou iniciar e parar a gravação";
 "onboarding.analytics.never" = "Nunca compartilhado: áudio do microfone, gravações, nomes de arquivos, nomes de dispositivos ou informações pessoais";
 "onboarding.analytics.privacy" = "Leia a Política de Privacidade";
 "onboarding.ready.title" = "Tudo pronto";

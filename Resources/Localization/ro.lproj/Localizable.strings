@@ -337,7 +337,7 @@
 "onboarding.welcome.f4" = "Înregistrează microfonul și sunetul sistemului când ai nevoie";
 "onboarding.analytics.title" = "Gratuit, susținut de analize anonime";
 "onboarding.analytics.body" = "LockMic este gratuit pentru că datele anonime de utilizare ne ajută să înțelegem ce funcții contează și unde trebuie îmbunătățită aplicația. Partajarea lor este necesară pentru a folosi LockMic.";
-"onboarding.analytics.shared" = "Se partajează: un ID de instalare anonim aleatoriu, versiunile aplicației și macOS, limba, modul HUD și acțiuni precum dezactivarea sunetului sau pornirea și oprirea înregistrării";
+"onboarding.analytics.shared" = "Se partajează: metoda de instalare, prima pornire, un ID de instalare anonim aleatoriu, versiunile aplicației și macOS, limba, modul HUD și acțiuni precum dezactivarea sunetului sau pornirea și oprirea înregistrării";
 "onboarding.analytics.never" = "Nu se partajează niciodată: sunetul microfonului, înregistrările, numele fișierelor, numele dispozitivelor sau informațiile personale";
 "onboarding.analytics.privacy" = "Citește Politica de confidențialitate";
 "onboarding.ready.title" = "Ești gata";

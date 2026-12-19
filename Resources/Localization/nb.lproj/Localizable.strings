@@ -337,7 +337,7 @@
 "onboarding.welcome.f4" = "Ta opp mikrofon og systemlyd når du trenger det";
 "onboarding.analytics.title" = "Gratis, støttet av anonym analyse";
 "onboarding.analytics.body" = "LockMic er gratis fordi anonyme bruksdata hjelper oss å forstå hvilke funksjoner som betyr noe og hvor appen må bli bedre. Deling er påkrevd for å bruke LockMic.";
-"onboarding.analytics.shared" = "Deles: en tilfeldig anonym installasjons-ID, app- og macOS-versjoner, språk, HUD-modus og handlinger som demping eller start og stopp av opptak";
+"onboarding.analytics.shared" = "Deles: installasjonsmetode, første oppstart, en tilfeldig anonym installasjons-ID, app- og macOS-versjoner, språk, HUD-modus og handlinger som demping eller start og stopp av opptak";
 "onboarding.analytics.never" = "Deles aldri: mikrofonlyd, opptak, filnavn, enhetsnavn eller personlig informasjon";
 "onboarding.analytics.privacy" = "Les personvernerklæringen";
 "onboarding.ready.title" = "Du er klar";

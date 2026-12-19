@@ -337,7 +337,7 @@
 "onboarding.welcome.f4" = "需要时录制麦克风和系统音频";
 "onboarding.analytics.title" = "免费，由匿名统计支持";
 "onboarding.analytics.body" = "LockMic 免费，因为匿名使用数据能帮助我们了解哪些功能重要、应用哪里需要改进。使用 LockMic 需要共享这些数据。";
-"onboarding.analytics.shared" = "会共享：随机的匿名安装 ID、应用和 macOS 版本、语言、HUD 模式，以及静音或开始/停止录音等操作";
+"onboarding.analytics.shared" = "会共享：安装方式、首次启动、随机的匿名安装 ID、应用和 macOS 版本、语言、HUD 模式，以及静音或开始/停止录音等操作";
 "onboarding.analytics.never" = "绝不共享：麦克风音频、录音、文件名、设备名称或个人信息";
 "onboarding.analytics.privacy" = "阅读隐私政策";
 "onboarding.ready.title" = "一切就绪";
