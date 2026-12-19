@@ -335,7 +335,7 @@
 "onboarding.welcome.f4" = "Rekam mikrofon dan audio sistem saat Anda membutuhkannya";
 "onboarding.analytics.title" = "Gratis, didukung analitik anonim";
 "onboarding.analytics.body" = "LockMic gratis karena data penggunaan anonim membantu kami memahami fitur mana yang penting dan bagian mana yang perlu ditingkatkan. Membagikannya diperlukan untuk menggunakan LockMic.";
-"onboarding.analytics.shared" = "Dibagikan: ID instalasi anonim acak, versi aplikasi dan macOS, bahasa, mode HUD, serta tindakan seperti bisu atau mulai dan hentikan rekaman";
+"onboarding.analytics.shared" = "Dibagikan: metode instalasi, peluncuran pertama, ID instalasi anonim acak, versi aplikasi dan macOS, bahasa, mode HUD, serta tindakan seperti bisu atau mulai dan hentikan rekaman";
 "onboarding.analytics.never" = "Tidak pernah dibagikan: audio mikrofon, rekaman, nama file, nama perangkat, atau informasi pribadi";
 "onboarding.analytics.privacy" = "Baca Kebijakan Privasi";
 "onboarding.ready.title" = "Anda siap";

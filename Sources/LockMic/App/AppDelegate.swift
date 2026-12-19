@@ -58,6 +58,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         UsageReporter.start(
+            isFirstLaunch: preferences.isFirstLaunch,
             shareEnabled: preferences.shareAnonymousUsage,
             hudMode: UsageReporter.hudMode(
                 enabled: preferences.hudEnabled,

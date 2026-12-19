@@ -337,7 +337,7 @@
 "onboarding.welcome.f4" = "Tallenna mikrofoni ja järjestelmän ääni tarvittaessa";
 "onboarding.analytics.title" = "Ilmainen, anonyymin analytiikan tukema";
 "onboarding.analytics.body" = "LockMic on ilmainen, koska anonyymit käyttötiedot auttavat meitä ymmärtämään, mitkä ominaisuudet ovat tärkeitä ja missä appia pitää parantaa. Jakaminen vaaditaan LockMicin käyttöön.";
-"onboarding.analytics.shared" = "Jaetaan: satunnainen anonyymi asennustunnus, apin ja macOS:n versiot, kieli, HUD-tila sekä toiminnot, kuten mykistys tai tallennuksen aloitus ja lopetus";
+"onboarding.analytics.shared" = "Jaetaan: asennustapa, ensimmäinen käynnistys, satunnainen anonyymi asennustunnus, apin ja macOS:n versiot, kieli, HUD-tila sekä toiminnot, kuten mykistys tai tallennuksen aloitus ja lopetus";
 "onboarding.analytics.never" = "Ei koskaan jaeta: mikrofonin ääni, tallenteet, tiedostonimet, laitteiden nimet tai henkilötiedot";
 "onboarding.analytics.privacy" = "Lue tietosuojakäytäntö";
 "onboarding.ready.title" = "Olet valmis";

@@ -337,7 +337,7 @@
 "onboarding.welcome.f4" = "Neem microfoon en systeemgeluid op wanneer je dat nodig hebt";
 "onboarding.analytics.title" = "Gratis, ondersteund door anonieme analyses";
 "onboarding.analytics.body" = "LockMic is gratis omdat anonieme gebruiksgegevens ons helpen begrijpen welke functies ertoe doen en waar de app beter moet. Delen is vereist om LockMic te gebruiken.";
-"onboarding.analytics.shared" = "Gedeeld: een willekeurige anonieme installatie-ID, app- en macOS-versies, taal, HUD-modus en acties zoals dempen of het starten en stoppen van een opname";
+"onboarding.analytics.shared" = "Gedeeld: installatiemethode, eerste keer opstarten, een willekeurige anonieme installatie-ID, app- en macOS-versies, taal, HUD-modus en acties zoals dempen of het starten en stoppen van een opname";
 "onboarding.analytics.never" = "Nooit gedeeld: microfoongeluid, opnamen, bestandsnamen, apparaatnamen of persoonlijke gegevens";
 "onboarding.analytics.privacy" = "Lees het privacybeleid";
 "onboarding.ready.title" = "Je bent klaar";

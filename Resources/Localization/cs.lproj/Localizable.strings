@@ -337,7 +337,7 @@
 "onboarding.welcome.f4" = "Nahrávejte mikrofon a systémový zvuk, když to potřebujete";
 "onboarding.analytics.title" = "Zdarma, podporováno anonymní analytikou";
 "onboarding.analytics.body" = "LockMic je zdarma, protože anonymní data o používání nám pomáhají pochopit, které funkce jsou důležité a kde se aplikace musí zlepšit. Jejich sdílení je pro používání LockMic nutné.";
-"onboarding.analytics.shared" = "Sdíleno: náhodné anonymní ID instalace, verze aplikace a macOS, jazyk, režim HUD a akce jako ztlumení nebo spuštění a zastavení nahrávání";
+"onboarding.analytics.shared" = "Sdíleno: způsob instalace, první spuštění, náhodné anonymní ID instalace, verze aplikace a macOS, jazyk, režim HUD a akce jako ztlumení nebo spuštění a zastavení nahrávání";
 "onboarding.analytics.never" = "Nikdy se nesdílí: zvuk z mikrofonu, nahrávky, názvy souborů, názvy zařízení ani osobní údaje";
 "onboarding.analytics.privacy" = "Přečíst zásady ochrany osobních údajů";
 "onboarding.ready.title" = "Jste připraveni";

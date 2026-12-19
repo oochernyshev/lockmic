@@ -337,7 +337,7 @@
 "onboarding.welcome.f4" = "Rögzítsd a mikrofont és a rendszerhangot, ha szükséged van rá";
 "onboarding.analytics.title" = "Ingyenes, névtelen analitika támogatásával";
 "onboarding.analytics.body" = "A LockMic ingyenes, mert a névtelen használati adatok segítenek megérteni, mely funkciók fontosak, és hol kell fejleszteni az appot. A megosztásuk a LockMic használatához szükséges.";
-"onboarding.analytics.shared" = "Megosztott adatok: véletlenszerű névtelen telepítési azonosító, az app és a macOS verziója, nyelv, HUD-mód, valamint olyan műveletek, mint a némítás vagy a felvétel indítása és leállítása";
+"onboarding.analytics.shared" = "Megosztott adatok: telepítési mód, első indítás, véletlenszerű névtelen telepítési azonosító, az app és a macOS verziója, nyelv, HUD-mód, valamint olyan műveletek, mint a némítás vagy a felvétel indítása és leállítása";
 "onboarding.analytics.never" = "Soha nem megosztott: mikrofonhang, felvételek, fájlnevek, eszköznevek vagy személyes adatok";
 "onboarding.analytics.privacy" = "Adatvédelmi irányelvek elolvasása";
 "onboarding.ready.title" = "Készen állsz";

@@ -1,8 +1,8 @@
 import Foundation
 
 /// Best-effort: how LockMic was installed (drives Preferences update copy).
-enum AppInstallMethod: Equatable {
-    case appStore
+enum AppInstallMethod: String, Equatable {
+    case appStore = "app_store"
     case homebrew
     case direct
     case unknown

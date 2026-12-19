@@ -337,7 +337,7 @@
 "onboarding.welcome.f4" = "필요할 때 마이크와 시스템 오디오 녹음";
 "onboarding.analytics.title" = "무료, 익명 분석으로 지원됩니다";
 "onboarding.analytics.body" = "익명 사용 데이터는 어떤 기능이 중요하고 앱의 어느 부분을 개선해야 하는지 파악하는 데 도움이 되므로 LockMic은 무료입니다. LockMic을 사용하려면 이 데이터 공유가 필요합니다.";
-"onboarding.analytics.shared" = "공유되는 정보: 임의의 익명 설치 ID, 앱 및 macOS 버전, 언어, HUD 모드, 음소거 또는 녹음 시작/중지와 같은 동작";
+"onboarding.analytics.shared" = "공유되는 정보: 설치 방법, 최초 실행, 임의의 익명 설치 ID, 앱 및 macOS 버전, 언어, HUD 모드, 음소거 또는 녹음 시작/중지와 같은 동작";
 "onboarding.analytics.never" = "공유되지 않는 정보: 마이크 오디오, 녹음, 파일 이름, 기기 이름, 개인 정보";
 "onboarding.analytics.privacy" = "개인정보 처리방침 읽기";
 "onboarding.ready.title" = "준비가 끝났습니다";

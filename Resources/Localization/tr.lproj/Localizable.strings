@@ -337,7 +337,7 @@
 "onboarding.welcome.f4" = "İhtiyaç duyduğunuzda mikrofonu ve sistem sesini kaydedin";
 "onboarding.analytics.title" = "Ücretsiz, anonim analizlerle desteklenir";
 "onboarding.analytics.body" = "LockMic ücretsizdir; çünkü anonim kullanım verileri hangi özelliklerin önemli olduğunu ve uygulamanın nerede geliştirilmesi gerektiğini anlamamıza yardımcı olur. LockMic’i kullanmak için bu verilerin paylaşılması gerekir.";
-"onboarding.analytics.shared" = "Paylaşılanlar: rastgele anonim bir kurulum kimliği, uygulama ve macOS sürümleri, dil, HUD modu ve sessize alma ya da kaydı başlatma ve durdurma gibi eylemler";
+"onboarding.analytics.shared" = "Paylaşılanlar: yükleme yöntemi, ilk açılış, rastgele anonim bir kurulum kimliği, uygulama ve macOS sürümleri, dil, HUD modu ve sessize alma ya da kaydı başlatma ve durdurma gibi eylemler";
 "onboarding.analytics.never" = "Asla paylaşılmayanlar: mikrofon sesi, kayıtlar, dosya adları, cihaz adları veya kişisel bilgiler";
 "onboarding.analytics.privacy" = "Gizlilik Politikasını Oku";
 "onboarding.ready.title" = "Hazırsınız";
