@@ -1628,10 +1628,12 @@ kbd {
 .footer-copy a:hover {
   color: var(--text-muted);
 }
-.press-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 20px; margin-top: 28px; }
-.press-badge { display: inline-block; line-height: 0; }
-.press-badges-break { flex-basis: 100%; height: 0; }
-.press-badge img { display: block; height: 36px; width: auto; max-width: 100%; filter: grayscale(1); opacity: 0.7; transition: filter 0.2s, opacity 0.2s; }
+.press-badges { --pb-gap: 16px; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: var(--pb-gap); margin-top: 28px; }
+.press-badge { flex: 0 0 calc((100% - 3 * var(--pb-gap)) / 4); display: flex; align-items: center; justify-content: center; height: 64px; line-height: 0; border-radius: 12px; }
+.press-badges-break { display: none; }
+.press-badge img { display: block; height: 40px; width: auto; max-width: 100%; object-fit: contain; filter: grayscale(1); opacity: 0.7; transition: filter 0.2s, opacity 0.2s; }
+@media (max-width: 720px) { .press-badge { flex-basis: calc((100% - 2 * var(--pb-gap)) / 3); } }
+@media (max-width: 480px) { .press-badge { flex-basis: calc((100% - var(--pb-gap)) / 2); } .press-badge img { height: 36px; } }
 .press-badge:hover img, .press-badge:focus-visible img { filter: none; opacity: 1; }
 
 .lang-switcher {
