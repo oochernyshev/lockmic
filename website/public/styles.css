@@ -1628,12 +1628,12 @@ kbd {
 .footer-copy a:hover {
   color: var(--text-muted);
 }
-.press-badges { --pb-gap: 16px; --pb-h: 40px; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: var(--pb-gap); margin-top: 28px; }
-.press-badge { flex: 0 0 calc((100% - 3 * var(--pb-gap)) / 4); display: flex; align-items: center; justify-content: center; height: calc(var(--pb-h) * 1.6); line-height: 0; border-radius: 12px; }
+.press-badges { --pb-gap: 16px; container-type: inline-size; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: var(--pb-gap); margin-top: 28px; }
+.press-badge { --pb-cols: 4; --pb-h: min(40px, calc((100cqw - (var(--pb-cols) - 1) * var(--pb-gap)) / var(--pb-cols) / 4.7)); flex: 0 0 calc((100% - (var(--pb-cols) - 1) * var(--pb-gap)) / var(--pb-cols)); display: flex; align-items: center; justify-content: center; height: calc(var(--pb-h) * 1.6); line-height: 0; border-radius: 12px; }
 .press-badges-break { display: none; }
 .press-badge img { display: block; height: var(--pb-h); width: auto; max-width: 100%; object-fit: contain; filter: grayscale(1); opacity: 0.7; transition: filter 0.2s, opacity 0.2s; }
-@media (max-width: 720px) { .press-badges { --pb-h: 30px; --pb-gap: 12px; } }
-@media (max-width: 640px) { .press-badges { --pb-h: 36px; --pb-gap: 16px; } .press-badge { flex-basis: calc((100% - var(--pb-gap)) / 2); } }
+@media (max-width: 720px) { .press-badges { --pb-gap: 12px; } }
+@media (max-width: 640px) { .press-badges { --pb-gap: 16px; } .press-badge { --pb-cols: 2; } }
 /* The badge SVGs have different built-in padding; scale each so the visible artwork is the same height. */
 .press-badge[href*="macbase.app"] img { height: calc(var(--pb-h) * 1.11); }
 .press-badge-dopeapps img { height: calc(var(--pb-h) * 1.6); }
