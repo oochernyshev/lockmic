@@ -150,6 +150,8 @@ struct PreferencesView: View {
                     PreferencesGeneralPage(preferences: preferences, mic: mic)
                 case .appearance:
                     PreferencesAppearancePage(preferences: preferences)
+                case .accessibility:
+                    PreferencesAccessibilityPage(preferences: preferences)
                 case .devices:
                     PreferencesDevicesPage(preferences: preferences, mic: mic)
                         .disabled(!preferences.featuresEnabled)

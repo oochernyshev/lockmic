@@ -23,6 +23,7 @@ enum L10n {
     // MARK: - Tabs
 
     static var tabGeneral: String { tr("tab.general") }
+    static var tabAccessibility: String { tr("tab.accessibility") }
     static var tabAppearance: String { tr("tab.appearance") }
     static var appearanceIndicatorsHeader: String { tr("appearance.indicators.header") }
     static var tabDevices: String { tr("tab.devices") }

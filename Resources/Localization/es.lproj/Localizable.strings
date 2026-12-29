@@ -371,3 +371,12 @@
 "onboarding.sync.zoom.detail" = "Sigue el silencio en la app de Zoom para escritorio.";
 "onboarding.sync.privacy" = "LockMic solo lee el botón de silencio de cada llamada y la dirección de la página necesaria para encontrarlo, nunca el audio ni el contenido de la página.";
 "onboarding.sync.caption" = "Puedes cambiar esto cuando quieras en %@.";
+
+"speech.muted" = "Micrófono desactivado.";
+"speech.unmuted" = "Micrófono activado.";
+
+"tab.accessibility" = "Accesibilidad";
+"accessibility.large" = "Indicador de micrófono más grande";
+"accessibility.contrast" = "Alto contraste";
+"accessibility.speak" = "Anunciar los cambios de estado del micrófono";
+"accessibility.speak.privacy" = "Otras personas podrían oír los avisos a través del micrófono. Usa auriculares para evitarlo.";

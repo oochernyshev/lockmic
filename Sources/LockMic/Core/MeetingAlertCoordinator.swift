@@ -81,6 +81,7 @@ final class MeetingAlertCoordinator: ObservableObject {
         Task { @MainActor in
             preferences.meetingAlertsEnabled = true
             access = await calendar.requestAccess()
+            if access == .notDetermined { openPrivacySettings() }
             if access == .granted {
                 refreshEvents()
                 syncEnabled()

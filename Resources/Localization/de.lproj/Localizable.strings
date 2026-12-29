@@ -371,3 +371,12 @@
 "onboarding.sync.zoom.detail" = "Folgt der Stummschaltung in der Zoom-Desktop-App.";
 "onboarding.sync.privacy" = "LockMic liest nur die Stummschalttaste jedes Anrufs und die zum Auffinden nötige Seitenadresse, niemals Audio oder Seiteninhalte.";
 "onboarding.sync.caption" = "Du kannst diese Optionen jederzeit unter %@ ändern.";
+
+"speech.muted" = "Mikrofon aus.";
+"speech.unmuted" = "Mikrofon an.";
+
+"tab.accessibility" = "Bedienungshilfen";
+"accessibility.large" = "Größere Mikrofonanzeige";
+"accessibility.contrast" = "Hoher Kontrast";
+"accessibility.speak" = "Änderungen des Mikrofonstatus vorlesen";
+"accessibility.speak.privacy" = "Andere können die Ansagen über dein Mikrofon hören. Verwende zum Schutz deiner Privatsphäre Kopfhörer.";

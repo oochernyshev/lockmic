@@ -371,3 +371,12 @@
 "onboarding.sync.zoom.detail" = "Seuraa mykistystä Zoomin työpöytäsovelluksessa.";
 "onboarding.sync.privacy" = "LockMic lukee vain kunkin puhelun mykistyspainikkeen ja sen löytämiseen tarvittavan sivun osoitteen, ei koskaan ääntä tai sivun sisältöä.";
 "onboarding.sync.caption" = "Voit muuttaa näitä milloin tahansa kohdassa %@.";
+
+"speech.muted" = "Mikrofoni pois päältä.";
+"speech.unmuted" = "Mikrofoni päällä.";
+
+"tab.accessibility" = "Käyttöapu";
+"accessibility.large" = "Suurempi mikrofonin ilmaisin";
+"accessibility.contrast" = "Suuri kontrasti";
+"accessibility.speak" = "Ilmoita mykistyksen muutoksista puheella";
+"accessibility.speak.privacy" = "Muut voivat kuulla ilmoitukset mikrofonisi kautta. Suojaa yksityisyytesi käyttämällä kuulokkeita.";

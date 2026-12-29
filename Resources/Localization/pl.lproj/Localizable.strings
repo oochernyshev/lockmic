@@ -371,3 +371,12 @@
 "onboarding.sync.zoom.detail" = "Podąża za wyciszeniem w aplikacji Zoom na komputer.";
 "onboarding.sync.privacy" = "LockMic odczytuje tylko przycisk wyciszenia każdej rozmowy i adres strony potrzebny do jego znalezienia, nigdy dźwięku ani zawartości strony.";
 "onboarding.sync.caption" = "Te opcje możesz zmienić w dowolnej chwili w: %@.";
+
+"speech.muted" = "Mikrofon wyłączony.";
+"speech.unmuted" = "Mikrofon włączony.";
+
+"tab.accessibility" = "Dostępność";
+"accessibility.large" = "Większy wskaźnik mikrofonu";
+"accessibility.contrast" = "Wysoki kontrast";
+"accessibility.speak" = "Odczytuj zmiany stanu mikrofonu";
+"accessibility.speak.privacy" = "Inne osoby mogą słyszeć komunikaty przez mikrofon. Aby zachować prywatność, używaj słuchawek.";

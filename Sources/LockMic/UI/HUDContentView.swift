@@ -11,7 +11,9 @@ final class HUDContentView: NSView {
     weak var assignedScreen: NSScreen?
 
     /// Matches the visible rounded pill (panel is slightly larger for padding).
-    private static let backdropSize: CGFloat = 140
+    private var backdropSize: CGFloat = 140
+    private var sizeConstraints: [NSLayoutConstraint] = []
+    private var iconConstraints: [NSLayoutConstraint] = []
     private static let cornerRadius: CGFloat = 36
 
     /// System Liquid Glass on macOS 26+; falls back to a tinted `NSVisualEffectView` pre-26.
@@ -110,11 +112,13 @@ final class HUDContentView: NSView {
         // Above material / icon so the red dot stays readable.
         addSubview(updateBadge)
 
-        NSLayoutConstraint.activate([
+        sizeConstraints = [backdrop.widthAnchor.constraint(equalToConstant: backdropSize),
+                           backdrop.heightAnchor.constraint(equalToConstant: backdropSize)]
+        iconConstraints = [iconView.widthAnchor.constraint(equalToConstant: 72),
+                           iconView.heightAnchor.constraint(equalToConstant: 72)]
+        NSLayoutConstraint.activate(sizeConstraints + iconConstraints + [
             backdrop.centerXAnchor.constraint(equalTo: centerXAnchor),
             backdrop.centerYAnchor.constraint(equalTo: centerYAnchor),
-            backdrop.widthAnchor.constraint(equalToConstant: Self.backdropSize),
-            backdrop.heightAnchor.constraint(equalToConstant: Self.backdropSize),
 
             ring.leadingAnchor.constraint(equalTo: backdrop.leadingAnchor),
             ring.trailingAnchor.constraint(equalTo: backdrop.trailingAnchor),
@@ -123,8 +127,6 @@ final class HUDContentView: NSView {
 
             iconView.centerXAnchor.constraint(equalTo: backdrop.centerXAnchor),
             iconView.centerYAnchor.constraint(equalTo: backdrop.centerYAnchor, constant: -10),
-            iconView.widthAnchor.constraint(equalToConstant: 72),
-            iconView.heightAnchor.constraint(equalToConstant: 72),
 
             captionLabel.topAnchor.constraint(equalTo: iconView.bottomAnchor, constant: 6),
             captionLabel.centerXAnchor.constraint(equalTo: backdrop.centerXAnchor),
@@ -147,9 +149,19 @@ final class HUDContentView: NSView {
         muted: Bool,
         hold: HUDHoldKind = .none,
         updateAvailable: Bool = false,
-        recording: Bool = false
+        recording: Bool = false,
+        large: Bool = false,
+        highContrast: Bool = false
     ) {
         isRecording = recording
+        backdropSize = large ? 210 : 140
+        sizeConstraints.forEach { $0.constant = backdropSize }
+        iconConstraints.forEach { $0.constant = large ? 108 : 72 }
+        captionLabel.font = .systemFont(ofSize: large ? 20 : 13, weight: .semibold)
+        setAccessibilityElement(isInteractive)
+        setAccessibilityRole(.button)
+        setAccessibilityLabel(muted ? L10n.menuUnmuteMic : L10n.menuMuteMic)
+        setAccessibilityValue(muted ? L10n.hudMuted : L10n.hudUnmuted)
         let name = muted ? "mic.slash.fill" : "mic.fill"
         let config = NSImage.SymbolConfiguration(pointSize: 58, weight: .medium)
             .applying(NSImage.SymbolConfiguration(paletteColors: [.white]))
@@ -184,9 +196,13 @@ final class HUDContentView: NSView {
                 ? NSColor.black.withAlphaComponent(holding ? 0.72 : 0.62).cgColor
                 : NSColor.black.withAlphaComponent(holding ? 0.60 : 0.50).cgColor
         }
+        ring.layer?.backgroundColor = highContrast ? NSColor.black.cgColor : nil
         if recording {
             ring.layer?.borderWidth = 2.5
             ring.layer?.borderColor = NSColor.systemRed.cgColor
+        } else if highContrast {
+            ring.layer?.borderWidth = 3
+            ring.layer?.borderColor = NSColor.white.cgColor
         } else if holding {
             ring.layer?.borderWidth = 2
             ring.layer?.borderColor = NSColor.white.withAlphaComponent(0.45).cgColor
@@ -204,6 +220,12 @@ final class HUDContentView: NSView {
         } else {
             toolTip = nil
         }
+    }
+
+    override func accessibilityPerformPress() -> Bool {
+        guard isInteractive, let onToggle else { return false }
+        onToggle()
+        return true
     }
 
     func setUpdateAvailable(_ available: Bool) {
@@ -238,7 +260,7 @@ final class HUDContentView: NSView {
     }
 
     private var roundedPillBounds: NSRect {
-        let s = Self.backdropSize
+        let s = backdropSize
         return NSRect(
             x: (bounds.width - s) / 2,
             y: (bounds.height - s) / 2,

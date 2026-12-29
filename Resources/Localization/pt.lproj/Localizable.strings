@@ -369,3 +369,12 @@
 "onboarding.sync.zoom.detail" = "Acompanha o silêncio na app Zoom para computador.";
 "onboarding.sync.privacy" = "O LockMic lê apenas o botão de silêncio de cada chamada e o endereço da página necessário para o encontrar, nunca o áudio nem o conteúdo da página.";
 "onboarding.sync.caption" = "Pode alterar isto a qualquer momento em %@.";
+
+"speech.muted" = "Microfone desligado.";
+"speech.unmuted" = "Microfone ligado.";
+
+"tab.accessibility" = "Acessibilidade";
+"accessibility.large" = "Indicador do microfone maior";
+"accessibility.contrast" = "Alto contraste";
+"accessibility.speak" = "Anunciar alterações do estado do microfone";
+"accessibility.speak.privacy" = "Outras pessoas podem ouvir os avisos através do microfone. Use auscultadores para manter a privacidade.";

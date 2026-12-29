@@ -371,3 +371,12 @@
 "onboarding.sync.zoom.detail" = "Zoom masaüstü uygulamasındaki sessize almayı izler.";
 "onboarding.sync.privacy" = "LockMic yalnızca her aramanın sessize alma düğmesini ve onu bulmak için gereken sayfa adresini okur; ses veya sayfadaki içerik asla okunmaz.";
 "onboarding.sync.caption" = "Bunları istediğiniz zaman %@ bölümünden değiştirebilirsiniz.";
+
+"speech.muted" = "Mikrofon kapalı.";
+"speech.unmuted" = "Mikrofon açık.";
+
+"tab.accessibility" = "Erişilebilirlik";
+"accessibility.large" = "Daha büyük mikrofon göstergesi";
+"accessibility.contrast" = "Yüksek kontrast";
+"accessibility.speak" = "Mikrofon durumu değişikliklerini seslendir";
+"accessibility.speak.privacy" = "Diğer kişiler duyuruları mikrofonunuzdan duyabilir. Gizlilik için kulaklık kullanın.";

@@ -371,3 +371,12 @@
 "onboarding.sync.zoom.detail" = "Segue il muto nell’app Zoom per desktop.";
 "onboarding.sync.privacy" = "LockMic legge solo il pulsante muto di ogni chiamata e l’indirizzo della pagina necessario per trovarlo, mai l’audio né il contenuto della pagina.";
 "onboarding.sync.caption" = "Puoi modificarle in qualsiasi momento in %@.";
+
+"speech.muted" = "Microfono disattivato.";
+"speech.unmuted" = "Microfono attivato.";
+
+"tab.accessibility" = "Accessibilità";
+"accessibility.large" = "Indicatore del microfono più grande";
+"accessibility.contrast" = "Contrasto elevato";
+"accessibility.speak" = "Annuncia i cambiamenti di stato del microfono";
+"accessibility.speak.privacy" = "Gli altri potrebbero sentire gli annunci attraverso il microfono. Usa le cuffie per proteggere la tua privacy.";

@@ -371,3 +371,12 @@
 "onboarding.sync.zoom.detail" = "Követi a némítást a Zoom asztali appban.";
 "onboarding.sync.privacy" = "A LockMic csak az egyes hívások némítógombját és annak megtalálásához szükséges oldalcímet olvassa, soha a hangot vagy az oldal tartalmát.";
 "onboarding.sync.caption" = "Ezeket bármikor módosíthatod itt: %@.";
+
+"speech.muted" = "Mikrofon kikapcsolva.";
+"speech.unmuted" = "Mikrofon bekapcsolva.";
+
+"tab.accessibility" = "Kisegítő lehetőségek";
+"accessibility.large" = "Nagyobb mikrofonjelző";
+"accessibility.contrast" = "Erős kontraszt";
+"accessibility.speak" = "A némítás változásainak bemondása";
+"accessibility.speak.privacy" = "Mások a mikrofonon keresztül hallhatják a bemondásokat. Ennek elkerüléséhez használjon fejhallgatót.";

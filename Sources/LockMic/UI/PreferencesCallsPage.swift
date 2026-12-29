@@ -11,7 +11,7 @@ struct PreferencesCallsPage: View {
             PreferencesChrome.sectionCard {
                 PreferencesChrome.sectionHeader(L10n.callsHeader)
                 PreferencesChrome.caption(L10n.callsIntro)
-                if preferences.syncWebEnabled || preferences.syncTeamsAppEnabled || preferences.syncZoomAppEnabled {
+                if preferences.anySyncEnabled {
                     Divider()
                     AccessibilityAccessRow(boxed: false)
                 }

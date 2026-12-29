@@ -365,10 +365,19 @@
 "onboarding.alerts.sound" = "Play an alert sound near the start";
 "onboarding.alerts.privacy" = "LockMic reads event titles and start times on this Mac and uploads nothing.";
 "onboarding.alerts.caption" = "You can change this anytime in %@.";
-"onboarding.sync.title" = "Keep your calls in sync";
-"onboarding.sync.subtitle" = "Mute in LockMic and the call mutes. Mute in the call and LockMic follows, both ways, within a second.";
+"onboarding.sync.title" = "Accessible Microphone Control";
+"onboarding.sync.subtitle" = "Use one shortcut or a floating button if small call controls are hard to see or reach. Sync follows mute changes in both directions, including unmute.";
 "onboarding.sync.web.detail" = "Google Meet, Microsoft Teams and Zoom in your browser. Safari: calls in every tab. Chrome and other Chromium browsers: the tab that is open and visible in its window.";
 "onboarding.sync.teams.detail" = "Follows mute in the Teams desktop app.";
 "onboarding.sync.zoom.detail" = "Follows mute in the Zoom desktop app.";
 "onboarding.sync.privacy" = "LockMic only reads each call's mute button and the page address needed to find it, never audio or what is on the page.";
 "onboarding.sync.caption" = "You can change these anytime in %@.";
+
+"speech.muted" = "Microphone off.";
+"speech.unmuted" = "Microphone on.";
+
+"tab.accessibility" = "Accessibility";
+"accessibility.large" = "Larger microphone indicator";
+"accessibility.contrast" = "High contrast";
+"accessibility.speak" = "Speak mute changes";
+"accessibility.speak.privacy" = "Others may hear announcements through your microphone. Use headphones for privacy.";

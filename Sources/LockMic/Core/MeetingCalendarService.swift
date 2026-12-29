@@ -35,6 +35,7 @@ final class MeetingCalendarService: @unchecked Sendable {
         }
     }
 
+    @MainActor
     func requestAccess() async -> MeetingCalendarAccess {
         if access == .granted { return .granted }
         // A menu-bar app does not show the system prompt unless it is active.

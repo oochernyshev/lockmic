@@ -13,6 +13,8 @@ final class StatusItemController {
     private let meetings: MeetingAlertCoordinator
     let callSync: CallSyncCoordinator
     private let sounds: SoundFeedback
+    private let speech = MuteSpeech()
+    private var pendingSpeech: Task<Void, Never>?
 
     private var statusItem: NSStatusItem?
     private var preferencesWindow: NSWindow?
@@ -126,6 +128,21 @@ final class StatusItemController {
 
         applyFeatureAvailability(force: true)
         observeMic()
+        preferences.$speakMuteState.removeDuplicates()
+            .sink { [weak self] enabled in
+                if enabled {
+                    self?.speech.prepare()
+                } else {
+                    self?.pendingSpeech?.cancel()
+                    self?.speech.reset()
+                }
+            }
+            .store(in: &micCancellables)
+        preferences.$largeHUD.combineLatest(preferences.$highContrastHUD)
+            .sink { [weak self] large, contrast in
+                self?.hud.overlay.setAppearance(large: large, highContrast: contrast)
+            }
+            .store(in: &micCancellables)
         preferences.$menuBarIconStyle
             .dropFirst()
             .removeDuplicates()
@@ -317,7 +334,9 @@ final class StatusItemController {
         let muted = mic.effectiveMuted
         let shouldPlay = playSound ?? showHUD
 
-        if shouldPlay, preferences.soundEnabled, !recorder.isRecording {
+        if shouldPlay, preferences.speakMuteState {
+            announceMuteState(muted)
+        } else if shouldPlay, preferences.soundEnabled, !recorder.isRecording {
             sounds.play(muted: muted)
         }
 
@@ -328,6 +347,20 @@ final class StatusItemController {
             recording: recorder.isRecording,
             featuresEnabled: true
         )
+    }
+
+    private func announceMuteState(_ muted: Bool) {
+        // Let rapid toggles settle before speaking. Never replay an in-progress status.
+        pendingSpeech?.cancel()
+        pendingSpeech = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(140))
+            guard !Task.isCancelled, let self, self.featuresEnabled,
+                  self.preferences.speakMuteState, self.mic.effectiveMuted == muted else { return }
+            self.speech.play(muted: muted) { [weak self] in
+                guard let self else { return false }
+                return self.featuresEnabled && self.preferences.speakMuteState && self.mic.effectiveMuted == muted
+            }
+        }
     }
 
     func syncFloatingHUD() {
@@ -676,8 +709,7 @@ final class StatusItemController {
         presentPreferences(source: .menu)
     }
 
-    /// A sync switch counts only once setup is finished, so the Accessibility prompt of a fresh
-    /// install appears after the wizard, not at launch.
+    /// Start observing selected sources only after setup is complete.
     private static func syncEnabled(_ switchValue: Published<Bool>.Publisher, _ preferences: PreferencesStore) -> AnyPublisher<Bool, Never> {
         switchValue
             .combineLatest(preferences.$hasCompletedOnboarding)

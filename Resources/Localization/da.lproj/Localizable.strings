@@ -371,3 +371,12 @@
 "onboarding.sync.zoom.detail" = "Følger lydløs i Zoom-appen til computer.";
 "onboarding.sync.privacy" = "LockMic læser kun hvert opkalds lydløs-knap og den sideadresse, der skal bruges for at finde den, aldrig lyd eller sidens indhold.";
 "onboarding.sync.caption" = "Du kan altid ændre disse i %@.";
+
+"speech.muted" = "Mikrofonen er slået fra.";
+"speech.unmuted" = "Mikrofonen er slået til.";
+
+"tab.accessibility" = "Tilgængelighed";
+"accessibility.large" = "Større mikrofonindikator";
+"accessibility.contrast" = "Høj kontrast";
+"accessibility.speak" = "Læs ændringer i mikrofonstatus op";
+"accessibility.speak.privacy" = "Andre kan høre meddelelserne gennem din mikrofon. Brug hovedtelefoner for at undgå det.";

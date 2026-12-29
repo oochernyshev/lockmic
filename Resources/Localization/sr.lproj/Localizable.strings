@@ -371,3 +371,12 @@
 "onboarding.sync.zoom.detail" = "Prati utišavanje u Zoom aplikaciji za računar.";
 "onboarding.sync.privacy" = "LockMic čita samo dugme za utišavanje svakog poziva i adresu stranice potrebnu da ga pronađe, nikada zvuk niti sadržaj stranice.";
 "onboarding.sync.caption" = "Ove opcije možete promeniti u bilo kom trenutku u %@.";
+
+"speech.muted" = "Mikrofon je isključen.";
+"speech.unmuted" = "Mikrofon je uključen.";
+
+"tab.accessibility" = "Pristupačnost";
+"accessibility.large" = "Veći indikator mikrofona";
+"accessibility.contrast" = "Visok kontrast";
+"accessibility.speak" = "Glasovno najavi promene stanja mikrofona";
+"accessibility.speak.privacy" = "Drugi mogu čuti obaveštenja preko mikrofona. Koristite slušalice radi privatnosti.";

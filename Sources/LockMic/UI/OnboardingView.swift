@@ -1,5 +1,4 @@
 import AppKit
-import ApplicationServices
 import SwiftUI
 
 struct OnboardingView: View {
@@ -15,7 +14,6 @@ struct OnboardingView: View {
 #else
     @State private var page = 0
 #endif
-    @State private var askedAccessibility = false
     @State private var askedCalendar = false
 
     var body: some View {
@@ -35,7 +33,7 @@ struct OnboardingView: View {
                 case 0: welcomePage
                 case 1: analyticsPage
                 case 2: hudPage
-                case 3: syncPage
+                case 3: ScrollView { syncPage }
                 case 4: alertsPage
                 default: readyPage
                 }
@@ -81,14 +79,8 @@ struct OnboardingView: View {
         "\(L10n.preferencesTitle) → \(tab)"
     }
 
-    /// On the Sync and Alerts pages the permission is asked first; the page changes on the next press.
+    /// On the Alerts page the permission is asked first; the page changes on the next press.
     private func continueFromPage() {
-        if page == 3, !askedAccessibility, !AXIsProcessTrusted(),
-           preferences.syncWebEnabled || preferences.syncTeamsAppEnabled || preferences.syncZoomAppEnabled {
-            askedAccessibility = true
-            AccessibilityPrompt.requestNow()
-            return
-        }
         if page == 4, !askedCalendar, preferences.meetingAlertsEnabled, meetings.access == .notDetermined {
             askedCalendar = true
             meetings.requestAccessAndEnable()
@@ -340,16 +332,21 @@ struct OnboardingView: View {
             .padding(12)
             .background(Color.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
 
+            if preferences.anySyncEnabled {
+                AccessibilityAccessRow()
+                    .frame(maxWidth: 544)
+            }
+
             VStack(alignment: .leading, spacing: 6) {
-                Label(L10n.tr("onboarding.sync.privacy"), systemImage: "lock.shield.fill")
+                Label("Sync checks window titles, web addresses and controls to find and operate mute buttons. It does not record audio.", systemImage: "lock.shield.fill")
                 Label(L10n.format("onboarding.sync.caption", Self.prefsPath(L10n.tabCalls)), systemImage: "gearshape.fill")
             }
             .font(.caption)
             .foregroundStyle(.secondary)
             .frame(maxWidth: 520, alignment: .leading)
 
-            AccessibilityAccessRow()
-                .frame(maxWidth: 544)
+            AccessibleControlOptions(preferences: preferences)
+                .frame(maxWidth: 520, alignment: .leading)
         }
         .padding(14)
     }

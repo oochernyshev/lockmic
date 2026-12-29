@@ -371,3 +371,12 @@
 "onboarding.sync.zoom.detail" = "Zoom デスクトップアプリのミュートに追従します。";
 "onboarding.sync.privacy" = "LockMic が読み取るのは、各通話のミュートボタンと、それを見つけるために必要なページのアドレスだけです。音声やページの内容は読み取りません。";
 "onboarding.sync.caption" = "これらは「%@」でいつでも変更できます。";
+
+"speech.muted" = "マイクはオフです。";
+"speech.unmuted" = "マイクはオンです。";
+
+"tab.accessibility" = "アクセシビリティ";
+"accessibility.large" = "マイクの表示を大きくする";
+"accessibility.contrast" = "コントラストを上げる";
+"accessibility.speak" = "ミュートの切り替えを音声で知らせる";
+"accessibility.speak.privacy" = "マイクを通して相手に通知音声が聞こえる場合があります。プライバシー保護のため、ヘッドフォンを使用してください。";

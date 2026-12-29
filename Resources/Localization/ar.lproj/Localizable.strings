@@ -369,3 +369,12 @@
 "onboarding.sync.zoom.detail" = "يتبع الكتم في تطبيق Zoom لسطح المكتب.";
 "onboarding.sync.privacy" = "يقرأ LockMic زر الكتم في كل مكالمة وعنوان الصفحة اللازم للعثور عليه فقط، ولا يقرأ الصوت أو محتوى الصفحة أبدًا.";
 "onboarding.sync.caption" = "يمكنك تغيير هذه في أي وقت من %@.";
+
+"speech.muted" = "الميكروفون مغلق.";
+"speech.unmuted" = "الميكروفون مفتوح.";
+
+"tab.accessibility" = "تسهيلات الاستخدام";
+"accessibility.large" = "تكبير مؤشر الميكروفون";
+"accessibility.contrast" = "تباين عالٍ";
+"accessibility.speak" = "نطق تغييرات حالة الميكروفون";
+"accessibility.speak.privacy" = "قد يسمع الآخرون الإعلانات عبر الميكروفون. استخدم سماعات الرأس للحفاظ على الخصوصية.";

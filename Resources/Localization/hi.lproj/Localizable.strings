@@ -369,3 +369,12 @@
 "onboarding.sync.zoom.detail" = "Zoom डेस्कटॉप ऐप में म्यूट का अनुसरण करता है।";
 "onboarding.sync.privacy" = "LockMic केवल हर कॉल का म्यूट बटन और उसे खोजने के लिए ज़रूरी पेज का पता पढ़ता है, कभी ऑडियो या पेज पर मौजूद सामग्री नहीं।";
 "onboarding.sync.caption" = "आप इन्हें कभी भी %@ में बदल सकते हैं।";
+
+"speech.muted" = "माइक्रोफ़ोन बंद है।";
+"speech.unmuted" = "माइक्रोफ़ोन चालू है।";
+
+"tab.accessibility" = "सुलभता";
+"accessibility.large" = "बड़ा माइक्रोफ़ोन संकेतक";
+"accessibility.contrast" = "उच्च कंट्रास्ट";
+"accessibility.speak" = "माइक्रोफ़ोन चालू या बंद होने पर बोलकर बताएँ";
+"accessibility.speak.privacy" = "दूसरे लोग आपके माइक्रोफ़ोन से घोषणाएँ सुन सकते हैं। निजता के लिए हेडफ़ोन इस्तेमाल करें।";

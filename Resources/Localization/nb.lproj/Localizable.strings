@@ -371,3 +371,12 @@
 "onboarding.sync.zoom.detail" = "Følger demping i Zoom-appen for skrivebord.";
 "onboarding.sync.privacy" = "LockMic leser bare demp-knappen i hver samtale og sideadressen som trengs for å finne den, aldri lyd eller sideinnhold.";
 "onboarding.sync.caption" = "Du kan endre disse når som helst i %@.";
+
+"speech.muted" = "Mikrofonen er av.";
+"speech.unmuted" = "Mikrofonen er på.";
+
+"tab.accessibility" = "Tilgjengelighet";
+"accessibility.large" = "Større mikrofonindikator";
+"accessibility.contrast" = "Høy kontrast";
+"accessibility.speak" = "Les opp endringer i mikrofonstatus";
+"accessibility.speak.privacy" = "Andre kan høre meldingene gjennom mikrofonen din. Bruk hodetelefoner for å unngå dette.";

@@ -151,7 +151,7 @@ final class BrowserCallBridge: CallService {
         self.profile = profile
     }
 
-    static let browserIDs = [
+    nonisolated static let browserIDs = [
         "com.apple.Safari", "com.google.Chrome", "company.thebrowser.Browser",
         "com.microsoft.edgemac", "com.brave.Browser", "org.chromium.Chromium",
         "com.vivaldi.Vivaldi", "com.operasoftware.Opera",
@@ -168,6 +168,7 @@ final class BrowserCallBridge: CallService {
 
     private var timer: Timer?
     private var scanning = false
+    private var scanGeneration = 0
     /// Full tree scans are costly: rare while in a call (cached buttons are re-read in between)
     /// and slow while idle.
     private var lastFullScan: TimeInterval = 0
@@ -175,10 +176,10 @@ final class BrowserCallBridge: CallService {
     private var lastHinted = false
     private var lastProbeAt: TimeInterval = 0
     /// In a call the quick path notices a vanished button; new calls change the window fingerprint.
-    private static let fullScanInCall: TimeInterval = 15
+    private nonisolated static let fullScanInCall: TimeInterval = 15
     /// While a window title carries the profile hint scan often; otherwise only on change or rarely.
-    private static let fullScanHinted: TimeInterval = 1.5
-    private static let fullScanForced: TimeInterval = 10
+    private nonisolated static let fullScanHinted: TimeInterval = 1.5
+    private nonisolated static let fullScanForced: TimeInterval = 10
     private var lastEvent: CallServiceEvent?
     /// Last known mute state of every call seen in the previous scan, keyed by its button.
     private var calls: [AXUIElement: Bool] = [:]
@@ -191,7 +192,6 @@ final class BrowserCallBridge: CallService {
 
     func start() {
         guard timer == nil else { return }
-        AccessibilityPrompt.requestOnce()
         let t = Timer(timeInterval: Self.pollInterval, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.poll() }
         }
@@ -202,6 +202,7 @@ final class BrowserCallBridge: CallService {
     func stop() {
         timer?.invalidate()
         timer = nil
+        scanGeneration += 1
         lastEvent = nil
         calls = [:]
         unavailableCalls = []
@@ -222,8 +223,7 @@ final class BrowserCallBridge: CallService {
     @discardableResult
     private func press(_ button: AXUIElement, toMuted muted: Bool) -> Bool {
         guard let seen = profile.micState(button), seen != muted else { return false }
-        AXUIElementPerformAction(button, kAXPressAction as CFString)
-        return true
+        return AXUIElementPerformAction(button, kAXPressAction as CFString) == .success
     }
 
     // MARK: - Polling (tree walk runs off the main thread)
@@ -239,6 +239,7 @@ final class BrowserCallBridge: CallService {
         let inCall = !calls.isEmpty
         let cached = calls.keys.map { Hit(muted: false, button: $0) }
         let profile = profile
+        let generation = scanGeneration
         scanning = true
         Self.queue.async { [weak self] in
             let print = probeDue ? Self.fingerprint(hint: profile.titleHint) : (hash: lastPrint, hinted: lastHinted)
@@ -262,6 +263,8 @@ final class BrowserCallBridge: CallService {
             Task { @MainActor in
                 guard let self else { return }
                 self.scanning = false
+                // A disabled integration must ignore scans already queued before opt-out.
+                guard self.scanGeneration == generation, self.timer != nil, AXIsProcessTrusted() else { return }
                 self.lastFingerprint = print.hash
                 self.lastHinted = print.hinted
                 if probeDue { self.lastProbeAt = now }
