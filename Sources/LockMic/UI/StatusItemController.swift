@@ -1,5 +1,4 @@
 import AppKit
-import AVFoundation
 import Combine
 import SwiftUI
 
@@ -14,17 +13,8 @@ final class StatusItemController {
     private let meetings: MeetingAlertCoordinator
     let callSync: CallSyncCoordinator
     private let sounds: SoundFeedback
-    private let speech = AVSpeechSynthesizer()
+    private let speech = MuteSpeech()
     private var pendingSpeech: Task<Void, Never>?
-    private var spokenMuteState: Bool?
-    private lazy var speechVoice: AVSpeechSynthesisVoice? = {
-        guard let preferred = AVSpeechSynthesisVoice(language: Bundle.main.preferredLocalizations.first)
-        else { return nil }
-        // Preserve the system's chosen accent and use only voices already installed.
-        return AVSpeechSynthesisVoice.speechVoices()
-            .filter { $0.language == preferred.language && $0.quality.rawValue > preferred.quality.rawValue }
-            .max { $0.quality.rawValue < $1.quality.rawValue } ?? preferred
-    }()
 
     private var statusItem: NSStatusItem?
     private var preferencesWindow: NSWindow?
@@ -138,6 +128,16 @@ final class StatusItemController {
 
         applyFeatureAvailability(force: true)
         observeMic()
+        preferences.$speakMuteState.removeDuplicates()
+            .sink { [weak self] enabled in
+                if enabled {
+                    self?.speech.prepare()
+                } else {
+                    self?.pendingSpeech?.cancel()
+                    self?.speech.reset()
+                }
+            }
+            .store(in: &micCancellables)
         preferences.$largeHUD.combineLatest(preferences.$highContrastHUD)
             .sink { [weak self] large, contrast in
                 self?.hud.overlay.setAppearance(large: large, highContrast: contrast)
@@ -356,15 +356,10 @@ final class StatusItemController {
             try? await Task.sleep(for: .milliseconds(140))
             guard !Task.isCancelled, let self, self.featuresEnabled,
                   self.preferences.speakMuteState, self.mic.effectiveMuted == muted else { return }
-            if self.speech.isSpeaking {
-                guard self.spokenMuteState != muted else { return }
-                self.speech.stopSpeaking(at: .word)
+            self.speech.play(muted: muted) { [weak self] in
+                guard let self else { return false }
+                return self.featuresEnabled && self.preferences.speakMuteState && self.mic.effectiveMuted == muted
             }
-            let message = AVSpeechUtterance(string: muted ? L10n.tr("speech.muted") : L10n.tr("speech.unmuted"))
-            message.voice = self.speechVoice
-            message.rate = AVSpeechUtteranceDefaultSpeechRate * 0.94
-            self.spokenMuteState = muted
-            self.speech.speak(message)
         }
     }
 
