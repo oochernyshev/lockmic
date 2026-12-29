@@ -1,4 +1,5 @@
 import AppKit
+import AVFoundation
 import Combine
 import SwiftUI
 
@@ -13,6 +14,7 @@ final class StatusItemController {
     private let meetings: MeetingAlertCoordinator
     let callSync: CallSyncCoordinator
     private let sounds: SoundFeedback
+    private let speech = AVSpeechSynthesizer()
 
     private var statusItem: NSStatusItem?
     private var preferencesWindow: NSWindow?
@@ -126,6 +128,11 @@ final class StatusItemController {
 
         applyFeatureAvailability(force: true)
         observeMic()
+        preferences.$largeHUD.combineLatest(preferences.$highContrastHUD)
+            .sink { [weak self] large, contrast in
+                self?.hud.overlay.setAppearance(large: large, highContrast: contrast)
+            }
+            .store(in: &micCancellables)
         preferences.$menuBarIconStyle
             .dropFirst()
             .removeDuplicates()
@@ -317,7 +324,12 @@ final class StatusItemController {
         let muted = mic.effectiveMuted
         let shouldPlay = playSound ?? showHUD
 
-        if shouldPlay, preferences.soundEnabled, !recorder.isRecording {
+        if shouldPlay, preferences.speakMuteState {
+            speech.stopSpeaking(at: .immediate)
+            let message = AVSpeechUtterance(string: muted ? L10n.hudMuted : L10n.hudUnmuted)
+            message.voice = AVSpeechSynthesisVoice(language: Bundle.main.preferredLocalizations.first)
+            speech.speak(message)
+        } else if shouldPlay, preferences.soundEnabled, !recorder.isRecording {
             sounds.play(muted: muted)
         }
 
@@ -676,8 +688,7 @@ final class StatusItemController {
         presentPreferences(source: .menu)
     }
 
-    /// A sync switch counts only once setup is finished, so the Accessibility prompt of a fresh
-    /// install appears after the wizard, not at launch.
+    /// Start observing selected sources only after setup is complete.
     private static func syncEnabled(_ switchValue: Published<Bool>.Publisher, _ preferences: PreferencesStore) -> AnyPublisher<Bool, Never> {
         switchValue
             .combineLatest(preferences.$hasCompletedOnboarding)

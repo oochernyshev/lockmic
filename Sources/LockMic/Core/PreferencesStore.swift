@@ -137,6 +137,18 @@ final class PreferencesStore: ObservableObject {
     /// Dismiss meeting card — Control+Option+Command+D.
     static let defaultDismissMeeting = HotkeyChord(keyCode: 2, modifiers: controlKey | optionKey | cmdKey) // ⌃⌥⌘D
 
+    @Published var largeHUD = UserDefaults.standard.bool(forKey: "largeHUD") {
+        didSet { UserDefaults.standard.set(largeHUD, forKey: "largeHUD") }
+    }
+    @Published var highContrastHUD = UserDefaults.standard.bool(forKey: "highContrastHUD") {
+        didSet { UserDefaults.standard.set(highContrastHUD, forKey: "highContrastHUD") }
+    }
+    @Published var speakMuteState = UserDefaults.standard.bool(forKey: "speakMuteState") {
+        didSet { UserDefaults.standard.set(speakMuteState, forKey: "speakMuteState") }
+    }
+
+    var anySyncEnabled: Bool { syncWebEnabled || syncTeamsAppEnabled || syncZoomAppEnabled }
+
     @Published var hudEnabled: Bool {
         didSet { UserDefaults.standard.set(hudEnabled, forKey: Keys.hudEnabled) }
     }
@@ -369,19 +381,17 @@ final class PreferencesStore: ObservableObject {
         }
         soundEnabled = defaults.bool(forKey: Keys.soundEnabled)
 
-        // Sync is on by default. People who already chose with the old per-service switches keep
+        // Sync requires an explicit choice. People who already chose with the old per-service switches keep
         // that choice (web is on if any of Meet/Teams/Zoom was).
-        let legacyKeys = [Keys.callSyncMeet, Keys.callSyncTeams, Keys.callSyncZoom]
-        let hadLegacyChoice = legacyKeys.contains { defaults.object(forKey: $0) != nil }
         let legacyMeet = defaults.bool(forKey: Keys.callSyncMeet)
         let legacyTeams = defaults.bool(forKey: Keys.callSyncTeams)
         let legacyZoom = defaults.bool(forKey: Keys.callSyncZoom)
         syncWebEnabled = defaults.object(forKey: Keys.syncWeb) as? Bool
-            ?? (hadLegacyChoice ? (legacyMeet || legacyTeams || legacyZoom) : true)
+            ?? (legacyMeet || legacyTeams || legacyZoom)
         syncTeamsAppEnabled = defaults.object(forKey: Keys.syncTeamsApp) as? Bool
-            ?? (hadLegacyChoice ? legacyTeams : true)
+            ?? legacyTeams
         syncZoomAppEnabled = defaults.object(forKey: Keys.syncZoomApp) as? Bool
-            ?? (hadLegacyChoice ? legacyZoom : true)
+            ?? legacyZoom
 
         if defaults.object(forKey: Keys.meetingAlertsEnabled) == nil {
             defaults.set(false, forKey: Keys.meetingAlertsEnabled)

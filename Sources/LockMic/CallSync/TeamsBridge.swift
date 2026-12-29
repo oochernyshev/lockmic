@@ -49,10 +49,8 @@ final class TeamsBridge: CallService {
     /// readings are stale, not user actions.
     private var pending: (muted: Bool, deadline: TimeInterval)?
 
-    /// Shows the system Accessibility prompt. Called only when the user enables this integration.
     func start() {
         guard timer == nil else { return }
-        AccessibilityPrompt.requestOnce()
         let t = Timer(timeInterval: Self.pollInterval, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.poll() }
         }
@@ -71,7 +69,7 @@ final class TeamsBridge: CallService {
     func push(muted: Bool) {
         guard let state = readMicButton() else { return }
         guard let current = pending.map({ $0.muted }) ?? state.muted, current != muted else { return }
-        AXUIElementPerformAction(state.button, kAXPressAction as CFString)
+        guard AXUIElementPerformAction(state.button, kAXPressAction as CFString) == .success else { return }
         pending = (muted, ProcessInfo.processInfo.systemUptime + Self.settleTimeout)
         lastEvent = CallServiceEvent(muted: muted, inCall: true)
     }

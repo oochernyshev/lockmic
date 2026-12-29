@@ -54,7 +54,6 @@ final class ZoomBridge: CallService {
 
     func start() {
         guard timer == nil else { return }
-        AccessibilityPrompt.requestOnce()
         let t = Timer(timeInterval: Self.pollInterval, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.poll() }
         }
@@ -76,7 +75,7 @@ final class ZoomBridge: CallService {
         guard let state = seen, state.inCall, let item = state.item else { return }
         // Right after our own press the menu title is stale: trust what we asked for.
         guard let current = pending.map({ $0.muted }) ?? state.muted, current != muted else { return }
-        AXUIElementPerformAction(item, kAXPressAction as CFString)
+        guard AXUIElementPerformAction(item, kAXPressAction as CFString) == .success else { return }
         pending = (muted, ProcessInfo.processInfo.systemUptime + Self.settleTimeout)
         lastEvent = CallServiceEvent(muted: muted, inCall: true)
     }
@@ -84,7 +83,7 @@ final class ZoomBridge: CallService {
     // MARK: - Polling
 
     private func poll() {
-        guard Self.hasAccess else { return }
+        guard Self.hasAccess else { lastEvent = nil; return }
         let state = readState()
         if let wait = pending {
             if state?.muted == wait.muted || state?.inCall != true

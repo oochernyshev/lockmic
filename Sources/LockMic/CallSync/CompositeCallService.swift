@@ -4,7 +4,7 @@ import os.log
 private let log = Logger(subsystem: "com.lockmic.app", category: "CompositeCall")
 
 /// One service reachable in several ways (e.g. Teams app + Teams in a browser), kept in one mute
-/// state: LockMic's pushes go to every child; a change the user makes in one child is mirrored to
+/// state: LockMic's pushes go to every active child; a change the user makes in one child is mirrored to
 /// the others; a child that enters a call while another is already in one adopts the current state
 /// instead of being taken for a user change.
 @MainActor
@@ -58,7 +58,7 @@ final class CompositeCallService: CallService {
 
     func push(muted: Bool) {
         synced = muted
-        children.forEach { $0.push(muted: muted) }
+        for child in children where child.hasActiveCall { child.push(muted: muted) }
     }
 
     private func handle(_ event: CallServiceEvent, from child: CallService) {

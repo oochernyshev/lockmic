@@ -1,5 +1,6 @@
 import AppKit
 import ApplicationServices
+import Combine
 import SwiftUI
 
 /// One look for every permission LockMic asks for: icon, state, what it is for, and a button.
@@ -37,8 +38,6 @@ struct AccessRow: View {
             if !granted, let action {
                 Button(action.title, action: action.perform)
                     .fixedSize()
-                    .focusable(false)
-                    .focusEffectDisabled()
             }
         }
         .padding(boxed ? 10 : 0)
@@ -52,6 +51,7 @@ struct AccessRow: View {
 struct AccessibilityAccessRow: View {
     var boxed = true
     @State private var granted = AXIsProcessTrusted()
+    @State private var requested = false
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -59,8 +59,13 @@ struct AccessibilityAccessRow: View {
             granted: granted,
             neededIcon: "hand.raised.fill",
             title: granted ? L10n.tr("access.accessibility.granted") : L10n.tr("access.accessibility.needed"),
-            detail: L10n.tr("access.accessibility.detail"),
-            action: .init(title: L10n.tr("access.allow")) { AccessibilityPrompt.requestNow() },
+            detail: requested && !granted
+                ? String(localized: "In System Settings → Privacy & Security → Accessibility, enable LockMic. If access stays off, sync is unavailable. You can continue without sync.")
+                : L10n.tr("access.accessibility.detail"),
+            action: .init(title: L10n.tr("access.open_settings")) {
+                requested = true
+                AccessibilityPrompt.openSettings()
+            },
             boxed: boxed
         )
         .onReceive(timer) { _ in granted = AXIsProcessTrusted() }
@@ -105,7 +110,11 @@ struct CalendarAccessRow: View {
 }
 
 /// Opens the first System Settings privacy URL that works (Settings and the older Preferences pane).
-private func openPrivacySettings(_ urls: [String]) {
+private func openPrivacySettings(_ pane: String) {
+    let urls = [
+        "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_\(pane)",
+        "x-apple.systempreferences:com.apple.preference.security?Privacy_\(pane)",
+    ]
     for raw in urls {
         if let url = URL(string: raw), NSWorkspace.shared.open(url) { return }
     }
@@ -126,15 +135,13 @@ struct MicrophoneAccessRow: View {
             detail: L10n.tr("access.microphone.detail"),
             action: access == .denied
                 ? .init(title: L10n.tr("access.open_settings")) {
-                    openPrivacySettings([
-                        "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Microphone",
-                        "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
-                    ])
+                    openPrivacySettings("Microphone")
                 }
                 : .init(title: L10n.tr("access.allow")) {
                     Task {
                         _ = await SessionPermissions.requestMicrophoneAccess()
                         access = SessionPermissions.liveMicrophoneAccess()
+                        if access == .unknown { openPrivacySettings("Microphone") }
                     }
                 },
             boxed: boxed
@@ -158,15 +165,13 @@ struct SystemAudioAccessRow: View {
             detail: L10n.tr("access.system_audio.detail"),
             action: access == .denied
                 ? .init(title: L10n.tr("access.open_settings")) {
-                    openPrivacySettings([
-                        "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_ScreenCapture",
-                        "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture",
-                    ])
+                    openPrivacySettings("ScreenCapture")
                 }
                 : .init(title: L10n.tr("access.allow")) {
                     Task {
                         _ = await SystemAudioAccess.request()
                         access = SystemAudioAccess.current
+                        if access == .unknown { openPrivacySettings("ScreenCapture") }
                     }
                 },
             boxed: boxed

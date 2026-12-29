@@ -31,7 +31,22 @@ final class HUDOverlay: NSObject {
     private var clickThroughLocalMonitor: Any?
     private var clickThroughGlobalMonitor: Any?
 
-    private let panelSize = NSSize(width: 160, height: 160)
+    private var large = false
+    private var highContrast = false
+    private var panelSize: NSSize {
+        let side: CGFloat = large ? 230 : 160
+        return NSSize(width: side, height: side)
+    }
+
+    func setAppearance(large: Bool, highContrast: Bool) {
+        guard self.large != large || self.highContrast != highContrast else { return }
+        self.large = large
+        self.highContrast = highContrast
+        if let presentation {
+            apply(presentation, muted: lastMuted, hold: lastHold, recording: lastRecording)
+        }
+    }
+
     private let bottomMargin: CGFloat = 48
     private let toastDuration: TimeInterval = 1.4
     private let dragThreshold: CGFloat = 4
@@ -307,7 +322,9 @@ final class HUDOverlay: NSObject {
             muted: muted,
             hold: hold,
             updateAvailable: UpdateChecker.shared.availableUpdate != nil,
-            recording: recording
+            recording: recording,
+            large: large,
+            highContrast: highContrast
         )
         content.setStopWarningBlinking(stopWarning && recording)
         content.onToggle = { [weak self] in
