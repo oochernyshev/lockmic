@@ -372,3 +372,9 @@
 
 "speech.muted" = "माइक्रोफ़ोन बंद है।";
 "speech.unmuted" = "माइक्रोफ़ोन चालू है।";
+
+"tab.accessibility" = "सुलभता";
+"accessibility.large" = "बड़ा माइक्रोफ़ोन संकेतक";
+"accessibility.contrast" = "उच्च कंट्रास्ट";
+"accessibility.speak" = "माइक्रोफ़ोन चालू या बंद होने पर बोलकर बताएँ";
+"accessibility.speak.privacy" = "दूसरे लोग आपके माइक्रोफ़ोन से घोषणाएँ सुन सकते हैं। निजता के लिए हेडफ़ोन इस्तेमाल करें।";

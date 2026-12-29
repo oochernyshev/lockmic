@@ -372,3 +372,9 @@
 
 "speech.muted" = "ปิดไมโครโฟนแล้ว";
 "speech.unmuted" = "เปิดไมโครโฟนแล้ว";
+
+"tab.accessibility" = "การช่วยการเข้าถึง";
+"accessibility.large" = "ขยายตัวแสดงสถานะไมโครโฟน";
+"accessibility.contrast" = "ความต่างระดับสีสูง";
+"accessibility.speak" = "พูดแจ้งเมื่อเปิดหรือปิดไมโครโฟน";
+"accessibility.speak.privacy" = "ผู้อื่นอาจได้ยินเสียงแจ้งเตือนผ่านไมโครโฟนของคุณ ใช้หูฟังเพื่อความเป็นส่วนตัว";

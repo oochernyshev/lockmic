@@ -375,3 +375,9 @@
 
 "speech.muted" = "Microphone off.";
 "speech.unmuted" = "Microphone on.";
+
+"tab.accessibility" = "Accessibility";
+"accessibility.large" = "Larger microphone indicator";
+"accessibility.contrast" = "High contrast";
+"accessibility.speak" = "Speak mute changes";
+"accessibility.speak.privacy" = "Others may hear announcements through your microphone. Use headphones for privacy.";

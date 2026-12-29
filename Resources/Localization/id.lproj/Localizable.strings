@@ -372,3 +372,9 @@
 
 "speech.muted" = "Mikrofon nonaktif.";
 "speech.unmuted" = "Mikrofon aktif.";
+
+"tab.accessibility" = "Aksesibilitas";
+"accessibility.large" = "Indikator mikrofon lebih besar";
+"accessibility.contrast" = "Kontras tinggi";
+"accessibility.speak" = "Bacakan perubahan status mikrofon";
+"accessibility.speak.privacy" = "Orang lain mungkin mendengar pengumuman melalui mikrofon Anda. Gunakan headphone untuk menjaga privasi.";

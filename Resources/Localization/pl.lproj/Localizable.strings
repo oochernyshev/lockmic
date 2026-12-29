@@ -374,3 +374,9 @@
 
 "speech.muted" = "Mikrofon wyłączony.";
 "speech.unmuted" = "Mikrofon włączony.";
+
+"tab.accessibility" = "Dostępność";
+"accessibility.large" = "Większy wskaźnik mikrofonu";
+"accessibility.contrast" = "Wysoki kontrast";
+"accessibility.speak" = "Odczytuj zmiany stanu mikrofonu";
+"accessibility.speak.privacy" = "Inne osoby mogą słyszeć komunikaty przez mikrofon. Aby zachować prywatność, używaj słuchawek.";

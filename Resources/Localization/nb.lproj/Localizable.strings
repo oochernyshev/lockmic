@@ -374,3 +374,9 @@
 
 "speech.muted" = "Mikrofonen er av.";
 "speech.unmuted" = "Mikrofonen er på.";
+
+"tab.accessibility" = "Tilgjengelighet";
+"accessibility.large" = "Større mikrofonindikator";
+"accessibility.contrast" = "Høy kontrast";
+"accessibility.speak" = "Les opp endringer i mikrofonstatus";
+"accessibility.speak.privacy" = "Andre kan høre meldingene gjennom mikrofonen din. Bruk hodetelefoner for å unngå dette.";

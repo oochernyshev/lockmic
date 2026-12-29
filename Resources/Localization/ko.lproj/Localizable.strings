@@ -374,3 +374,9 @@
 
 "speech.muted" = "마이크가 꺼졌습니다.";
 "speech.unmuted" = "마이크가 켜졌습니다.";
+
+"tab.accessibility" = "손쉬운 사용";
+"accessibility.large" = "마이크 표시기 확대";
+"accessibility.contrast" = "고대비";
+"accessibility.speak" = "음소거 상태 변경을 음성으로 알리기";
+"accessibility.speak.privacy" = "상대방이 마이크를 통해 안내 음성을 들을 수 있습니다. 개인 정보 보호를 위해 헤드폰을 사용하세요.";

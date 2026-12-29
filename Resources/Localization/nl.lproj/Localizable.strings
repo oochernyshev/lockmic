@@ -374,3 +374,9 @@
 
 "speech.muted" = "Microfoon uit.";
 "speech.unmuted" = "Microfoon aan.";
+
+"tab.accessibility" = "Toegankelijkheid";
+"accessibility.large" = "Grotere microfoonindicator";
+"accessibility.contrast" = "Hoog contrast";
+"accessibility.speak" = "Wijzigingen in microfoonstatus uitspreken";
+"accessibility.speak.privacy" = "Anderen kunnen de meldingen via je microfoon horen. Gebruik een koptelefoon voor meer privacy.";

@@ -374,3 +374,9 @@
 
 "speech.muted" = "Mikrofoni pois päältä.";
 "speech.unmuted" = "Mikrofoni päällä.";
+
+"tab.accessibility" = "Käyttöapu";
+"accessibility.large" = "Suurempi mikrofonin ilmaisin";
+"accessibility.contrast" = "Suuri kontrasti";
+"accessibility.speak" = "Ilmoita mykistyksen muutoksista puheella";
+"accessibility.speak.privacy" = "Muut voivat kuulla ilmoitukset mikrofonisi kautta. Suojaa yksityisyytesi käyttämällä kuulokkeita.";

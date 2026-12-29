@@ -374,3 +374,9 @@
 
 "speech.muted" = "マイクはオフです。";
 "speech.unmuted" = "マイクはオンです。";
+
+"tab.accessibility" = "アクセシビリティ";
+"accessibility.large" = "マイクの表示を大きくする";
+"accessibility.contrast" = "コントラストを上げる";
+"accessibility.speak" = "ミュートの切り替えを音声で知らせる";
+"accessibility.speak.privacy" = "マイクを通して相手に通知音声が聞こえる場合があります。プライバシー保護のため、ヘッドフォンを使用してください。";

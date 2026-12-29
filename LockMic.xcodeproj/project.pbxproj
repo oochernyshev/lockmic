@@ -48,6 +48,7 @@
 		555CB82D8EE959038378C244 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 85D3C494D4898BA8C2268DB1 /* Assets.xcassets */; };
 		60D1A8861650AE2C9CBF9110 /* DeviceSelectionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A241D29FB85484E5361D626F /* DeviceSelectionState.swift */; };
 		624805273EFDB53BAC0EA7E0 /* PreferencesChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = E14F0285BCCAF4D12DE4858F /* PreferencesChrome.swift */; };
+		6385E58101FCC1F2982C19EC /* PreferencesAccessibilityPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6E503B40853D5BFD7AE88A /* PreferencesAccessibilityPage.swift */; };
 		6507DC18A3CA52D862E30880 /* AppInstallMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8A8DD329C0A00C7F98AB6DF /* AppInstallMethod.swift */; };
 		6BF78DF596D27A8AD2B65BA3 /* ChoiceBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E79C37F4FC265B502ADBFE54 /* ChoiceBar.swift */; };
 		6E5D4A31780B5C821D15249D /* CallService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D98C0BBF4D42B2665D59AB36 /* CallService.swift */; };
@@ -169,6 +170,7 @@
 		AB8A0A431336671A517462A4 /* PreferencesRecordingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesRecordingPage.swift; sourceTree = "<group>"; };
 		AD4CC1316148361D4F12CD89 /* MeetingAlertLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingAlertLogic.swift; sourceTree = "<group>"; };
 		AD752035FC222C9EE51DA990 /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/Localizable.strings; sourceTree = "<group>"; };
+		AF6E503B40853D5BFD7AE88A /* PreferencesAccessibilityPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesAccessibilityPage.swift; sourceTree = "<group>"; };
 		B0873DBEFA0A8A6FDBCCDF83 /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B0E3508EF0A7E5D30EAB4839 /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B1B4F82F794FD82FF78EC8B9 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
@@ -342,6 +344,7 @@
 				D312D52AC94D3F1F353FCD46 /* MenuBarIconStylePicker.swift */,
 				CE8B1FA997CB548B8954B955 /* OnboardingView.swift */,
 				3F8F61DC24A2F34968588493 /* PreferencesAboutPage.swift */,
+				AF6E503B40853D5BFD7AE88A /* PreferencesAccessibilityPage.swift */,
 				ED70F5E390115A49E0ECCD0C /* PreferencesAppearancePage.swift */,
 				9ABACD1CA7F2993C2B6D3150 /* PreferencesCallsPage.swift */,
 				E14F0285BCCAF4D12DE4858F /* PreferencesChrome.swift */,
@@ -555,6 +558,7 @@
 				1ECE1E4FCAAF949A31E9F19D /* OnboardingView.swift in Sources */,
 				E7476AF3C6061511AF856AB6 /* PlaybackTap.swift in Sources */,
 				49AEAEFADFABB85941650D16 /* PreferencesAboutPage.swift in Sources */,
+				6385E58101FCC1F2982C19EC /* PreferencesAccessibilityPage.swift in Sources */,
 				219263B57FF9FF7BB36F9798 /* PreferencesAppearancePage.swift in Sources */,
 				45BF4DA610AFDF53B2F62F2E /* PreferencesCallsPage.swift in Sources */,
 				624805273EFDB53BAC0EA7E0 /* PreferencesChrome.swift in Sources */,

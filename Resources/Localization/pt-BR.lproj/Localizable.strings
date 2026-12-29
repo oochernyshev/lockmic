@@ -372,3 +372,9 @@
 
 "speech.muted" = "Microfone desligado.";
 "speech.unmuted" = "Microfone ligado.";
+
+"tab.accessibility" = "Acessibilidade";
+"accessibility.large" = "Indicador do microfone maior";
+"accessibility.contrast" = "Alto contraste";
+"accessibility.speak" = "Anunciar mudanças no estado do microfone";
+"accessibility.speak.privacy" = "Outras pessoas podem ouvir os avisos pelo microfone. Use fones de ouvido para manter a privacidade.";

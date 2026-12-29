@@ -374,3 +374,9 @@
 
 "speech.muted" = "Micro coupé.";
 "speech.unmuted" = "Micro activé.";
+
+"tab.accessibility" = "Accessibilité";
+"accessibility.large" = "Agrandir l’indicateur du micro";
+"accessibility.contrast" = "Contraste élevé";
+"accessibility.speak" = "Annoncer les changements d’état du micro";
+"accessibility.speak.privacy" = "Les autres participants peuvent entendre les annonces via votre micro. Utilisez un casque pour préserver votre confidentialité.";

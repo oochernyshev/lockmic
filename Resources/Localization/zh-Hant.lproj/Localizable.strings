@@ -372,3 +372,9 @@
 
 "speech.muted" = "麥克風已關閉。";
 "speech.unmuted" = "麥克風已開啟。";
+
+"tab.accessibility" = "輔助使用";
+"accessibility.large" = "放大麥克風指示器";
+"accessibility.contrast" = "高對比度";
+"accessibility.speak" = "朗讀靜音狀態變化";
+"accessibility.speak.privacy" = "其他人可能會透過你的麥克風聽到播報。請使用耳機保護隱私。";

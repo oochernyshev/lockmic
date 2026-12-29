@@ -374,3 +374,9 @@
 
 "speech.muted" = "Microfon oprit.";
 "speech.unmuted" = "Microfon pornit.";
+
+"tab.accessibility" = "Accesibilitate";
+"accessibility.large" = "Indicator de microfon mai mare";
+"accessibility.contrast" = "Contrast ridicat";
+"accessibility.speak" = "Anunță vocal schimbările stării microfonului";
+"accessibility.speak.privacy" = "Ceilalți pot auzi anunțurile prin microfon. Folosește căști pentru confidențialitate.";

@@ -26,11 +26,6 @@ struct PreferencesAppearancePage: View {
             }
 
             PreferencesChrome.sectionCard {
-                PreferencesChrome.sectionHeader(L10n.tr("onboarding.sync.title"))
-                AccessibleControlOptions(preferences: preferences)
-            }
-
-            PreferencesChrome.sectionCard {
                 PreferencesChrome.sectionHeader(L10n.appearanceIndicatorsHeader)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10, alignment: .top)], spacing: 10) {
                     indicatorCard(
@@ -93,22 +88,5 @@ struct PreferencesAppearancePage: View {
         .opacity(locked ? 0.45 : 1)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(on ? .isSelected : [])
-    }
-}
-
-struct AccessibleControlOptions: View {
-    @ObservedObject var preferences: PreferencesStore
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Toggle("Larger microphone indicator", isOn: $preferences.largeHUD)
-            Toggle("High contrast", isOn: $preferences.highContrastHUD)
-            Toggle("Speak mute changes", isOn: $preferences.speakMuteState)
-            if preferences.speakMuteState {
-                Text("Others may hear announcements through your microphone. Use headphones for privacy.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
     }
 }

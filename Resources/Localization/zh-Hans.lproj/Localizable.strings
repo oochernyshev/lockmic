@@ -374,3 +374,9 @@
 
 "speech.muted" = "麦克风已关闭。";
 "speech.unmuted" = "麦克风已开启。";
+
+"tab.accessibility" = "辅助功能";
+"accessibility.large" = "放大麦克风指示器";
+"accessibility.contrast" = "高对比度";
+"accessibility.speak" = "朗读静音状态变化";
+"accessibility.speak.privacy" = "其他人可能会通过你的麦克风听到播报。请使用耳机保护隐私。";

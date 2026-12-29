@@ -372,3 +372,9 @@
 
 "speech.muted" = "الميكروفون مغلق.";
 "speech.unmuted" = "الميكروفون مفتوح.";
+
+"tab.accessibility" = "تسهيلات الاستخدام";
+"accessibility.large" = "تكبير مؤشر الميكروفون";
+"accessibility.contrast" = "تباين عالٍ";
+"accessibility.speak" = "نطق تغييرات حالة الميكروفون";
+"accessibility.speak.privacy" = "قد يسمع الآخرون الإعلانات عبر الميكروفون. استخدم سماعات الرأس للحفاظ على الخصوصية.";

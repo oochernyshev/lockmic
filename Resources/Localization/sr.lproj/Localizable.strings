@@ -374,3 +374,9 @@
 
 "speech.muted" = "Mikrofon je isključen.";
 "speech.unmuted" = "Mikrofon je uključen.";
+
+"tab.accessibility" = "Pristupačnost";
+"accessibility.large" = "Veći indikator mikrofona";
+"accessibility.contrast" = "Visok kontrast";
+"accessibility.speak" = "Glasovno najavi promene stanja mikrofona";
+"accessibility.speak.privacy" = "Drugi mogu čuti obaveštenja preko mikrofona. Koristite slušalice radi privatnosti.";

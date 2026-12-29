@@ -374,3 +374,9 @@
 
 "speech.muted" = "Mikrofon kikapcsolva.";
 "speech.unmuted" = "Mikrofon bekapcsolva.";
+
+"tab.accessibility" = "Kisegítő lehetőségek";
+"accessibility.large" = "Nagyobb mikrofonjelző";
+"accessibility.contrast" = "Erős kontraszt";
+"accessibility.speak" = "A némítás változásainak bemondása";
+"accessibility.speak.privacy" = "Mások a mikrofonon keresztül hallhatják a bemondásokat. Ennek elkerüléséhez használjon fejhallgatót.";

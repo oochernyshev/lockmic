@@ -374,3 +374,9 @@
 
 "speech.muted" = "Mikrofon kapalı.";
 "speech.unmuted" = "Mikrofon açık.";
+
+"tab.accessibility" = "Erişilebilirlik";
+"accessibility.large" = "Daha büyük mikrofon göstergesi";
+"accessibility.contrast" = "Yüksek kontrast";
+"accessibility.speak" = "Mikrofon durumu değişikliklerini seslendir";
+"accessibility.speak.privacy" = "Diğer kişiler duyuruları mikrofonunuzdan duyabilir. Gizlilik için kulaklık kullanın.";

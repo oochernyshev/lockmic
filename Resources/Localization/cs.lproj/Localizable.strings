@@ -374,3 +374,9 @@
 
 "speech.muted" = "Mikrofon je vypnutý.";
 "speech.unmuted" = "Mikrofon je zapnutý.";
+
+"tab.accessibility" = "Zpřístupnění";
+"accessibility.large" = "Větší indikátor mikrofonu";
+"accessibility.contrast" = "Vysoký kontrast";
+"accessibility.speak" = "Hlasově oznamovat změny ztlumení";
+"accessibility.speak.privacy" = "Ostatní mohou přes mikrofon slyšet oznámení. Pro zachování soukromí použijte sluchátka.";

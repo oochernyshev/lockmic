@@ -374,3 +374,9 @@
 
 "speech.muted" = "Mikrofon aus.";
 "speech.unmuted" = "Mikrofon an.";
+
+"tab.accessibility" = "Bedienungshilfen";
+"accessibility.large" = "Größere Mikrofonanzeige";
+"accessibility.contrast" = "Hoher Kontrast";
+"accessibility.speak" = "Änderungen des Mikrofonstatus vorlesen";
+"accessibility.speak.privacy" = "Andere können die Ansagen über dein Mikrofon hören. Verwende zum Schutz deiner Privatsphäre Kopfhörer.";

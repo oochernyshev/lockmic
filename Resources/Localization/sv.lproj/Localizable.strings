@@ -374,3 +374,9 @@
 
 "speech.muted" = "Mikrofonen är av.";
 "speech.unmuted" = "Mikrofonen är på.";
+
+"tab.accessibility" = "Hjälpmedel";
+"accessibility.large" = "Större mikrofonindikator";
+"accessibility.contrast" = "Hög kontrast";
+"accessibility.speak" = "Läs upp ändringar av mikrofonens status";
+"accessibility.speak.privacy" = "Andra kan höra meddelandena via mikrofonen. Använd hörlurar för att undvika det.";
