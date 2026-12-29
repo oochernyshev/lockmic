@@ -371,3 +371,6 @@
 "onboarding.sync.zoom.detail" = "Seuraa mykistystä Zoomin työpöytäsovelluksessa.";
 "onboarding.sync.privacy" = "LockMic lukee vain kunkin puhelun mykistyspainikkeen ja sen löytämiseen tarvittavan sivun osoitteen, ei koskaan ääntä tai sivun sisältöä.";
 "onboarding.sync.caption" = "Voit muuttaa näitä milloin tahansa kohdassa %@.";
+
+"speech.muted" = "Mikrofoni pois päältä.";
+"speech.unmuted" = "Mikrofoni päällä.";

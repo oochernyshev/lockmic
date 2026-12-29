@@ -371,3 +371,6 @@
 "onboarding.sync.zoom.detail" = "Zoom 데스크탑 앱의 음소거를 따릅니다.";
 "onboarding.sync.privacy" = "LockMic은 각 통화의 음소거 버튼과 이를 찾는 데 필요한 페이지 주소만 읽으며, 오디오나 페이지 내용은 절대 읽지 않습니다.";
 "onboarding.sync.caption" = "이 설정은 언제든지 %@에서 변경할 수 있습니다.";
+
+"speech.muted" = "마이크가 꺼졌습니다.";
+"speech.unmuted" = "마이크가 켜졌습니다.";

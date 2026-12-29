@@ -371,3 +371,6 @@
 "onboarding.sync.zoom.detail" = "Segue il muto nell’app Zoom per desktop.";
 "onboarding.sync.privacy" = "LockMic legge solo il pulsante muto di ogni chiamata e l’indirizzo della pagina necessario per trovarlo, mai l’audio né il contenuto della pagina.";
 "onboarding.sync.caption" = "Puoi modificarle in qualsiasi momento in %@.";
+
+"speech.muted" = "Microfono disattivato.";
+"speech.unmuted" = "Microfono attivato.";

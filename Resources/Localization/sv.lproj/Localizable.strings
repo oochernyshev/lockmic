@@ -371,3 +371,6 @@
 "onboarding.sync.zoom.detail" = "Följer ljudavstängning i Zoom-appen för dator.";
 "onboarding.sync.privacy" = "LockMic läser bara varje samtals ljudavstängningsknapp och den sidadress som behövs för att hitta den, aldrig ljud eller sidans innehåll.";
 "onboarding.sync.caption" = "Du kan ändra dessa när som helst i %@.";
+
+"speech.muted" = "Mikrofonen är av.";
+"speech.unmuted" = "Mikrofonen är på.";

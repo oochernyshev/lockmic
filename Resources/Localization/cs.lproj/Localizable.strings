@@ -371,3 +371,6 @@
 "onboarding.sync.zoom.detail" = "Sleduje ztlumení v desktopové aplikaci Zoom.";
 "onboarding.sync.privacy" = "LockMic čte pouze tlačítko ztlumení každého hovoru a adresu stránky potřebnou k jeho nalezení, nikdy zvuk ani obsah stránky.";
 "onboarding.sync.caption" = "Tyto volby můžete kdykoli změnit v části %@.";
+
+"speech.muted" = "Mikrofon je vypnutý.";
+"speech.unmuted" = "Mikrofon je zapnutý.";

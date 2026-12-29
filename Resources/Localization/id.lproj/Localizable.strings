@@ -369,3 +369,6 @@
 "onboarding.sync.zoom.detail" = "Mengikuti bisu di aplikasi desktop Zoom.";
 "onboarding.sync.privacy" = "LockMic hanya membaca tombol bisu setiap panggilan dan alamat halaman yang diperlukan untuk menemukannya, tidak pernah audio atau isi halaman.";
 "onboarding.sync.caption" = "Anda dapat mengubah ini kapan saja di %@.";
+
+"speech.muted" = "Mikrofon nonaktif.";
+"speech.unmuted" = "Mikrofon aktif.";

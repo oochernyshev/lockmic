@@ -371,3 +371,6 @@
 "onboarding.sync.zoom.detail" = "Følger lydløs i Zoom-appen til computer.";
 "onboarding.sync.privacy" = "LockMic læser kun hvert opkalds lydløs-knap og den sideadresse, der skal bruges for at finde den, aldrig lyd eller sidens indhold.";
 "onboarding.sync.caption" = "Du kan altid ændre disse i %@.";
+
+"speech.muted" = "Mikrofonen er slået fra.";
+"speech.unmuted" = "Mikrofonen er slået til.";

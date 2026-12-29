@@ -369,3 +369,6 @@
 "onboarding.sync.zoom.detail" = "跟隨 Zoom 桌面 App 中的靜音。";
 "onboarding.sync.privacy" = "LockMic 只讀取每個通話的靜音按鈕和找到它所需的頁面位址，絕不讀取音訊或頁面上的內容。";
 "onboarding.sync.caption" = "你可以隨時在「%@」中更改這些選項。";
+
+"speech.muted" = "麥克風已關閉。";
+"speech.unmuted" = "麥克風已開啟。";

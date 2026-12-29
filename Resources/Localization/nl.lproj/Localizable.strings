@@ -371,3 +371,6 @@
 "onboarding.sync.zoom.detail" = "Volgt dempen in de Zoom-bureaubladapp.";
 "onboarding.sync.privacy" = "LockMic leest alleen de dempknop van elk gesprek en het paginaadres dat nodig is om die te vinden, nooit geluid of de inhoud van de pagina.";
 "onboarding.sync.caption" = "Je kunt deze op elk moment wijzigen in %@.";
+
+"speech.muted" = "Microfoon uit.";
+"speech.unmuted" = "Microfoon aan.";

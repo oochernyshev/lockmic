@@ -371,3 +371,6 @@
 "onboarding.sync.zoom.detail" = "Sigue el silencio en la app de Zoom para escritorio.";
 "onboarding.sync.privacy" = "LockMic solo lee el botón de silencio de cada llamada y la dirección de la página necesaria para encontrarlo, nunca el audio ni el contenido de la página.";
 "onboarding.sync.caption" = "Puedes cambiar esto cuando quieras en %@.";
+
+"speech.muted" = "Micrófono desactivado.";
+"speech.unmuted" = "Micrófono activado.";

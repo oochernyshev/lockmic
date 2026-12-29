@@ -15,6 +15,16 @@ final class StatusItemController {
     let callSync: CallSyncCoordinator
     private let sounds: SoundFeedback
     private let speech = AVSpeechSynthesizer()
+    private var pendingSpeech: Task<Void, Never>?
+    private var spokenMuteState: Bool?
+    private lazy var speechVoice: AVSpeechSynthesisVoice? = {
+        guard let preferred = AVSpeechSynthesisVoice(language: Bundle.main.preferredLocalizations.first)
+        else { return nil }
+        // Preserve the system's chosen accent and use only voices already installed.
+        return AVSpeechSynthesisVoice.speechVoices()
+            .filter { $0.language == preferred.language && $0.quality.rawValue > preferred.quality.rawValue }
+            .max { $0.quality.rawValue < $1.quality.rawValue } ?? preferred
+    }()
 
     private var statusItem: NSStatusItem?
     private var preferencesWindow: NSWindow?
@@ -325,10 +335,7 @@ final class StatusItemController {
         let shouldPlay = playSound ?? showHUD
 
         if shouldPlay, preferences.speakMuteState {
-            speech.stopSpeaking(at: .immediate)
-            let message = AVSpeechUtterance(string: muted ? L10n.hudMuted : L10n.hudUnmuted)
-            message.voice = AVSpeechSynthesisVoice(language: Bundle.main.preferredLocalizations.first)
-            speech.speak(message)
+            announceMuteState(muted)
         } else if shouldPlay, preferences.soundEnabled, !recorder.isRecording {
             sounds.play(muted: muted)
         }
@@ -340,6 +347,25 @@ final class StatusItemController {
             recording: recorder.isRecording,
             featuresEnabled: true
         )
+    }
+
+    private func announceMuteState(_ muted: Bool) {
+        // Let rapid toggles settle before speaking. Never replay an in-progress status.
+        pendingSpeech?.cancel()
+        pendingSpeech = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(140))
+            guard !Task.isCancelled, let self, self.featuresEnabled,
+                  self.preferences.speakMuteState, self.mic.effectiveMuted == muted else { return }
+            if self.speech.isSpeaking {
+                guard self.spokenMuteState != muted else { return }
+                self.speech.stopSpeaking(at: .word)
+            }
+            let message = AVSpeechUtterance(string: muted ? L10n.tr("speech.muted") : L10n.tr("speech.unmuted"))
+            message.voice = self.speechVoice
+            message.rate = AVSpeechUtteranceDefaultSpeechRate * 0.94
+            self.spokenMuteState = muted
+            self.speech.speak(message)
+        }
     }
 
     func syncFloatingHUD() {

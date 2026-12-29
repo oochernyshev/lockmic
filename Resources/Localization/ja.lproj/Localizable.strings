@@ -371,3 +371,6 @@
 "onboarding.sync.zoom.detail" = "Zoom デスクトップアプリのミュートに追従します。";
 "onboarding.sync.privacy" = "LockMic が読み取るのは、各通話のミュートボタンと、それを見つけるために必要なページのアドレスだけです。音声やページの内容は読み取りません。";
 "onboarding.sync.caption" = "これらは「%@」でいつでも変更できます。";
+
+"speech.muted" = "マイクはオフです。";
+"speech.unmuted" = "マイクはオンです。";
